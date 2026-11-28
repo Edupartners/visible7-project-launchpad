@@ -204,12 +204,18 @@ const StoryPage = () => {
               <h2 className={h2}>Sedm bran. Jedna linka.</h2>
               <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted-foreground">
                 <p>
-                  Základem je podnikatelský minimalismus: začít s tím, co máte, ověřit zájem zákazníků a stavět
-                  postupně. Nejdřív ověřit, pak investovat.
+                  Hodně lidí začíná uprostřed: stavějí e-shop dřív, než vědí, pro koho ho dělají a jestli o produkt
+                  vůbec někdo stojí. Brány tomu brání. Každá končí podmínkou a dál jdete, až když ji splníte.
                 </p>
                 <p>
-                  Metoda je cesta a know-how z kurzů je auto, ve kterém po ní jedete. Nikdo vás nenechá bloudit: v každé
-                  bráně víte, co udělat teď a co počká.
+                  Nejdřív zjistíte, jakou hodnotu přinášíte a komu. Pak projekt popíšete v Lean Canvasu a uvidíte ho
+                  celý z ptačí perspektivy. Teprve potom ho spočítáte: je trh dost velký, aby vás uživil? Založit e-shop
+                  za 50 000 Kč, který vydělá 10 000, nedává smysl. Často je lepší začít z druhé strany, s malým byznysem
+                  a minimem peněz.
+                </p>
+                <p>
+                  Základem je podnikatelský minimalismus: nejdřív ověřit, pak investovat. Metoda je cesta a know-how z
+                  kurzů je auto, ve kterém po ní jedete.
                 </p>
               </div>
             </div>
