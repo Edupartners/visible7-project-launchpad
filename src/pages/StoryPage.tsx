@@ -57,13 +57,29 @@ const BREAKS: { icon: LucideIcon; title: string; text: string }[] = [
   },
 ];
 
-/** Co se stalo s absolventy. Jména jen u těch, jejichž příběh je veřejně na webu Edu Partners. */
+/** Absolventi s fotkou a jménem (se souhlasem, příběhy jsou i na webu Edu Partners). */
+const FEATURED: { name: string; photo: string; text: string }[] = [
+  {
+    name: "Julie",
+    photo: "/absolventi/julie.webp",
+    text: "V kurzu postavila na WordPressu tržiště pro africkou zemi, kde nic takového neexistovalo. Funguje dodnes.",
+  },
+  {
+    name: "Beata",
+    photo: "/absolventi/beata.webp",
+    text: "Zorientovala se v celém online byznysu, našla svůj obor a začala pracovat v Alze jako copywriterka.",
+  },
+  {
+    name: "Sylva",
+    photo: "/absolventi/sylva.webp",
+    text: "Doktorandka japanologie na kariérní křižovatce. Objevila copywriting a dnes se jím živí.",
+  },
+];
+
+/** Další příběhy bez jmen. */
 const STORIES: string[] = [
   "Student, který se chtěl naučit jen dělat weby, odešel s vlastním projektem. Pomáhá skladům prodat zboží, které by jinak skončilo v odpadu, a funguje dodnes.",
   "Studentka s rozpracovaným nápadem si ho v kurzu ověřila. Dnes prodává vlastní emoční karty, které pomáhají dětem rozmluvit se.",
-  "Julie v kurzu postavila na WordPressu tržiště pro africkou zemi, kde nic takového neexistovalo. Funguje dodnes.",
-  "Beata se zorientovala v celém online byznysu, našla svůj obor a začala pracovat v Alze jako copywriterka.",
-  "Vyhořelá doktorandka japanologie objevila copywriting a dnes se jím živí.",
   "Další absolventi se uchytili v PPC na Seznamu, radí malým firmám s optimalizací nebo stavějí landing page a funnely.",
 ];
 
@@ -173,7 +189,21 @@ const StoryPage = () => {
               Skoro každý druhý telefonát začíná stejnou otázkou: „A pomohlo to vůbec někomu?“ Pomohlo. S absolventy
               jsme v kontaktu i po roce a ptáme se jich, jak se jim daří. Tady je pár příběhů.
             </p>
-            <ul className="mt-10 grid gap-4 md:grid-cols-2">
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              {FEATURED.map((f) => (
+                <figure key={f.name} className="flex flex-col rounded-3xl border border-border bg-card p-6">
+                  <img
+                    src={f.photo}
+                    alt={`${f.name}, absolventka kurzu Specialista internetového obchodu`}
+                    className="h-20 w-20 rounded-full object-cover"
+                    loading="lazy"
+                  />
+                  <figcaption className="mt-4 text-lg font-bold">{f.name}</figcaption>
+                  <p className="mt-1 leading-relaxed text-muted-foreground">{f.text}</p>
+                </figure>
+              ))}
+            </div>
+            <ul className="mt-4 grid gap-4 md:grid-cols-3">
               {STORIES.map((s) => (
                 <li key={s} className="flex gap-3 rounded-2xl border border-border bg-card p-5 leading-relaxed">
                   <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-signal text-signal-foreground">

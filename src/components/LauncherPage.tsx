@@ -438,15 +438,25 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
             </div>
             <ul className="space-y-3">
               {[
-                "Julie postavila na WordPressu tržiště pro africkou zemi, kde nic takového nebylo. Funguje dodnes.",
-                "Beata našla svůj obor a začala pracovat v Alze jako copywriterka.",
-                "Student, který se chtěl naučit jen weby, odešel s vlastním projektem, který dnes funguje.",
-              ].map((t) => (
-                <li key={t} className="flex gap-3 rounded-2xl bg-muted/50 p-4 leading-relaxed">
-                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-signal text-signal-foreground">
-                    <Check className="h-3 w-3" strokeWidth={3.5} aria-hidden="true" />
+                [
+                  "julie",
+                  "Julie",
+                  "Postavila na WordPressu tržiště pro africkou zemi, kde nic takového nebylo. Funguje dodnes.",
+                ],
+                ["beata", "Beata", "Našla svůj obor a začala pracovat v Alze jako copywriterka."],
+                ["sylva", "Sylva", "Z doktorandky japanologie copywriterka, která se tím živí."],
+              ].map(([id, name, t]) => (
+                <li key={id} className="flex items-center gap-4 rounded-2xl bg-muted/50 p-4 leading-relaxed">
+                  <img
+                    src={`/absolventi/${id}.webp`}
+                    alt={`${name}, absolventka kurzu`}
+                    className="h-14 w-14 shrink-0 rounded-full object-cover"
+                    loading="lazy"
+                  />
+                  <span>
+                    <b className="block">{name}</b>
+                    {t}
                   </span>
-                  {t}
                 </li>
               ))}
             </ul>
