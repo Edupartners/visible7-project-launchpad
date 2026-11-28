@@ -418,6 +418,41 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
 
         <TrustBand />
 
+        {/* Absolventi: odpověď na nejčastější otázku „pomohlo to někomu?“ */}
+        <section id="absolventi" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-16 sm:px-8 md:pt-20 lg:px-12">
+          <div className="grid gap-8 rounded-3xl border-2 border-signal bg-card p-6 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.08em] text-leaf-700">Pomohlo to někomu?</p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Ptáme se absolventů i po roce.
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                Přišli pro jednu dovednost. Odešli s vlastním projektem nebo s novou prací.
+              </p>
+              <Link
+                to="/pribeh-metodiky#absolventi"
+                className="mt-6 inline-flex items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
+              >
+                Příběhy absolventů <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <ul className="space-y-3">
+              {[
+                "Julie postavila na WordPressu tržiště pro africkou zemi, kde nic takového nebylo. Funguje dodnes.",
+                "Beata našla svůj obor a začala pracovat v Alze jako copywriterka.",
+                "Student, který se chtěl naučit jen weby, odešel s vlastním projektem, který dnes funguje.",
+              ].map((t) => (
+                <li key={t} className="flex gap-3 rounded-2xl bg-muted/50 p-4 leading-relaxed">
+                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-signal text-signal-foreground">
+                    <Check className="h-3 w-3" strokeWidth={3.5} aria-hidden="true" />
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* Rozcestník: každý začíná jinde */}
         <section id="cesty" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-8 md:py-24 lg:px-12">
           <div className="max-w-2xl">

@@ -102,7 +102,9 @@ const StoryPage = () => {
       "content",
       "Studenti kurzu Specialista internetového obchodu měli informací dost, chyběla jim linka. Z toho vznikla metodika VISIBLE7 MICEK®: sedm bran od nápadu po růst.",
     );
-    window.scrollTo(0, 0);
+    const hash = window.location.hash.slice(1);
+    if (hash) setTimeout(() => document.getElementById(hash)?.scrollIntoView(), 50);
+    else window.scrollTo(0, 0);
     return () => {
       if (meta && prev !== null) meta.setAttribute("content", prev);
     };
@@ -159,6 +161,32 @@ const StoryPage = () => {
               </div>
               <p className="mt-5 font-semibold">{author?.name ?? "Michal Míček"}, autor metodiky</p>
             </div>
+          </div>
+        </section>
+
+        {/* Absolventi */}
+        <section id="absolventi" className="scroll-mt-20 px-4 py-16 sm:px-8 md:py-24">
+          <div className="mx-auto max-w-6xl">
+            <p className={eyebrow}>Co se stalo potom</p>
+            <h2 className={`${h2} max-w-2xl`}>Přišli pro jednu dovednost. Odešli s projektem nebo s novou prací.</h2>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+              Skoro každý druhý telefonát začíná stejnou otázkou: „A pomohlo to vůbec někomu?“ Pomohlo. S absolventy
+              jsme v kontaktu i po roce a ptáme se jich, jak se jim daří. Tady je pár příběhů.
+            </p>
+            <ul className="mt-10 grid gap-4 md:grid-cols-2">
+              {STORIES.map((s) => (
+                <li key={s} className="flex gap-3 rounded-2xl border border-border bg-card p-5 leading-relaxed">
+                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-signal text-signal-foreground">
+                    <Check className="h-3 w-3" strokeWidth={3.5} aria-hidden="true" />
+                  </span>
+                  {s}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-muted-foreground">
+              Takových lidí je opravdu hodně. Některé projekty jsou ještě v přípravě a nebylo by fér je sdílet dřív, než
+              je jejich autoři spustí.
+            </p>
           </div>
         </section>
 
@@ -233,40 +261,19 @@ const StoryPage = () => {
           </div>
         </section>
 
-        {/* Absolventi */}
-        <section className="px-4 py-16 sm:px-8 md:py-24">
-          <div className="mx-auto max-w-6xl">
-            <p className={eyebrow}>Co se stalo potom</p>
-            <h2 className={`${h2} max-w-2xl`}>Přišli pro jednu dovednost. Odešli s projektem nebo s novou prací.</h2>
-            <ul className="mt-10 grid gap-4 md:grid-cols-2">
-              {STORIES.map((s) => (
-                <li key={s} className="flex gap-3 rounded-2xl border border-border bg-card p-5 leading-relaxed">
-                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-signal text-signal-foreground">
-                    <Check className="h-3 w-3" strokeWidth={3.5} aria-hidden="true" />
-                  </span>
-                  {s}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-sm text-muted-foreground">
-              Takových lidí je opravdu hodně. Některé projekty jsou ještě v přípravě a nebylo by fér je sdílet dřív, než
-              je jejich autoři spustí.
-            </p>
-          </div>
-        </section>
-
         {/* Bezpečné prostředí a změna myšlení */}
         <section className="px-3 py-2 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-[1280px] rounded-[2rem] bg-primary px-4 py-16 text-white sm:px-8 md:py-20">
             <div className="mx-auto max-w-3xl">
               <p className="text-sm font-bold uppercase tracking-[0.12em] text-signal">O co jde doopravdy</p>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Cílem není jen byznys. Cílem je jiný pohled na svět.
+                Nemusíte honit peníze. Když to děláte dobře, přijdou samy.
               </h2>
               <div className="mt-6 space-y-4 text-lg leading-relaxed text-white/85">
                 <p>
-                  Ultimátním cílem není být jenom úspěšný podnikatel. Je to změna myšlení. Vzít si svoji energii a
-                  předělat ji do něčeho, co vás udělá šťastnějším. VISIBLE7 je ve finále jen ta cesta.
+                  Cílem opravdu není jen vydělat peníze. Aby peníze přišly samy, musíte se začít dívat jinak, na svět i
+                  na příležitosti kolem sebe. Tohle je ta skutečná změna. VISIBLE7 je ve finále jen cesta, jak se k ní
+                  dostat.
                 </p>
                 <p>
                   A je to bezpečné prostředí. Můžete se ptát na cokoli, zkoušet a chybovat. Váš projekt nikdo cizí
