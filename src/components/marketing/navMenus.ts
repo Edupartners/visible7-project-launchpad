@@ -85,9 +85,9 @@ export const NAV_MENUS: NavMenu[] = [
         items: [
           {
             title: "Lektoři a poradci",
-            hint: "Profíci z praxe, když se zaseknete",
+            hint: "Profíci z praxe, kteří vás učí",
             icon: UserRound,
-            to: "/#poradci",
+            to: "/lektori",
           },
           {
             title: "Případová studie",

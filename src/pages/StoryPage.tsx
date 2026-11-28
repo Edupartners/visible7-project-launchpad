@@ -385,7 +385,7 @@ const StoryPage = () => {
               >
                 Diagnostika zdarma <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
-              <Link to="/#poradci" className="font-semibold text-primary underline-offset-4 hover:underline">
+              <Link to="/lektori" className="font-semibold text-primary underline-offset-4 hover:underline">
                 Poznejte lektory
               </Link>
             </div>

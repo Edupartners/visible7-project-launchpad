@@ -581,16 +581,16 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
                   Učí vás profíci z praxe. Nejste v tom sami.
                 </h2>
                 <p className="mt-4 text-lg text-muted-foreground">
-                  16+ seniorních poradců z praxe, kteří vlastní byznys sami rozjeli: marketing, finance, právo, e-shopy
-                  i AI. Ve studiu s lektory se s nimi potkáte na {STUDY.sessions} setkáních. A když se zaseknete,
-                  domluvíte si konzultaci: {CONSULTATION.minutes} minut, orientačně{" "}
+                  {ADVISORS.length} lektorů a poradců z praxe, kteří vlastní byznys sami rozjeli: marketing, finance,
+                  právo, e-shopy i AI. Ve studiu s lektory se s nimi potkáte na {STUDY.sessions} setkáních. A když se
+                  zaseknete, domluvíte si konzultaci: {CONSULTATION.minutes} minut, orientačně{" "}
                   {CONSULTATION.price.toLocaleString("cs-CZ")} Kč.
                 </p>
                 <Link
-                  to="/studium#program"
+                  to="/lektori"
                   className="mt-6 inline-flex items-center gap-2 rounded-full border-2 border-primary px-5 py-2 font-semibold text-primary hover:bg-primary hover:text-white"
                 >
-                  Lektoři studia <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  Poznejte lektory <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
               <ul className="grid grid-cols-4 gap-x-2 gap-y-3 sm:gap-3" aria-label="Seniorní poradci">
