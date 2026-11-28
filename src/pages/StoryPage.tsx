@@ -334,10 +334,13 @@ const StoryPage = () => {
               ))}
             </div>
             <p className="mt-8 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-              Za metodikou stojí {author?.name ?? "Michal Míček"}, zakladatel Edu Partners. Vzděláváme od roku 2011,
-              máme akreditaci MŠMT pro rekvalifikace a autorizaci MPO pro zkoušku profesní kvalifikace. Nejste na to
-              sám: učí vás lektoři a mentoři, kteří se marketingem, analytikou, kampaněmi nebo e-shopy živí.
+              „Studentům vždycky říkám: jednou Edu, vždycky Edu. Kdo k nám jednou přijde, ten už u nás prostě zůstane.
+              Na kurz, na setkání, nebo jen zavolá, když se zasekne. micek.academy je ve finále jen nová střecha pro to
+              samé. Pořád za tím stojí Edu Partners, učíme od roku 2011, máme akreditaci MŠMT pro rekvalifikace a
+              autorizaci MPO pro zkoušku profesní kvalifikace. A nejste v tom sami: učí vás lektoři a mentoři, kteří se
+              marketingem, analytikou, kampaněmi nebo e-shopy opravdu živí.“
             </p>
+            <p className="mt-3 font-semibold">{author?.name ?? "Michal Míček"}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
