@@ -250,13 +250,6 @@ const WhyDifferentPage = () => {
         points: ["Doména, platby, doprava i právní minimum", "Vidíte každé kliknutí ve videu"],
       },
       {
-        eyebrow: "Web projektu",
-        title: "Ověřte zájem dřív, než postavíte všechno",
-        text: "Z toho, co máte v branách 1 až 3, složíte jednoduchou stránku. Přivedete na ni lidi ze své cílovky a vidíte návštěvy i zápisy zájemců.",
-        image: `${IMG}jini-web-projektu.webp`,
-        alt: "Web projektu: upravte texty, zveřejněte a sledujte zájemce",
-      },
-      {
         eyebrow: "Marketing",
         title: "Kurzy a kanály podle vašeho projektu",
         text: "Aplikace doporučí kurzy marketingu a kanály, které se hodí k vašemu typu byznysu. Po testu rozhodnete podle výsledků, ne podle pocitu.",
