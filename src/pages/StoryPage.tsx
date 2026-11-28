@@ -74,6 +74,11 @@ const FEATURED: { name: string; photo: string; text: string }[] = [
     photo: "/absolventi/sylva.webp",
     text: "Doktorandka japanologie na kariérní křižovatce. Objevila copywriting a dnes se jím živí.",
   },
+  {
+    name: "Bára",
+    photo: "/absolventi/bara.webp",
+    text: "Odešla z korporátního poradenství a z koníčku udělala práci. Dnes pro klienty fotí, dělá grafiku, weby i sociální sítě.",
+  },
 ];
 
 /** Další příběhy bez jmen. */
@@ -189,12 +194,12 @@ const StoryPage = () => {
               Skoro každý druhý telefonát začíná stejnou otázkou: „A pomohlo to vůbec někomu?“ Pomohlo. S absolventy
               jsme v kontaktu i po roce a ptáme se jich, jak se jim daří. Tady je pár příběhů.
             </p>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {FEATURED.map((f) => (
                 <figure key={f.name} className="flex flex-col rounded-3xl border border-border bg-card p-6">
                   <img
                     src={f.photo}
-                    alt={`${f.name}, absolventka kurzu Specialista internetového obchodu`}
+                    alt={`${f.name}, absolventka kurzu Edu Partners`}
                     className="h-20 w-20 rounded-full object-cover"
                     loading="lazy"
                   />
