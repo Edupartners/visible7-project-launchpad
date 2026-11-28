@@ -1,40 +1,91 @@
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, BarChart3, Check, GraduationCap, Megaphone, Wrench, type LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  BarChart3,
+  Briefcase,
+  Check,
+  Eye,
+  Megaphone,
+  Rocket,
+  Store,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import { PublicHeader } from "@/components/marketing/PublicHeader";
 import { Footer } from "@/components/layout/Footer";
 import { ADVISORS } from "@/lib/advisors";
 import { GATE_NAMES } from "@/lib/certificates";
 import { track } from "@/lib/track";
 
-/** Tři místa, kde se projekty nejčastěji lámou (vychází z kurzů Edu Partners). */
+/** Čtyři typy lidí, kteří chodí do kurzu Specialista internetového obchodu. */
+const TYPES: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: Eye, title: "Chci se rozkoukat", text: "Zajímá mě, jak online byznys funguje, a hledám, co mi sedne." },
+  {
+    icon: Briefcase,
+    title: "Hledám práci",
+    text: "Chci se uplatnit v e-commerce a potřebuji vědět, na co se zaměřit.",
+  },
+  {
+    icon: Rocket,
+    title: "Chci postavit vlastní projekt",
+    text: "Mám nápad nebo ho hledám a chci ho dotáhnout do prodeje.",
+  },
+  {
+    icon: Store,
+    title: "Už podnikám",
+    text: "Byznys mi běží offline a chci online. Řeším růst, lidi a kdy najímat. Říkám jim Chuckové Norrisové.",
+  },
+];
+
+/** Tři místa, kde se projekty nejčastěji lámou. */
 const BREAKS: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Wrench,
     title: "Chybějící dovednosti",
-    text: "Nápad je, ale chybí, kdo postaví web, nastaví platby nebo napíše texty. Projekt stojí a čeká.",
+    text: "Nápad je, ale chybí, kdo postaví web, nastaví platby nebo napíše texty.",
   },
   {
     icon: Megaphone,
     title: "Marketing až na konci",
-    text: "Produkt je hotový, ale nikdo o něm neví. Zákazníky je potřeba hledat dřív, než je všechno dokončené.",
+    text: "Produkt je hotový, ale nikdo o něm neví. Zákazníky je potřeba hledat dřív.",
   },
   {
     icon: BarChart3,
     title: "Mylná představa o číslech",
-    text: "Cena, marže a náklady se počítají od oka. Peníze dojdou dřív, než projekt začne vydělávat.",
+    text: "Cena, marže a náklady od oka. Peníze dojdou dřív, než projekt začne vydělávat.",
   },
 ];
 
-const HELPS = [
-  "Víte, co udělat dnes, a nemusíte řešit všechno najednou.",
-  "Neutrácíte za věci, které zatím nepotřebujete. Začnete s minimem a stavíte postupně.",
-  "Pracujete na vlastním projektu, ne na modelovém příkladu.",
-  "Když se zaseknete, máte mentora a poradce z praxe.",
-  "Na konci máte plán, čísla, web a pitch. Ve studiu i profesní kvalifikaci.",
+/** Co se stalo s absolventy. Jména jen u těch, jejichž příběh je veřejně na webu Edu Partners. */
+const STORIES: string[] = [
+  "Student, který se chtěl naučit jen dělat weby, odešel s vlastním projektem. Pomáhá skladům prodat zboží, které by jinak skončilo v odpadu, a funguje dodnes.",
+  "Studentka s rozpracovaným nápadem si ho v kurzu ověřila. Dnes prodává vlastní emoční karty, které pomáhají dětem rozmluvit se.",
+  "Julie v kurzu postavila na WordPressu tržiště pro africkou zemi, kde nic takového neexistovalo. Funguje dodnes.",
+  "Beata se zorientovala v celém online byznysu, našla svůj obor a začala pracovat v Alze jako copywriterka.",
+  "Vyhořelá doktorandka japanologie objevila copywriting a dnes se jím živí.",
+  "Další absolventi se uchytili v PPC na Seznamu, radí malým firmám s optimalizací nebo stavějí landing page a funnely.",
 ];
 
-/** Stránka „Příběh metodiky“: proč VISIBLE7 MICEK® vznikla, jak pomáhá a kdo za ní stojí. */
+const OFFER = [
+  {
+    title: "Jednotlivý kurz",
+    text: "E-learning s osvědčením, když potřebujete doplnit jednu dovednost.",
+    to: "/e-learning",
+  },
+  {
+    title: "Studium Specialista internetového obchodu",
+    text: "Celá cesta přes 7 bran, 20 setkání s lektory z praxe a vlastní projekt.",
+    to: "/studium",
+  },
+  {
+    title: "Rekvalifikace s Edu Partners",
+    text: "Akreditovaný kurz a zkouška profesní kvalifikace.",
+    to: "https://www.edu-partners.cz",
+  },
+];
+
+/** Stránka „Příběh metodiky“: proč VISIBLE7 MICEK® vznikla, komu pomáhá a kdo za ní stojí. */
 const StoryPage = () => {
   const navigate = useNavigate();
   const author = ADVISORS.find((a) => a.id === "michal-micek");
@@ -44,12 +95,12 @@ const StoryPage = () => {
   };
 
   useEffect(() => {
-    document.title = "Příběh metodiky VISIBLE7 MICEK® | Proč vznikla a jak pomáhá";
+    document.title = "Příběh metodiky VISIBLE7 MICEK® | Jak vznikla a komu pomáhá";
     const meta = document.querySelector('meta[name="description"]');
     const prev = meta?.getAttribute("content") ?? null;
     meta?.setAttribute(
       "content",
-      "Metodika VISIBLE7 MICEK® vyrostla z kurzů podnikání Edu Partners. Sedm bran od nápadu po růst, vlastní projekt a mentor z praxe.",
+      "Studenti kurzu Specialista internetového obchodu měli informací dost, chyběla jim linka. Z toho vznikla metodika VISIBLE7 MICEK®: sedm bran od nápadu po růst.",
     );
     window.scrollTo(0, 0);
     return () => {
@@ -57,62 +108,108 @@ const StoryPage = () => {
     };
   }, []);
 
+  const eyebrow = "text-sm font-bold uppercase tracking-[0.12em] text-leaf-700";
+  const h2 = "mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl";
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <PublicHeader onStart={start} />
       <main>
+        {/* Úvod */}
         <section className="px-4 pb-14 pt-14 sm:px-8 md:pb-20 md:pt-20">
           <div className="mx-auto max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.12em] text-leaf-700">Příběh metodiky</p>
+            <p className={eyebrow}>Příběh metodiky</p>
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[3.25rem]">
-              Metodika, která vyrostla z kurzů, ne od stolu.
+              Informací měli dost. Chyběla jim linka.
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-muted-foreground">
-              Od roku 2011 učíme v Edu Partners lidi podnikat. Přes 1&nbsp;000 absolventů kurzů podnikání nám ukázalo,
-              kde se projekty nejčastěji lámou. Z těchto zkušeností vznikla metodika VISIBLE7 MICEK®: sedm bran, které
-              vás provedou od nápadu po růst.
+              Metodika VISIBLE7 MICEK® nevznikla od stolu. Vyrostla z kurzu Specialista internetového obchodu a z toho,
+              co nám říkali studenti.
             </p>
           </div>
         </section>
 
+        {/* Jak to vzniklo – vlastními slovy */}
         <section className="bg-muted/40 px-4 py-16 sm:px-8 md:py-24">
+          <div className="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-[16rem_1fr]">
+            {author?.photo && (
+              <img
+                src={author.photo}
+                alt="Michal Míček, autor metodiky VISIBLE7 MICEK®"
+                className="aspect-square w-full rounded-3xl object-cover"
+              />
+            )}
+            <div>
+              <p className={eyebrow}>Jak to vzniklo</p>
+              <div className="mt-4 space-y-4 text-lg leading-relaxed">
+                <p>
+                  „Po třetím nebo čtvrtém běhu kurzu mi studenti začali opakovaně říkat totéž: informací je obrovské
+                  množství, ale nedokážou je spojit do jednoho projektu. Do jedné linky, která vede od nápadu až k
+                  prvním zákazníkům.
+                </p>
+                <p>
+                  Tak jsem vzal model Stage-Gate, podle kterého firmy vyvíjejí nové produkty, a ohnul ho pro lidi, kteří
+                  začínají online. Vzniklo sedm bran: najít nápad, popsat ho, spočítat, postavit, napojit na marketing,
+                  spustit a růst. Každá má svůj smysl a dál jdete, až když ji máte hotovou.
+                </p>
+                <p>
+                  Největší zlom pro většinu studentů přinesla strategie modrého oceánu. Pochopili, že musí najít novou
+                  hodnotu. Ne nutně nový produkt, klidně jen jinak nabídnutou dovednost.“
+                </p>
+              </div>
+              <p className="mt-5 font-semibold">{author?.name ?? "Michal Míček"}, autor metodiky</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Čtyři typy lidí */}
+        <section className="px-4 py-16 sm:px-8 md:py-24">
           <div className="mx-auto max-w-6xl">
-            <p className="text-sm font-bold uppercase tracking-[0.12em] text-leaf-700">Proč vznikla</p>
-            <h2 className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Projekty nekrachují na nápadu. Krachují na třech věcech.
-            </h2>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
-              {BREAKS.map((b, i) => (
-                <div key={b.title} className="rounded-3xl border border-border bg-card p-6">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-leaf-100 text-leaf-700">
-                      <b.icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="text-sm font-bold text-muted-foreground">{i + 1}.</span>
+            <p className={eyebrow}>Pro koho</p>
+            <h2 className={`${h2} max-w-2xl`}>Do kurzu chodí čtyři typy lidí. Všem chybělo totéž.</h2>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {TYPES.map((t) => (
+                <div key={t.title} className="rounded-3xl border border-border bg-card p-6">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-leaf-100 text-leaf-700">
+                    <t.icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 text-lg font-bold">{t.title}</h3>
+                  <p className="mt-1 leading-relaxed text-muted-foreground">{t.text}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+              Chyběl jim celý obraz: jak propojit byznys od prvního nápadu přes čísla, web a marketing až po spuštění a
+              růst. A přesně na projektech, kde tenhle obraz chybí, se lámou tři věci.
+            </p>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {BREAKS.map((b) => (
+                <div key={b.title} className="flex gap-4 rounded-2xl bg-muted/50 p-5">
+                  <b.icon className="mt-0.5 h-5 w-5 shrink-0 text-leaf-700" aria-hidden="true" />
+                  <div>
+                    <p className="font-bold">{b.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{b.text}</p>
                   </div>
-                  <h3 className="mt-4 text-lg font-bold">{b.title}</h3>
-                  <p className="mt-1 leading-relaxed text-muted-foreground">{b.text}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="px-4 py-16 sm:px-8 md:py-24">
+        {/* Sedm bran */}
+        <section className="bg-muted/40 px-4 py-16 sm:px-8 md:py-24">
           <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.12em] text-leaf-700">Co jsme s tím udělali</p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Krok za krokem, s minimem zdrojů.
-              </h2>
+              <p className={eyebrow}>Metoda</p>
+              <h2 className={h2}>Sedm bran. Jedna linka.</h2>
               <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted-foreground">
                 <p>
                   Základem je podnikatelský minimalismus: začít s tím, co máte, ověřit zájem zákazníků a stavět
                   postupně. Nejdřív ověřit, pak investovat.
                 </p>
                 <p>
-                  Cesta je rozdělená do sedmi bran. Na konci každé je kontrolní otázka a dál jdete, až když na ni umíte
-                  odpovědět. Tak se nestane, že stavíte e-shop pro produkt, o který nikdo nestojí.
+                  Metoda je cesta a know-how z kurzů je auto, ve kterém po ní jedete. Nikdo vás nenechá bloudit: v každé
+                  bráně víte, co udělat teď a co počká.
                 </p>
               </div>
             </div>
@@ -129,60 +226,110 @@ const StoryPage = () => {
           </div>
         </section>
 
+        {/* Absolventi */}
+        <section className="px-4 py-16 sm:px-8 md:py-24">
+          <div className="mx-auto max-w-6xl">
+            <p className={eyebrow}>Co se stalo potom</p>
+            <h2 className={`${h2} max-w-2xl`}>Přišli pro dovednost. Odešli s projektem nebo novou prací.</h2>
+            <ul className="mt-10 grid gap-4 md:grid-cols-2">
+              {STORIES.map((s) => (
+                <li key={s} className="flex gap-3 rounded-2xl border border-border bg-card p-5 leading-relaxed">
+                  <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-signal text-signal-foreground">
+                    <Check className="h-3 w-3" strokeWidth={3.5} aria-hidden="true" />
+                  </span>
+                  {s}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-muted-foreground">
+              Některé projekty jsou zatím v přípravě. Jejich autoři je nechtějí zveřejnit dřív, než je spustí, a my to
+              respektujeme.
+            </p>
+          </div>
+        </section>
+
+        {/* Bezpečné prostředí a změna myšlení */}
         <section className="px-3 py-2 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-[1280px] rounded-[2rem] bg-primary px-4 py-16 text-white sm:px-8 md:py-20">
             <div className="mx-auto max-w-3xl">
-              <p className="text-sm font-bold uppercase tracking-[0.12em] text-signal">Jak vám pomůže</p>
+              <p className="text-sm font-bold uppercase tracking-[0.12em] text-signal">O co jde doopravdy</p>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Méně chaosu, víc hotové práce.
+                Cílem není jen byznys. Cílem je jiný pohled na svět.
               </h2>
-              <ul className="mt-8 space-y-4">
-                {HELPS.map((h) => (
-                  <li key={h} className="flex gap-3 text-lg text-white/90">
-                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-signal text-signal-foreground">
-                      <Check className="h-3 w-3" strokeWidth={3.5} aria-hidden="true" />
-                    </span>
-                    {h}
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6 space-y-4 text-lg leading-relaxed text-white/85">
+                <p>
+                  Úspěšný podnikatel je hezký výsledek, ale hlavní je změna myšlení. Naučit se vzít vlastní energii a
+                  přetavit ji do něčeho, co dává smysl a dělá vás spokojenější.
+                </p>
+                <p>
+                  Proto je VISIBLE7 bezpečné prostředí. Můžete se ptát na cokoli, zkoušet a chybovat. Váš projekt nikdo
+                  cizí nevidí a kolem vás jsou lidé, kteří jdou stejnou cestou.
+                </p>
+                <p>
+                  Rok po kurzu si absolventi sami uspořádali setkání. Chtěli se znovu vidět a řekli mi, že se díky kurzu
+                  dívají na svět jinýma očima. Proto teď pořádáme pravidelná čtvrtletní setkání.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
-        <section id="kdo" className="scroll-mt-20 px-4 py-16 sm:px-8 md:py-24">
-          <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[18rem_1fr]">
-            {author?.photo && (
-              <img
-                src={author.photo}
-                alt="Michal Míček, autor metodiky VISIBLE7 MICEK®"
-                className="aspect-square w-full rounded-3xl object-cover"
-              />
-            )}
-            <div>
-              <p className="text-sm font-bold uppercase tracking-[0.12em] text-leaf-700">Kdo za tím stojí</p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">{author?.name}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{author?.bio}</p>
-              <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-                Edu Partners má akreditaci MŠMT pro rekvalifikace a autorizaci MPO pro zkoušku profesní kvalifikace.
-                Kurzy vedeme v Praze a v Ostravě. S metodikou vám pomáhají lektoři a poradci, kteří vlastní byznys sami
-                rozjeli.
+        {/* Pády */}
+        <section className="px-4 py-16 sm:px-8 md:py-24">
+          <div className="mx-auto max-w-3xl">
+            <p className={eyebrow}>Ani mně to nevyšlo hned</p>
+            <h2 className={h2}>Za 15 let jsem si prošel i pády.</h2>
+            <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted-foreground">
+              <p>
+                „Začal jsem podnikat a nedařilo se. Byly chvíle, kdy jsem nevěděl, jestli mám sílu pokračovat. Naučilo
+                mě to dvě věci, které dnes předávám dál.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={start}
-                  className="v7-trap-btn v7-phi-lg inline-flex h-14 items-center justify-center gap-2 pl-7 pr-12 text-base font-bold text-signal-foreground"
+              <p>
+                Zaprvé: nejvíc rozhoduje nastavení mysli. Zadruhé: držet se jedné věci. Kdo chce zároveň stavět domy,
+                otevřít pekárnu a k tomu autoservis, nedotáhne nic. Mám tu výhodu, že dokážu nápad zhmotnit. Spousta
+                lidí tu šanci nemá, a tak ji chci předávat dál.“
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Co tu najdete + autor */}
+        <section id="kdo" className="scroll-mt-20 bg-muted/40 px-4 py-16 sm:px-8 md:py-24">
+          <div className="mx-auto max-w-6xl">
+            <p className={eyebrow}>micek.academy</p>
+            <h2 className={`${h2} max-w-2xl`}>Pod jednou střechou si každý najde to své.</h2>
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              {OFFER.map((o) => (
+                <a
+                  key={o.title}
+                  href={o.to}
+                  {...(o.to.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group flex flex-col rounded-3xl border border-border bg-card p-6 hover:border-primary"
                 >
-                  Diagnostika zdarma <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                </button>
-                <Link
-                  to="/studium"
-                  className="inline-flex items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
-                >
-                  <GraduationCap className="h-5 w-5" aria-hidden="true" /> Studium Specialista internetového obchodu
-                </Link>
-              </div>
+                  <h3 className="text-lg font-bold">{o.title}</h3>
+                  <p className="mt-1 flex-1 leading-relaxed text-muted-foreground">{o.text}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 font-semibold text-leaf-700">
+                    Více <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </a>
+              ))}
+            </div>
+            <p className="mt-8 max-w-3xl text-lg leading-relaxed text-muted-foreground">
+              Za metodikou stojí {author?.name ?? "Michal Míček"}, zakladatel Edu Partners. Vzděláváme od roku 2011,
+              máme akreditaci MŠMT pro rekvalifikace a autorizaci MPO pro zkoušku profesní kvalifikace. Nejste na to
+              sám: učí vás lektoři a mentoři, kteří se marketingem, analytikou, kampaněmi nebo e-shopy živí.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={start}
+                className="v7-trap-btn v7-phi-lg inline-flex h-14 items-center justify-center gap-2 pl-7 pr-12 text-base font-bold text-signal-foreground"
+              >
+                Diagnostika zdarma <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <Link to="/#poradci" className="font-semibold text-primary underline-offset-4 hover:underline">
+                Poznejte lektory
+              </Link>
             </div>
           </div>
         </section>
