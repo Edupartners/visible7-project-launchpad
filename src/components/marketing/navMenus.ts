@@ -62,39 +62,38 @@ export interface NavMenu {
 export const NAV_MENUS: NavMenu[] = [
   {
     id: "proc",
-    label: "Proč VISIBLE7",
+    label: "Co je VISIBLE7",
     columns: [
       {
         items: [
           {
-            title: "Čím jsme jiní",
-            hint: "Plán, tvorba, e-learning a poradci v jedné aplikaci",
+            title: "Příběh metodiky",
+            hint: "Proč vznikla a jak vám pomůže",
             icon: Sprout,
-            to: "/cim-jsme-jini",
+            to: "/pribeh-metodiky",
           },
-          { title: "Metodika VISIBLE7 MICEK®", hint: "Sedm bran od nápadu po růst", icon: Compass, to: "/#jak" },
-          { title: "Poradci z praxe", hint: "Když se zaseknete, zavoláte člověku", icon: UserRound, to: "/#poradci" },
+          { title: "Sedm bran", hint: "Od nápadu po růst, krok za krokem", icon: Compass, to: "/#jak" },
           {
-            title: "Případová studie",
-            hint: "Webový specialista s AI: 4 weby za den",
-            icon: Award,
-            to: "/pripadova-studie/webovy-specialista-s-ai",
+            title: "Čím jsme jiní",
+            hint: "Plán, tvorba, e-learning a mentor v jedné aplikaci",
+            icon: MessagesSquare,
+            to: "/cim-jsme-jini",
           },
         ],
       },
       {
         items: [
           {
-            title: "Proč projekty krachují",
-            hint: "Tři důvody a jak jim předejít",
-            icon: MessagesSquare,
-            to: "/#jak",
+            title: "Lektoři a poradci",
+            hint: "Profíci z praxe, když se zaseknete",
+            icon: UserRound,
+            to: "/#poradci",
           },
           {
-            title: "Kdo za tím stojí",
-            hint: "Edu Partners, učíme podnikat od roku 2011",
-            icon: Users,
-            to: "/#poradci",
+            title: "Případová studie",
+            hint: "Webový specialista s AI: 4 weby za den",
+            icon: Award,
+            to: "/pripadova-studie/webovy-specialista-s-ai",
           },
           { title: "Váš nápad a data", hint: "Kdo co vidí a co jde do AI", icon: Lock, to: "/bezpecnost" },
         ],
@@ -103,9 +102,9 @@ export const NAV_MENUS: NavMenu[] = [
     feature: {
       image: "author",
       title: "1 000+ absolventů kurzů podnikání",
-      text: "Metodika vyrostla z kurzů Edu Partners, ne od stolu. Teď ji máte v aplikaci.",
-      cta: "Jak to funguje",
-      to: "/#uvnitr",
+      text: "Metodika vyrostla z kurzů Edu Partners, ne od stolu. Přečtěte si, proč vznikla.",
+      cta: "Příběh metodiky",
+      to: "/pribeh-metodiky",
     },
   },
   {
