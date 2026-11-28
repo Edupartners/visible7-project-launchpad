@@ -187,7 +187,7 @@ const StoryPage = () => {
 
         {/* Absolventi */}
         <section id="absolventi" className="scroll-mt-20 px-4 py-16 sm:px-8 md:py-24">
-          <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-5xl">
             <p className={eyebrow}>Co se stalo potom</p>
             <h2 className={`${h2} max-w-2xl`}>Přišli pro jednu dovednost. Odešli s projektem nebo s novou prací.</h2>
             <p className="mt-5 max-w-3xl text-lg leading-relaxed text-muted-foreground">
@@ -227,7 +227,7 @@ const StoryPage = () => {
 
         {/* Čtyři typy lidí */}
         <section className="px-4 py-16 sm:px-8 md:py-24">
-          <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-5xl">
             <p className={eyebrow}>Pro koho</p>
             <h2 className={`${h2} max-w-2xl`}>Ke mně do kurzu chodí čtyři typy lidí. Všem chybí to samé.</h2>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -298,7 +298,7 @@ const StoryPage = () => {
 
         {/* Bezpečné prostředí a změna myšlení */}
         <section className="px-3 py-2 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-[1280px] rounded-[2rem] bg-primary px-4 py-16 text-white sm:px-8 md:py-20">
+          <div className="mx-auto max-w-5xl rounded-[2rem] bg-primary px-4 py-16 text-white sm:px-8 md:py-20">
             <div className="mx-auto max-w-3xl">
               <p className="text-sm font-bold uppercase tracking-[0.12em] text-signal">O co jde doopravdy</p>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -349,7 +349,7 @@ const StoryPage = () => {
 
         {/* Co tu najdete + autor */}
         <section id="kdo" className="scroll-mt-20 bg-muted/40 px-4 py-16 sm:px-8 md:py-24">
-          <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-5xl">
             <p className={eyebrow}>micek.academy</p>
             <h2 className={`${h2} max-w-2xl`}>Všechno jsem dal pod jednu střechu. Každý si tu najde to svoje.</h2>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
