@@ -34,7 +34,7 @@ const TYPES: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Store,
     title: "Už podnikám",
-    text: "Byznys mi běží offline a chci online. Řeším růst, lidi a kdy najímat. Říkám jim Chuckové Norrisové.",
+    text: "Říkám jim Chuckové Norrisové. Byznys jim běží, chtějí online a ptají se, kdy najímat lidi a kolik to stojí.",
   },
 ];
 
@@ -123,8 +123,8 @@ const StoryPage = () => {
               Informací měli dost. Chyběla jim linka.
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-muted-foreground">
-              Metodika VISIBLE7 MICEK® nevznikla od stolu. Vyrostla z kurzu Specialista internetového obchodu a z toho,
-              co nám říkali studenti.
+              Tuhle metodiku jsem nevymyslel od stolu. Vyrostla z kurzu Specialista internetového obchodu, z toho, co mi
+              studenti opakovaně říkali. Tak vám to povím celé.
             </p>
           </div>
         </section>
@@ -143,18 +143,18 @@ const StoryPage = () => {
               <p className={eyebrow}>Jak to vzniklo</p>
               <div className="mt-4 space-y-4 text-lg leading-relaxed">
                 <p>
-                  „Po třetím nebo čtvrtém běhu kurzu mi studenti začali opakovaně říkat totéž: informací je obrovské
-                  množství, ale nedokážou je spojit do jednoho projektu. Do jedné linky, která vede od nápadu až k
-                  prvním zákazníkům.
+                  „Někdy po třetím, čtvrtém běhu kurzu mi lidé začali pořád dokola říkat to samé. Informací je opravdu
+                  obrovské množství, ale ve finále si je nedokážou spojit dohromady. Do jednoho projektu, do jedné
+                  linky. A to jsem se jim to tam snažil předat, jak nejlíp to šlo.
                 </p>
                 <p>
-                  Tak jsem vzal model Stage-Gate, podle kterého firmy vyvíjejí nové produkty, a ohnul ho pro lidi, kteří
-                  začínají online. Vzniklo sedm bran: najít nápad, popsat ho, spočítat, postavit, napojit na marketing,
-                  spustit a růst. Každá má svůj smysl a dál jdete, až když ji máte hotovou.
+                  Takže jsem vzal model Stage-Gate, podle kterého firmy vyvíjejí nové produkty, a ohnul jsem si ho na
+                  online byznys. Vzniklo sedm bran a každá má svůj vlastní smysl: najít nápad, popsat ho, napočítat,
+                  postavit, napojit na marketing, spustit a růst.
                 </p>
                 <p>
-                  Největší zlom pro většinu studentů přinesla strategie modrého oceánu. Pochopili, že musí najít novou
-                  hodnotu. Ne nutně nový produkt, klidně jen jinak nabídnutou dovednost.“
+                  Naprostý game changer byl pro většinu lidí modrý oceán. Najednou jim docvaklo, že musí najít novou
+                  hodnotu. A nemusí to být ani produkt, klidně to je dovednost, kterou nabídnou jinak než ostatní.“
                 </p>
               </div>
               <p className="mt-5 font-semibold">{author?.name ?? "Michal Míček"}, autor metodiky</p>
@@ -166,7 +166,7 @@ const StoryPage = () => {
         <section className="px-4 py-16 sm:px-8 md:py-24">
           <div className="mx-auto max-w-6xl">
             <p className={eyebrow}>Pro koho</p>
-            <h2 className={`${h2} max-w-2xl`}>Do kurzu chodí čtyři typy lidí. Všem chybělo totéž.</h2>
+            <h2 className={`${h2} max-w-2xl`}>Ke mně do kurzu chodí čtyři typy lidí. Všem chybí to samé.</h2>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {TYPES.map((t) => (
                 <div key={t.title} className="rounded-3xl border border-border bg-card p-6">
@@ -179,8 +179,9 @@ const StoryPage = () => {
               ))}
             </div>
             <p className="mt-8 max-w-3xl text-lg leading-relaxed text-muted-foreground">
-              Chyběl jim celý obraz: jak propojit byznys od prvního nápadu přes čísla, web a marketing až po spuštění a
-              růst. A přesně na projektech, kde tenhle obraz chybí, se lámou tři věci.
+              Všem chybí jedna věc: jak ten svůj byznys propojit úplně od začátku. Najít nápad, popsat si ho, představit
+              si ho, napočítat ho, sám si ho postavit, napojit na marketing a udělat launch. A kde tohle chybí, tam se
+              projekty lámou na třech věcech.
             </p>
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               {BREAKS.map((b) => (
@@ -204,18 +205,18 @@ const StoryPage = () => {
               <h2 className={h2}>Sedm bran. Jedna linka.</h2>
               <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted-foreground">
                 <p>
-                  Hodně lidí začíná uprostřed: stavějí e-shop dřív, než vědí, pro koho ho dělají a jestli o produkt
-                  vůbec někdo stojí. Brány tomu brání. Každá končí podmínkou a dál jdete, až když ji splníte.
+                  Na metodice se mi nejvíc líbí právě ty brány. Hodně lidí začíná od prostředka. Staví e-shop a
+                  zapomenou na to hlavní: pro koho to dělají a jestli to vůbec někoho zajímá. Brána končí podmínkou a
+                  dál jdete, až když ji splníte. Tím se selhání opravdu extrémně minimalizuje.
                 </p>
                 <p>
-                  Nejdřív zjistíte, jakou hodnotu přinášíte a komu. Pak projekt popíšete v Lean Canvasu a uvidíte ho
-                  celý z ptačí perspektivy. Teprve potom ho spočítáte: je trh dost velký, aby vás uživil? Založit e-shop
-                  za 50 000 Kč, který vydělá 10 000, nedává smysl. Často je lepší začít z druhé strany, s malým byznysem
-                  a minimem peněz.
+                  Nejdřív se podíváte, jaká je ta hodnota a pro koho. Pak si projekt popíšete v Lean Canvasu a vidíte ho
+                  celý, z ptačí perspektivy. Teprve potom jdete do čísel: dává to smysl, uživí vás ten trh? Když někdo
+                  založí e-shop za 50 000 Kč a vydělá 10 000, tak to prostě smysl nedává. Musí začít z druhé strany.
                 </p>
                 <p>
-                  Základem je podnikatelský minimalismus: nejdřív ověřit, pak investovat. Metoda je cesta a know-how z
-                  kurzů je auto, ve kterém po ní jedete.
+                  Metoda je cesta a know-how z kurzů je auto, ve kterém po ní jedete. Nejdřív ověřit, pak investovat.
+                  Tomu říkám podnikatelský minimalismus.
                 </p>
               </div>
             </div>
@@ -236,7 +237,7 @@ const StoryPage = () => {
         <section className="px-4 py-16 sm:px-8 md:py-24">
           <div className="mx-auto max-w-6xl">
             <p className={eyebrow}>Co se stalo potom</p>
-            <h2 className={`${h2} max-w-2xl`}>Přišli pro dovednost. Odešli s projektem nebo novou prací.</h2>
+            <h2 className={`${h2} max-w-2xl`}>Přišli pro jednu dovednost. Odešli s projektem nebo s novou prací.</h2>
             <ul className="mt-10 grid gap-4 md:grid-cols-2">
               {STORIES.map((s) => (
                 <li key={s} className="flex gap-3 rounded-2xl border border-border bg-card p-5 leading-relaxed">
@@ -248,8 +249,8 @@ const StoryPage = () => {
               ))}
             </ul>
             <p className="mt-6 text-sm text-muted-foreground">
-              Některé projekty jsou zatím v přípravě. Jejich autoři je nechtějí zveřejnit dřív, než je spustí, a my to
-              respektujeme.
+              Takových lidí je opravdu hodně. Některé projekty jsou ještě v přípravě a nebylo by fér je sdílet dřív, než
+              je jejich autoři spustí.
             </p>
           </div>
         </section>
@@ -264,16 +265,17 @@ const StoryPage = () => {
               </h2>
               <div className="mt-6 space-y-4 text-lg leading-relaxed text-white/85">
                 <p>
-                  Úspěšný podnikatel je hezký výsledek, ale hlavní je změna myšlení. Naučit se vzít vlastní energii a
-                  přetavit ji do něčeho, co dává smysl a dělá vás spokojenější.
+                  Ultimátním cílem není být jenom úspěšný podnikatel. Je to změna myšlení. Vzít si svoji energii a
+                  předělat ji do něčeho, co vás udělá šťastnějším. VISIBLE7 je ve finále jen ta cesta.
                 </p>
                 <p>
-                  Proto je VISIBLE7 bezpečné prostředí. Můžete se ptát na cokoli, zkoušet a chybovat. Váš projekt nikdo
-                  cizí nevidí a kolem vás jsou lidé, kteří jdou stejnou cestou.
+                  A je to bezpečné prostředí. Můžete se ptát na cokoli, zkoušet a chybovat. Váš projekt nikdo cizí
+                  nevidí a kolem sebe máte lidi, kteří jdou stejnou cestou.
                 </p>
                 <p>
-                  Rok po kurzu si absolventi sami uspořádali setkání. Chtěli se znovu vidět a řekli mi, že se díky kurzu
-                  dívají na svět jinýma očima. Proto teď pořádáme pravidelná čtvrtletní setkání.
+                  Nedávno jsem se potkal s absolventy po roce. Sami si udělali večírek, chtěli se vidět a řekli mi, že
+                  jim to v životě pomohlo dívat se na svět jinýma očima. Tohle mě na tom baví nejvíc. Proto teď děláme
+                  pravidelná čtvrtletní setkání.
                 </p>
               </div>
             </div>
@@ -287,13 +289,13 @@ const StoryPage = () => {
             <h2 className={h2}>Za 15 let jsem si prošel i pády.</h2>
             <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted-foreground">
               <p>
-                „Začal jsem podnikat a nedařilo se. Byly chvíle, kdy jsem nevěděl, jestli mám sílu pokračovat. Naučilo
-                mě to dvě věci, které dnes předávám dál.
+                „Začal jsem podnikat a nedařilo se. Byly chvíle, kdy jsem nevěděl, jestli mám sílu jít dál. Ve finále mě
+                to naučilo dvě věci, které dnes předávám dál.
               </p>
               <p>
-                Zaprvé: nejvíc rozhoduje nastavení mysli. Zadruhé: držet se jedné věci. Kdo chce zároveň stavět domy,
-                otevřít pekárnu a k tomu autoservis, nedotáhne nic. Mám tu výhodu, že dokážu nápad zhmotnit. Spousta
-                lidí tu šanci nemá, a tak ji chci předávat dál.“
+                Zaprvé, je to opravdu otázka nastavení mysli. Zadruhé, držet se svého oboru. Když chcete stavět domy, k
+                tomu zakládat pekárnu a ještě mít autoservis, nedotáhnete nic. Já mám v rukou nápad, který to dokáže
+                zhmotnit. Spousta lidí tu šanci nemá, takže ji chci předávat dál.“
               </p>
             </div>
           </div>
@@ -303,7 +305,7 @@ const StoryPage = () => {
         <section id="kdo" className="scroll-mt-20 bg-muted/40 px-4 py-16 sm:px-8 md:py-24">
           <div className="mx-auto max-w-6xl">
             <p className={eyebrow}>micek.academy</p>
-            <h2 className={`${h2} max-w-2xl`}>Pod jednou střechou si každý najde to své.</h2>
+            <h2 className={`${h2} max-w-2xl`}>Všechno jsem dal pod jednu střechu. Každý si tu najde to svoje.</h2>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {OFFER.map((o) => (
                 <a
