@@ -11,17 +11,17 @@ const WHY = [
   {
     icon: Briefcase,
     title: "Jen z praxe",
-    text: "Každý lektor se tím, co učí, opravdu živí. Kampaně, analytika, e-shopy, účetnictví nebo právo. Žádná teorie z učebnic.",
+    text: "Každý lektor učí to, co sám dělá: kampaně, analytiku, e-shopy, účetnictví nebo právo. Žádná teorie z učebnic.",
   },
   {
     icon: GraduationCap,
     title: "Lektor je zároveň mentor",
-    text: `Ve studiu se s lektory potkáte na ${STUDY.sessions} setkáních a probíráte s nimi svůj vlastní projekt, ne cizí příklady.`,
+    text: `Ve studiu máte s lektory ${STUDY.sessions} setkání. Řešíte na nich svůj projekt, ne cizí příklady.`,
   },
   {
     icon: MessagesSquare,
     title: "Když se zaseknete",
-    text: `Domluvíte si konzultaci s konkrétním člověkem: ${CONSULTATION.minutes} minut, orientačně ${CONSULTATION.price.toLocaleString("cs-CZ")} Kč.`,
+    text: `Zavoláte konkrétnímu člověku. Konzultace trvá ${CONSULTATION.minutes} minut a stojí orientačně ${CONSULTATION.price.toLocaleString("cs-CZ")} Kč.`,
   },
 ];
 
@@ -58,8 +58,8 @@ const LecturersPage = () => {
               Učí vás profíci z praxe. Nejste v tom sami.
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-muted-foreground">
-              Není to one man show. Za kurzy stojí {ADVISORS.length} lidí, kteří se marketingem, e-shopy, daty,
-              účetnictvím nebo právem každý den živí. A to, co dělají, vám umí předat.
+              Není to one man show. Učí vás {ADVISORS.length} lidí z praxe: marketing, e-shopy, data, účetnictví i
+              právo. Dělají to každý den a umí to předat dál.
             </p>
           </div>
         </section>
