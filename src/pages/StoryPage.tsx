@@ -147,7 +147,7 @@ const StoryPage = () => {
             </h1>
             <p className="mt-6 text-xl leading-relaxed text-muted-foreground">
               Tuhle metodiku jsem nevymyslel od stolu. Vyrostla z kurzu Specialista internetového obchodu, z toho, co mi
-              studenti opakovaně říkali. Tak vám to povím celé.
+              studenti opakovaně říkali.
             </p>
           </div>
         </section>
