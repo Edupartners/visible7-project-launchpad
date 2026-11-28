@@ -336,8 +336,9 @@ const StoryPage = () => {
               </p>
               <p>
                 Zaprvé, je to opravdu otázka nastavení mysli. Zadruhé, držet se svého oboru. Když chcete stavět domy, k
-                tomu zakládat pekárnu a ještě mít autoservis, nedotáhnete nic. Já mám v rukou nápad, který to dokáže
-                zhmotnit. Spousta lidí tu šanci nemá, takže ji chci předávat dál.
+                tomu zakládat pekárnu a ještě mít autoservis, nedotáhnete nic. Já jsem měl tu možnost: zkušenosti, lidi
+                z praxe kolem sebe a firmu, se kterou to můžu dělat. Spousta lidí takovou šanci nemá, tak ji chci dát
+                dál jim.
               </p>
               <p>
                 A ještě jedna věc: zkušenost je opravdu nepřenositelná. To, že se vám zrovna nedaří, je ve finále cesta
