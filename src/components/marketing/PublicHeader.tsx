@@ -215,17 +215,27 @@ export const PublicHeader = ({ onStart }: { onStart: () => void }) => {
 
         <div className="flex shrink-0 items-center gap-1 text-sm font-semibold sm:gap-2">
           {email ? (
-            <Link
-              to="/home"
-              title={`Přihlášen: ${email}`}
-              className="v7-trap-btn v7-phi-sm inline-flex items-center gap-2 whitespace-nowrap py-1.5 pl-1.5 pr-9 font-bold text-signal-foreground"
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-white">
+            <>
+              {/* Mobil: jen kolečko s iniciálami, aby se vešlo tlačítko menu */}
+              <Link
+                to="/home"
+                title={`Přihlášen: ${email}`}
+                aria-label="Moje aplikace"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-xs font-bold text-white ring-2 ring-signal sm:hidden"
+              >
                 {(email.split("@")[0] || "?").slice(0, 2).toUpperCase()}
-              </span>
-              <span className="hidden sm:inline">Moje aplikace</span>
-              <span className="sm:hidden">Aplikace</span>
-            </Link>
+              </Link>
+              <Link
+                to="/home"
+                title={`Přihlášen: ${email}`}
+                className="v7-trap-btn v7-phi-sm hidden items-center gap-2 whitespace-nowrap py-1.5 pl-1.5 pr-9 font-bold text-signal-foreground sm:inline-flex"
+              >
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-white">
+                  {(email.split("@")[0] || "?").slice(0, 2).toUpperCase()}
+                </span>
+                Moje aplikace
+              </Link>
+            </>
           ) : (
             <>
               <Link to="/home" className="rounded-lg px-2 py-2 text-primary hover:underline sm:px-3">
