@@ -394,25 +394,25 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
           {/* Čtvrtletní setkání: prezentace projektů */}
           <div
             id="setkani"
-            className="mx-auto mt-10 grid max-w-3xl scroll-mt-24 gap-4 rounded-2xl border-2 border-signal bg-card p-5 text-left sm:grid-cols-[1fr_auto] sm:items-center sm:p-6"
+            className="mx-auto mt-10 grid max-w-4xl scroll-mt-24 gap-6 rounded-3xl border-2 border-signal bg-card p-4 text-left sm:p-6 md:grid-cols-[1.1fr_1fr] md:items-center"
           >
+            <MeetingPhotos mosaic />
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-leaf-700">Každé čtvrtletí naživo</p>
-              <p className="mt-1 text-lg font-bold leading-snug">Prezentace projektů a diskuse</p>
-              <p className="mt-1 text-[15px] text-muted-foreground">
+              <p className="mt-2 text-2xl font-extrabold leading-tight tracking-tight">Prezentace projektů a diskuse</p>
+              <p className="mt-2 text-muted-foreground">
                 Ukážete, kam se váš projekt posunul, a společně ho probereme s mentorem i ostatními studenty.
               </p>
-              <p className="mt-2 text-sm font-semibold">
+              <div className="mt-4 rounded-xl bg-primary px-4 py-3 text-white">
+                <p className="text-xs font-semibold text-signal">Nulté setkání</p>
+                <p className="font-bold">čt 7.&nbsp;1.&nbsp;2027, 17–20&nbsp;h</p>
+                <p className="text-sm text-white/80">Podolská 50, Praha&nbsp;4</p>
+              </div>
+              <p className="mt-3 text-sm font-semibold">
                 Pro studenty a absolventy kurzu Specialista internetového obchodu. Pozvánku dostanete e-mailem.
               </p>
             </div>
-            <div className="rounded-xl bg-primary px-4 py-3 text-white sm:min-w-[14rem]">
-              <p className="text-xs font-semibold text-signal">Nulté setkání</p>
-              <p className="font-bold">čt 7.&nbsp;1.&nbsp;2027, 17–20&nbsp;h</p>
-              <p className="text-sm text-white/80">Podolská 50, Praha&nbsp;4</p>
-            </div>
           </div>
-          <MeetingPhotos />
           <div id="video" className="mx-auto mt-12 max-w-3xl scroll-mt-24">
             <HeroVideo photo={author?.photo} />
           </div>
