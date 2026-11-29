@@ -396,7 +396,7 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
             id="setkani"
             className="mx-auto mt-10 grid max-w-3xl scroll-mt-24 gap-5 rounded-3xl border-2 border-signal bg-card p-4 text-left sm:p-6 md:grid-cols-[15rem_1fr] md:items-center"
           >
-            <MeetingPhotos mosaic />
+            <MeetingPhotos />
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-leaf-700">Každé čtvrtletí naživo</p>
               <p className="mt-2 text-2xl font-extrabold leading-tight tracking-tight">Prezentace projektů a diskuse</p>
