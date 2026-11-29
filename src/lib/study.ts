@@ -46,3 +46,13 @@ export function studyOffer(shop: ShopSettings) {
 
 /** 1 místo, 2–4 místa, 5+ míst */
 export const seatsLabel = (n: number) => `${n} ${n === 1 ? "místo" : n < 5 ? "místa" : "míst"}`;
+
+/** Akreditovaná rekvalifikace přes Edu Partners (plná verze kurzu, možnost úhrady přes Úřad práce). */
+export const REQUAL = {
+  price: 49000,
+  hours: 201,
+  dates: "1. 2. – 19. 3. 2027",
+  format: "Online s lektorem, max. 15 lidí v kurzu",
+  code: "132 026 027 506",
+  url: "https://www.edu-partners.cz/",
+};

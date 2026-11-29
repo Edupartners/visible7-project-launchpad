@@ -9,7 +9,7 @@ import { supabase } from "@/integrations/visible7/client";
 import { track } from "@/lib/track";
 import { CONSULTATION } from "@/lib/advisors";
 import { SPECIALIST_TITLE } from "@/lib/certificates";
-import { STUDY, STUDY_ITEMS, studyOpen } from "@/lib/study";
+import { STUDY, STUDY_ITEMS, studyOpen, REQUAL } from "@/lib/study";
 import { StudyCtas, StudyPrice } from "@/components/marketing/StudySection";
 import { EXAM_PRICES, NSK_QUALIFICATION } from "@/lib/qualification";
 
@@ -297,6 +297,46 @@ const PricingPage = () => {
                 měsíc studia. Fakturuje Edu Partners s.r.o.
               </p>
             </div>
+          </div>
+          <div
+            id="rekvalifikace"
+            className="mt-4 grid scroll-mt-24 gap-6 rounded-2xl border border-border bg-card p-6 md:grid-cols-[1fr_auto] md:items-center"
+          >
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-semibold text-muted-foreground">Rekvalifikace s Edu Partners</h2>
+                <span className="rounded-full bg-leaf-100 px-2.5 py-0.5 text-xs font-semibold text-leaf-700">
+                  Akreditace MŠMT
+                </span>
+              </div>
+              <p className="mt-2 text-3xl font-extrabold tracking-tight">{kc(REQUAL.price)}</p>
+              <p className="text-sm text-muted-foreground">
+                Možnost úhrady přes Úřad práce (zvolená rekvalifikace). O žádosti rozhoduje úřad.
+              </p>
+              <ul className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+                {[
+                  `${STUDY.name}: plný kurz, ${REQUAL.hours} hodin`,
+                  `Termín ${REQUAL.dates}`,
+                  REQUAL.format,
+                  `Zkouška profesní kvalifikace ${NSK_QUALIFICATION.code} v ceně`,
+                ].map((it) => (
+                  <li key={it} className="flex gap-2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" strokeWidth={3} />
+                    {it}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-xs text-muted-foreground">Kód kurzu v Databázi rekvalifikací: {REQUAL.code}</p>
+            </div>
+            <a
+              href={REQUAL.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("requal_click", { from: "cenik" })}
+              className="inline-flex h-12 items-center justify-center rounded-xl border-2 border-primary px-6 font-bold text-primary hover:bg-primary hover:text-white"
+            >
+              Přihláška na edu-partners.cz
+            </a>
           </div>
           <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm">
