@@ -54,5 +54,5 @@ export const REQUAL = {
   dates: "1. 2. – 19. 3. 2027",
   format: "Online s lektorem, max. 15 lidí v kurzu",
   code: "132 026 027 506",
-  url: "https://www.edu-partners.cz/",
+  url: "https://www.edu-partners.cz/specialista-ka-internetoveho-obchodu2024-edition/",
 };
