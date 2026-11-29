@@ -36,11 +36,10 @@ export function MeetingPhotos({ mosaic = false }: { mosaic?: boolean }) {
   if (mosaic)
     return (
       <div>
-        {thumb(0, "aspect-[4/3]")}
-        <div className="mt-2 grid grid-cols-3 gap-2">
-          {LAST_MEETING.photos.slice(1).map((_, j) => thumb(j + 1, "aspect-square"))}
+        <div className="grid grid-cols-4 gap-1.5 md:grid-cols-2">
+          {LAST_MEETING.photos.map((_, i) => thumb(i, "aspect-[4/3]"))}
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">{LAST_MEETING.label}</p>
+        <p className="mt-1.5 text-xs text-muted-foreground">{LAST_MEETING.label}</p>
         {zoom}
       </div>
     );
