@@ -12,6 +12,7 @@ import { FearsSection } from "@/components/marketing/FearsSection";
 import { FEARS } from "@/lib/fears";
 import { PublicHeader } from "@/components/marketing/PublicHeader";
 import { TrustBand } from "@/components/marketing/TrustBand";
+import { MeetingPhotos } from "@/components/marketing/MeetingPhotos";
 import { FeaturedCourses } from "@/components/marketing/FeaturedCourses";
 import { EXAM_PRICES, NSK_QUALIFICATION } from "@/lib/qualification";
 import {
@@ -411,6 +412,7 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
               <p className="text-sm text-white/80">Podolská 50, Praha&nbsp;4</p>
             </div>
           </div>
+          <MeetingPhotos />
           <div id="video" className="mx-auto mt-12 max-w-3xl scroll-mt-24">
             <HeroVideo photo={author?.photo} />
           </div>
