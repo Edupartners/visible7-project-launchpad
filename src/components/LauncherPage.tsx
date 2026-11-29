@@ -399,11 +399,16 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
             <MeetingPhotos />
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-leaf-700">Každé čtvrtletí naživo</p>
-              <p className="mt-2 text-2xl font-extrabold leading-tight tracking-tight">Prezentace projektů a diskuse</p>
-              <p className="mt-2 text-muted-foreground">
+              <p className="mt-2 text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">
+                Prezentace projektů a diskuse
+              </p>
+              <p className="mt-2 hidden text-muted-foreground sm:block">
                 Ukážete, kam se váš projekt posunul, a společně ho probereme s mentorem i ostatními studenty.
               </p>
-              <div className="mt-4 rounded-xl bg-primary px-4 py-3 text-white">
+              <p className="mt-3 rounded-xl bg-primary px-4 py-2.5 text-sm text-white sm:hidden">
+                <b className="text-signal">Nulté setkání:</b> čt 7.&nbsp;1.&nbsp;2027, 17–20&nbsp;h, Podolská 50
+              </p>
+              <div className="mt-4 hidden rounded-xl bg-primary px-4 py-3 text-white sm:block">
                 <p className="text-xs font-semibold text-signal">Nulté setkání</p>
                 <p className="font-bold">čt 7.&nbsp;1.&nbsp;2027, 17–20&nbsp;h</p>
                 <p className="text-sm text-white/80">Podolská 50, Praha&nbsp;4</p>
