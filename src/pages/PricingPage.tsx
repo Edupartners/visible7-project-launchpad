@@ -300,13 +300,13 @@ const PricingPage = () => {
           </div>
           <div
             id="rekvalifikace"
-            className="mt-4 grid scroll-mt-24 gap-6 rounded-2xl border border-border bg-card p-6 md:grid-cols-[1fr_auto] md:items-center"
+            className="mt-4 grid scroll-mt-24 gap-6 rounded-2xl border-2 border-[#1d3a8a] bg-card p-6 md:grid-cols-[1fr_auto] md:items-center"
           >
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="font-semibold text-muted-foreground">Rekvalifikace s Edu Partners</h2>
-                <span className="rounded-full bg-leaf-100 px-2.5 py-0.5 text-xs font-semibold text-leaf-700">
-                  Akreditace MŠMT
+                <span className="rounded-full bg-[#1d3a8a]/10 px-2.5 py-0.5 text-xs font-semibold text-[#1d3a8a]">
+                  Akreditace MŠMT · Úřad práce
                 </span>
               </div>
               <p className="mt-2 text-3xl font-extrabold tracking-tight">{kc(REQUAL.price)}</p>
@@ -328,15 +328,26 @@ const PricingPage = () => {
               </ul>
               <p className="mt-3 text-xs text-muted-foreground">Kód kurzu v Databázi rekvalifikací: {REQUAL.code}</p>
             </div>
-            <a
-              href={REQUAL.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("requal_click", { from: "cenik" })}
-              className="inline-flex h-12 items-center justify-center rounded-xl border-2 border-primary px-6 font-bold text-primary hover:bg-primary hover:text-white"
-            >
-              Přihláška na edu-partners.cz
-            </a>
+            <div className="flex flex-col items-stretch gap-2 md:items-end">
+              <a
+                href={REQUAL.upUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("requal_click", { from: "cenik", to: "up" })}
+                className="inline-flex h-12 items-center justify-center rounded-xl bg-[#1d3a8a] px-6 font-bold text-white hover:bg-[#162d6b]"
+              >
+                Přihlásit se na portálu ÚP
+              </a>
+              <a
+                href={REQUAL.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track("requal_click", { from: "cenik", to: "edu" })}
+                className="text-center text-sm font-semibold text-[#1d3a8a] underline-offset-4 hover:underline"
+              >
+                Více o kurzu na edu-partners.cz
+              </a>
+            </div>
           </div>
           <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm">

@@ -49,10 +49,12 @@ export const seatsLabel = (n: number) => `${n} ${n === 1 ? "místo" : n < 5 ? "m
 
 /** Akreditovaná rekvalifikace přes Edu Partners (plná verze kurzu, možnost úhrady přes Úřad práce). */
 export const REQUAL = {
-  price: 49000,
+  price: 49900,
   hours: 201,
   dates: "1. 2. – 19. 3. 2027",
   format: "Online s lektorem, max. 15 lidí v kurzu",
   code: "132 026 027 506",
   url: "https://www.edu-partners.cz/specialista-ka-internetoveho-obchodu2024-edition/",
+  /** Přihláška přímo na portálu Úřadu práce */
+  upUrl: "https://up.gov.cz/vyhledani-rekvalifikacniho-kurzu#/rekvalifikacni-kurz-detail/27266",
 };
