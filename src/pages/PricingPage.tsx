@@ -315,8 +315,8 @@ const PricingPage = () => {
               </p>
               <ul className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
                 {[
+                  `Intenzivní kurz: ${REQUAL.sessions} setkání za ${REQUAL.months} měsíce (${REQUAL.dates})`,
                   `${STUDY.name}: plný kurz, ${REQUAL.hours} hodin`,
-                  `Termín ${REQUAL.dates}`,
                   REQUAL.format,
                   `Zkouška profesní kvalifikace ${NSK_QUALIFICATION.code} v ceně`,
                 ].map((it) => (

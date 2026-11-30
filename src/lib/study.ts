@@ -52,7 +52,9 @@ export const REQUAL = {
   price: 49900,
   hours: 201,
   dates: "1. 2. – 19. 3. 2027",
-  format: "Online s lektorem, max. 15 lidí v kurzu",
+  format: "Online s lektorem, max. 15 lidí v kurzu, možnost i prezenčně v Praze",
+  sessions: 25,
+  months: 2,
   code: "132 026 027 506",
   url: "https://www.edu-partners.cz/specialista-ka-internetoveho-obchodu2024-edition/",
   /** Přihláška přímo na portálu Úřadu práce */
