@@ -351,20 +351,22 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
               <Award className="h-4 w-4 shrink-0 text-leaf-600" aria-hidden="true" />
               <span>Edu Partners · vzděláváme od roku 2011</span>
             </p>
-            <h1 className="mt-8 font-extrabold tracking-[-0.035em]">
-              <span className="block text-[2.3rem] leading-[1.08] min-[400px]:text-[2.7rem] sm:text-6xl lg:text-[4.25rem]">
-                Staňte se specialistou na online byznys. Kompletní program od nápadu po marketing, s&nbsp;mentory na vlastním projektu.
-              </span>
-              <span className="mt-8 block text-lg font-bold leading-relaxed sm:text-xl tracking-normal text-foreground sm:text-[1.375rem]">
-                Získejte profesní kvalifikaci{" "}
-                <span className="box-decoration-clone bg-[linear-gradient(transparent_58%,hsl(var(--signal))_58%,hsl(var(--signal))_92%,transparent_92%)] px-[0.15em] text-primary">
-                  Specialista internetového obchodu.
-                </span>
-              </span>
+            <h1 className="mt-8 text-[2.3rem] font-extrabold leading-[1.08] tracking-[-0.035em] min-[400px]:text-[2.7rem] sm:text-6xl lg:text-[4.25rem]">
+              Staňte se specialistou na&nbsp;online byznys
             </h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl sm:text-[1.375rem]">
-              Vy máte sílu budovat. My máme systém: {STUDY.sessions} setkání se seniorními poradci, e-learning, vlastní
-              projekt, osvědčení.
+            <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-lg font-semibold text-foreground sm:text-xl">
+              {["Kompletní program", "S mentory", "Na vlastním projektu"].map((t) => (
+                <li key={t} className="inline-flex items-center gap-2">
+                  <Check className="h-5 w-5 shrink-0 text-leaf-600" aria-hidden="true" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-base text-muted-foreground sm:text-lg">
+              Zakončeno profesní kvalifikací{" "}
+              <span className="box-decoration-clone bg-[linear-gradient(transparent_58%,hsl(var(--signal))_58%,hsl(var(--signal))_92%,transparent_92%)] px-[0.15em] font-semibold text-primary">
+                Specialista internetového obchodu
+              </span>
             </p>
             <div className="mt-10 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
               <Cta
