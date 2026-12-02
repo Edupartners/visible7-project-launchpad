@@ -430,52 +430,6 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
           </div>
         </section>
 
-        {/* Absolventi: odpověď na nejčastější otázku „pomohlo to někomu?“ */}
-        <section id="absolventi" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-16 sm:px-8 md:pt-20 lg:px-12">
-          <div className="grid gap-8 rounded-3xl border-2 border-signal bg-card p-5 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
-            <div>
-              <p className="text-sm font-bold uppercase tracking-[0.08em] text-leaf-700">Pomohlo to někomu?</p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Ptáme se absolventů i po roce.
-              </h2>
-              <p className="mt-4 text-lg text-muted-foreground">
-                Přišli pro jednu dovednost. Odešli s vlastním projektem nebo s novou prací.
-              </p>
-              <Link
-                to="/pribeh-metodiky#absolventi"
-                className="mt-6 inline-flex items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
-              >
-                Příběhy absolventů <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <ul className="space-y-3">
-              {[
-                [
-                  "julie",
-                  "Julie",
-                  "Postavila na WordPressu tržiště pro africkou zemi, kde nic takového nebylo. Funguje dodnes.",
-                ],
-                ["beata", "Beata", "Našla svůj obor a začala pracovat v Alze jako copywriterka."],
-                ["sylva", "Sylva", "Z doktorandky japanologie copywriterka, která se tím živí."],
-              ].map(([id, name, t]) => (
-                <li
-                  key={id}
-                  className="grid grid-cols-[3rem_1fr] items-center gap-x-3 gap-y-2 rounded-2xl bg-muted/50 p-4 leading-relaxed sm:grid-cols-[3.5rem_1fr] sm:gap-x-4"
-                >
-                  <img
-                    src={`/absolventi/${id}.webp`}
-                    alt={`${name}, absolventka kurzu`}
-                    className="h-12 w-12 rounded-full object-cover sm:row-span-2 sm:h-14 sm:w-14"
-                    loading="lazy"
-                  />
-                  <b className="sm:self-end">{name}</b>
-                  <span className="col-span-2 sm:col-span-1 sm:col-start-2 sm:self-start">{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         {/* Rozcestník: každý začíná jinde */}
         <section id="cesty" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-8 md:py-24 lg:px-12">
           <div className="max-w-2xl">
@@ -489,7 +443,7 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
               potřebujete.
             </p>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
             {PATHS.map((p) => {
               const inner = (
                 <>
@@ -666,7 +620,9 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
             <div className="mx-auto max-w-6xl px-4 sm:px-8 lg:px-12">
               <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <div className="max-w-2xl">
-                  <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Sedm bran od nápadu po růst</h2>
+                  <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                    Máme systém: sedm bran od nápadu po růst
+                  </h2>
                   <p className="mt-3 text-white/70">
                     Projekty nejčastěji krachují na chybějících dovednostech, marketingu a mylné představě o číslech.
                     Proto jdete krok za krokem a mezi branami je vždy kontrolní otázka: dál jdete, až když na ni umíte
@@ -751,6 +707,52 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
         </section>
 
         <FearsSection from="landing" />
+
+        {/* Absolventi: odpověď na nejčastější otázku „pomohlo to někomu?“ */}
+        <section id="absolventi" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-16 sm:px-8 md:pt-20 lg:px-12">
+          <div className="grid gap-8 rounded-3xl border-2 border-signal bg-card p-5 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.08em] text-leaf-700">Pomohlo to někomu?</p>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                Ptáme se absolventů i po roce.
+              </h2>
+              <p className="mt-4 text-lg text-muted-foreground">
+                Přišli pro jednu dovednost. Odešli s vlastním projektem nebo s novou prací.
+              </p>
+              <Link
+                to="/pribeh-metodiky#absolventi"
+                className="mt-6 inline-flex items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
+              >
+                Příběhy absolventů <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <ul className="space-y-3">
+              {[
+                [
+                  "julie",
+                  "Julie",
+                  "Postavila na WordPressu tržiště pro africkou zemi, kde nic takového nebylo. Funguje dodnes.",
+                ],
+                ["beata", "Beata", "Našla svůj obor a začala pracovat v Alze jako copywriterka."],
+                ["sylva", "Sylva", "Z doktorandky japanologie copywriterka, která se tím živí."],
+              ].map(([id, name, t]) => (
+                <li
+                  key={id}
+                  className="grid grid-cols-[3rem_1fr] items-center gap-x-3 gap-y-2 rounded-2xl bg-muted/50 p-4 leading-relaxed sm:grid-cols-[3.5rem_1fr] sm:gap-x-4"
+                >
+                  <img
+                    src={`/absolventi/${id}.webp`}
+                    alt={`${name}, absolventka kurzu`}
+                    className="h-12 w-12 rounded-full object-cover sm:row-span-2 sm:h-14 sm:w-14"
+                    loading="lazy"
+                  />
+                  <b className="sm:self-end">{name}</b>
+                  <span className="col-span-2 sm:col-span-1 sm:col-start-2 sm:self-start">{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {/* Ceník – krátce, celý ceník je na /cenik */}
         <section id="cenik" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-8 lg:px-12 md:py-28">
