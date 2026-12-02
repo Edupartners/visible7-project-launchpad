@@ -294,6 +294,50 @@ const CertificationPage = () => {
           </div>
         </section>
 
+        {/* Profesní kvalifikace */}
+        <section className="px-3 py-2 sm:px-6 lg:px-10">
+          <div className="mx-auto max-w-[1280px] overflow-hidden rounded-[2rem] bg-leaf-500 text-white">
+            <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-8 lg:px-12 md:grid-cols-[1.3fr_1fr] md:py-20">
+              <div>
+                <p className="font-semibold text-white/80">Ve studiu v ceně</p>
+                <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                  Státem uznaná profesní kvalifikace
+                </h2>
+                <p className="mt-4 text-lg text-white/85">
+                  Studium zakončíte zkouškou profesní kvalifikace <strong>{NSK_QUALIFICATION.name}</strong> podle zákona
+                  č. 179/2006 Sb. Zkoušku pořádá Edu Partners jako autorizovaná osoba. Osvědčení o profesní kvalifikaci
+                  je uznané státem a platí v celé ČR.
+                </p>
+                <p className="mt-3 text-sm text-white/75">
+                  Bez studia lze zkoušku složit i samostatně: {kc(EXAM_PRICES.regular)}, pro členy VISIBLE7{" "}
+                  {kc(EXAM_PRICES.member)}.
+                </p>
+                <a
+                  href={NSK_QUALIFICATION.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-6 inline-block font-semibold underline underline-offset-4 hover:no-underline"
+                >
+                  Kvalifikace v Národní soustavě kvalifikací
+                </a>
+              </div>
+              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/20">
+                {[
+                  ["Kód kvalifikace", NSK_QUALIFICATION.code],
+                  ["Úroveň", `EQF ${NSK_QUALIFICATION.eqf}`],
+                  ["Uznává", "Národní soustava kvalifikací"],
+                  ["Zkouška", "závěrečný den v Praze"],
+                ].map(([l, v]) => (
+                  <div key={l} className="bg-leaf-700 p-5">
+                    <dt className="text-sm text-white/70">{l}</dt>
+                    <dd className="mt-1 text-xl font-bold">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+
         {/* Co všechno dostanete */}
         <section className="px-3 py-2 sm:px-6 lg:px-10">
           <div className="mx-auto max-w-[1280px] rounded-[2rem] bg-leaf-50 py-16 md:py-20">
@@ -430,50 +474,6 @@ const CertificationPage = () => {
           </ol>
         </section>
 
-        {/* Profesní kvalifikace */}
-        <section className="px-3 py-2 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-[1280px] overflow-hidden rounded-[2rem] bg-leaf-500 text-white">
-            <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-8 lg:px-12 md:grid-cols-[1.3fr_1fr] md:py-20">
-              <div>
-                <p className="font-semibold text-white/80">Ve studiu v ceně</p>
-                <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                  Státem uznaná profesní kvalifikace
-                </h2>
-                <p className="mt-4 text-lg text-white/85">
-                  Studium zakončíte zkouškou profesní kvalifikace <strong>{NSK_QUALIFICATION.name}</strong> podle zákona
-                  č. 179/2006 Sb. Zkoušku pořádá Edu Partners jako autorizovaná osoba. Osvědčení o profesní kvalifikaci
-                  je uznané státem a platí v celé ČR.
-                </p>
-                <p className="mt-3 text-sm text-white/75">
-                  Bez studia lze zkoušku složit i samostatně: {kc(EXAM_PRICES.regular)}, pro členy VISIBLE7{" "}
-                  {kc(EXAM_PRICES.member)}.
-                </p>
-                <a
-                  href={NSK_QUALIFICATION.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-6 inline-block font-semibold underline underline-offset-4 hover:no-underline"
-                >
-                  Kvalifikace v Národní soustavě kvalifikací
-                </a>
-              </div>
-              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/20">
-                {[
-                  ["Kód kvalifikace", NSK_QUALIFICATION.code],
-                  ["Úroveň", `EQF ${NSK_QUALIFICATION.eqf}`],
-                  ["Uznává", "Národní soustava kvalifikací"],
-                  ["Zkouška", "závěrečný den v Praze"],
-                ].map(([l, v]) => (
-                  <div key={l} className="bg-leaf-700 p-5">
-                    <dt className="text-sm text-white/70">{l}</dt>
-                    <dd className="mt-1 text-xl font-bold">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </section>
-
         {/* Co budete umět */}
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-8 lg:px-12">
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Co budete umět</h2>
@@ -550,8 +550,11 @@ const CertificationPage = () => {
             <div>
               <h2 className="text-3xl font-extrabold tracking-tight">Začněte 11. 2. 2027</h2>
               <p className="mt-3 text-muted-foreground">
-                Nejste si jistí, jestli je studium pro vás? Zavolejte Michalovi. Za 20 minut probereme váš nápad a
-                řekneme si upřímně, jestli vám studium pomůže.
+                Přihlášku i první platbu vyřídíte online za pár minut. Fakturu vystaví Edu Partners s.r.o.
+              </p>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Máte ještě otázky? Zavolejte Michalovi, za 20 minut probereme váš nápad a řekneme si upřímně, jestli vám
+                studium pomůže.
               </p>
               <p className="mt-4">{consult}</p>
             </div>
