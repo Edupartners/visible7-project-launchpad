@@ -85,6 +85,95 @@ const TalentStep = ({
   );
 };
 
+/** Dovednosti jedna po druhé jako kartičky. Po výběru se sama posune dál, nahoře roste barevný pruh. */
+const SkillStep = ({
+  skills,
+  onPick,
+  onDone,
+}: {
+  skills: Record<string, SkillLevel>;
+  onPick: (id: string, v: SkillLevel) => void;
+  onDone: () => void;
+}) => {
+  const first = SKILL_AREAS.findIndex((s) => !skills[s.id]);
+  const [i, setI] = useState(first === -1 ? SKILL_AREAS.length - 1 : first);
+  const s = SKILL_AREAS[i];
+  const can = SKILL_AREAS.filter((x) => skills[x.id] === "umim").length;
+  const some = SKILL_AREAS.filter((x) => skills[x.id] === "trochu").length;
+  const pick = (v: SkillLevel) => {
+    onPick(s.id, v);
+    if (i < SKILL_AREAS.length - 1) setTimeout(() => setI(i + 1), 200);
+    else setTimeout(onDone, 300);
+  };
+  const seg = (id: string) =>
+    skills[id] === "umim"
+      ? "bg-leaf-600"
+      : skills[id] === "trochu"
+        ? "bg-amber-400"
+        : skills[id] === "ne"
+          ? "bg-slate-300"
+          : "bg-muted";
+  return (
+    <div className="mt-8">
+      <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Zvládnete to už teď?</h1>
+      <p className="mt-2 text-muted-foreground">
+        Tohle je všechno, co ke spuštění potřebujete. Klikejte rychle, první pocit stačí.
+      </p>
+      <div className="mt-6 flex gap-1" aria-hidden="true">
+        {SKILL_AREAS.map((x, k) => (
+          <span
+            key={x.id}
+            className={`h-2 flex-1 rounded-full transition-colors ${seg(x.id)} ${k === i ? "ring-2 ring-primary ring-offset-1" : ""}`}
+          />
+        ))}
+      </div>
+      <p className="mt-2 flex justify-between text-sm" aria-live="polite">
+        <span className="font-semibold text-leaf-700">
+          {i + 1} z {SKILL_AREAS.length}
+        </span>
+        <span className="text-muted-foreground">
+          Umíte {can}
+          {some > 0 && ` · trochu ${some}`}
+        </span>
+      </p>
+      <div
+        key={s.id}
+        className="mt-3 animate-in fade-in slide-in-from-right-4 rounded-3xl motion-reduce:animate-none border-2 border-border bg-card p-6 sm:p-8"
+      >
+        <p className="text-sm font-semibold text-muted-foreground">Brána {s.gate}</p>
+        <p className="mt-2 text-xl font-bold leading-snug sm:text-2xl">{s.label}</p>
+        <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+          {SKILL_CHOICES.map((c) => {
+            const on = skills[s.id] === c.id;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={on}
+                onClick={() => pick(c.id)}
+                className={`flex h-16 items-center justify-center rounded-2xl border-2 text-base font-bold transition-transform active:scale-95 sm:h-20 sm:text-lg ${
+                  on ? c.on : "border-border bg-background hover:border-primary/50"
+                }`}
+              >
+                {c.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      {i > 0 && (
+        <button
+          type="button"
+          onClick={() => setI(i - 1)}
+          className="mt-4 text-sm font-semibold text-muted-foreground hover:text-foreground"
+        >
+          ‹ Předchozí
+        </button>
+      )}
+    </div>
+  );
+};
+
 /** Otázky vstupní diagnostiky. Stejné pro veřejný test i pro přihlášené. */
 export const DiagnosisWizard = ({
   initial,
@@ -181,40 +270,11 @@ export const DiagnosisWizard = ({
       )}
 
       {step === 2 && (
-        <div className="mt-8">
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Co z toho už umíte?</h1>
-          <p className="mt-2 text-muted-foreground">
-            Tohle je všechno, co ke spuštění potřebujete. Nic víc. ({answered} z {SKILL_AREAS.length})
-          </p>
-          <ul className="mt-5 divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card">
-            {SKILL_AREAS.map((s) => (
-              <li
-                key={s.id}
-                className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5"
-              >
-                <span className="font-medium">{s.label}</span>
-                <span className="flex shrink-0 gap-2" role="group" aria-label={s.label}>
-                  {SKILL_CHOICES.map((c) => {
-                    const on = a.skills[s.id] === c.id;
-                    return (
-                      <button
-                        key={c.id}
-                        type="button"
-                        aria-pressed={on}
-                        onClick={() => set("skills", { ...a.skills, [s.id]: c.id })}
-                        className={`h-9 rounded-lg border-2 px-3 text-sm font-semibold ${
-                          on ? c.on : "border-border bg-background hover:border-primary/50"
-                        }`}
-                      >
-                        {c.label}
-                      </button>
-                    );
-                  })}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <SkillStep
+          skills={a.skills}
+          onPick={(id, v) => set("skills", { ...a.skills, [id]: v })}
+          onDone={() => (setStep(3), window.scrollTo({ top: 0 }))}
+        />
       )}
 
       {step === 3 && (
@@ -240,15 +300,17 @@ export const DiagnosisWizard = ({
         <Button variant="ghost" onClick={() => (step === 0 ? onBack() : setStep(step - 1))}>
           <ArrowLeft className="mr-2 h-4 w-4" /> Zpět
         </Button>
-        <Button
-          disabled={!canNext}
-          onClick={() =>
-            step === LAST ? onFinish({ ...a, idea: a.idea.trim() }) : (setStep(step + 1), window.scrollTo({ top: 0 }))
-          }
-          className="h-12 px-6 text-base font-bold"
-        >
-          {step === LAST ? finishLabel : "Další"} <ArrowRight className="ml-2 h-5 w-5" />
-        </Button>
+        {step !== 1 && step !== 2 && (
+          <Button
+            disabled={!canNext}
+            onClick={() =>
+              step === LAST ? onFinish({ ...a, idea: a.idea.trim() }) : (setStep(step + 1), window.scrollTo({ top: 0 }))
+            }
+            className="h-12 px-6 text-base font-bold"
+          >
+            {step === LAST ? finishLabel : "Další"} <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
+        )}
       </div>
     </section>
   );
