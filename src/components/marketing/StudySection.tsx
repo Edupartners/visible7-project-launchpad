@@ -111,15 +111,8 @@ export const StudySection = () => {
           <h2 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">{STUDY.name}</h2>
           <p className="mt-2 text-muted-foreground">
             Projdete cestu s lektory a zakončíte ji zkouškou profesní kvalifikace{" "}
-            <a
-              href={NSK_QUALIFICATION.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="whitespace-nowrap font-semibold text-leaf-700 underline underline-offset-4 hover:no-underline"
-            >
-              {NSK_QUALIFICATION.code}
-            </a>
-            . Osvědčení platí v celé ČR.
+            <b className="whitespace-nowrap font-semibold text-leaf-700">{NSK_QUALIFICATION.code}</b>. Osvědčení platí v
+            celé ČR.
           </p>
           <ul className="mt-5 grid gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2">
             {STUDY_ITEMS.map((it) => (

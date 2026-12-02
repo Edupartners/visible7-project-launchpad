@@ -39,6 +39,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: "Ceník", to: "/cenik" },
       { label: "E-learning", to: "/e-learning" },
       { label: "Studium a certifikace", to: "/studium" },
+      { label: "Kvalifikace 66-043-N v NSK", to: "https://www.narodnikvalifikace.cz/kvalifikace-1469", external: true },
       { label: "Váš nápad a data", to: "/bezpecnost" },
       { label: "Digitální kancelář", to: "/digitalni-kancelar" },
       { label: "Poradci z praxe", to: "/#poradci" },

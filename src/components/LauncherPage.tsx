@@ -345,7 +345,7 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
 
       <main id="top">
         {/* Hero: na střed, důvěra nahoře, pod ním velké video s Michalem */}
-        <section className="bg-muted/50 px-4 pb-16 pt-10 sm:px-8 sm:pt-12 md:pb-24">
+        <section className="bg-muted/50 px-4 pb-12 pt-10 sm:px-8 sm:pt-12 md:pb-16">
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
             <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-1.5 text-sm font-semibold text-primary">
               <Award className="h-4 w-4 shrink-0 text-leaf-600" aria-hidden="true" />
@@ -393,10 +393,15 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
               Semestrální studium {STUDY.dates}
             </Link>
           </div>
+        </section>
+
+        <TrustBand />
+
+        <section className="bg-muted/50 px-4 pb-16 pt-12 sm:px-8 md:pb-24">
           {/* Čtvrtletní setkání: prezentace projektů */}
           <div
             id="setkani"
-            className="mx-auto mt-10 grid max-w-3xl scroll-mt-24 gap-5 rounded-3xl border-2 border-signal bg-card p-4 text-left sm:p-6 md:grid-cols-[15rem_1fr] md:items-center"
+            className="mx-auto grid max-w-3xl scroll-mt-24 gap-5 rounded-3xl border-2 border-signal bg-card p-4 text-left sm:p-6 md:grid-cols-[15rem_1fr] md:items-center"
           >
             <MeetingPhotos />
             <div>
@@ -424,8 +429,6 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
             <HeroVideo photo={author?.photo} />
           </div>
         </section>
-
-        <TrustBand />
 
         {/* Absolventi: odpověď na nejčastější otázku „pomohlo to někomu?“ */}
         <section id="absolventi" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-16 sm:px-8 md:pt-20 lg:px-12">
