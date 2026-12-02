@@ -261,10 +261,12 @@ const PATHS: {
   top?: boolean;
   note?: string;
   bullets?: string[];
+  lead?: string;
 }[] = [
   {
     pill: "Semestrální studium",
     title: "Chci se stát specialistou internetového obchodu.",
+    lead: "Nejkomplexnější kurz online byznysu v ČR zakončený státem uznanou profesní kvalifikací.",
     text: `${STUDY.sessions} online setkání s lektory, vlastní projekt a osvědčení o profesní kvalifikaci ${NSK_QUALIFICATION.code}.`,
     note: `Termín: ${STUDY.dates}`,
     bullets: [
@@ -462,6 +464,7 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
                     )}
                   </span>
                   <h3 className="mt-5 text-xl font-bold tracking-tight">{p.title}</h3>
+                  {p.lead && <p className="mt-2 font-semibold text-leaf-700">{p.lead}</p>}
                   {p.bullets ? (
                     <ul className="mt-4 flex-1 space-y-2.5">
                       {p.bullets.map((b) => (
