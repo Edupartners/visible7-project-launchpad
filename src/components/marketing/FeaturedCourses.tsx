@@ -31,7 +31,7 @@ export const FeaturedCourses = () => {
               to="/e-learning"
               className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg"
             >
-              <div className="aspect-[16/9] overflow-hidden bg-muted">
+              <div className="aspect-[16/9] mx-3 mt-3 overflow-hidden rounded-xl bg-muted">
                 <img
                   src={c.cover}
                   alt=""

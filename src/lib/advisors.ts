@@ -32,7 +32,7 @@ export const ADVISORS: Advisor[] = [
   {
     id: "michal-micek",
     name: "Mgr. Michal Míček, LL.M.",
-    photo: `${EP}2026/05/michal-768x775.jpeg`,
+    photo: "/lektori/michal-micek.webp",
     focus: "Strategie, e-commerce a fintech",
     bio: "Autor metodiky VISIBLE7 MICEK® a zakladatel Edu Partners (od roku 2011), praxe v e-commerce a fintechu. Pomůže s modrým oceánem, byznys modelem a růstem.",
     phases: [1, 2, 3, 7],
@@ -58,7 +58,7 @@ export const ADVISORS: Advisor[] = [
   {
     id: "jana-pincova",
     name: "Jana Pincová",
-    photo: `${EP}2026/05/jana-pincova-768x776.png`,
+    photo: "/lektori/jana-pincova.webp",
     focus: "Účetnictví a finance e-commerce",
     bio: "Účetní s více než 15 lety praxe. Poradí s účetnictvím e-shopu, DPH při prodeji do zahraničí a nastavením financí.",
     phases: [3, 6],
@@ -75,7 +75,7 @@ export const ADVISORS: Advisor[] = [
   {
     id: "lukas-gvuzd",
     name: "Ing. Lukáš Gvuzď",
-    photo: `${EP}2026/05/lukas_gvuzd-768x775.jpeg`,
+    photo: "/lektori/lukas-gvuzd.webp",
     focus: "PPC, SEO a webová analytika",
     bio: "Zkušenosti z velkých digitálních agentur a Mall.cz. Poradí s GA4, SEO, PPC a nastavením Shoptetu.",
     phases: [4, 5, 6],
@@ -84,7 +84,7 @@ export const ADVISORS: Advisor[] = [
   {
     id: "veronika-miklova",
     name: "Ing. Veronika Miklová",
-    photo: `${EP}2026/07/Snimek-obrazovky-2026-07-23-v-14.25.13.png`,
+    photo: "/lektori/veronika-miklova.webp",
     focus: "PPC kampaně",
     bio: "Přes 10 let v PPC a vlastní firma na výkonnostní marketing. Pomůže nastavit a řídit placené kampaně.",
     phases: [5],
@@ -93,7 +93,7 @@ export const ADVISORS: Advisor[] = [
   {
     id: "renata-dimitrov",
     name: "Mgr. Renata Dimitrov",
-    photo: `${EP}2026/05/renata_edu_partners-1024x1024.jpeg`,
+    photo: "/lektori/renata-dimitrov.webp",
     focus: "Reklama na Facebooku a Instagramu",
     bio: "Přes 10 let v reklamě na sociálních sítích a stovky kampaní. Naučí nastavit reklamu na Facebooku a Instagramu.",
     phases: [5],
@@ -102,7 +102,7 @@ export const ADVISORS: Advisor[] = [
   {
     id: "andrea-votrubova",
     name: "Mgr. Andrea Votrubová",
-    photo: `${EP}2026/05/andrea_votrubova_edu_partners-768x768.jpeg`,
+    photo: "/lektori/andrea-votrubova.webp",
     focus: "Copywriting, SEO a PR",
     bio: "Téměř 20 let v médiích a PR, mimo jiné jako novinářka MF Dnes a iDNES.cz. Naučí psát texty, které prodávají.",
     phases: [5],
@@ -111,7 +111,7 @@ export const ADVISORS: Advisor[] = [
   {
     id: "patrik-zapletal",
     name: "Patrik Zapletal",
-    photo: `${EP}2026/05/patrik-zapletal-lektor-ade-affiliate.jpeg`,
+    photo: "/lektori/patrik-zapletal.webp",
     focus: "Affiliate a výkonnostní kampaně",
     bio: "Přes 5 let v online marketingu pro agentury i na volné noze. Pomůže s affiliate programem a výkonnostními kampaněmi.",
     phases: [5],
@@ -120,7 +120,7 @@ export const ADVISORS: Advisor[] = [
   {
     id: "hana-antonova",
     name: "Hana Antonová",
-    photo: `${EP}2026/05/Hana_profilovka_1k1.jpg`,
+    photo: "/lektori/hana-antonova.webp",
     focus: "Bannerová reklama a grafika pro web",
     bio: "Specialistka na online grafickou reklamu. Navrhne bannery a grafiku pro web.",
     phases: [5],
@@ -129,7 +129,7 @@ export const ADVISORS: Advisor[] = [
   {
     id: "terezie-onderkova",
     name: "Terezie Onderková",
-    photo: `${EP}2026/05/terezie-e1741954877885-768x592.jpeg`,
+    photo: "/lektori/terezie-onderkova.webp",
     focus: "Grafika a UX e-shopu, e-mail marketing",
     bio: "Grafička se zkušenostmi z UX a online marketingu. Poradí s designem e-shopu, e-mailingem a identitou značky.",
     phases: [4, 5],
@@ -138,7 +138,7 @@ export const ADVISORS: Advisor[] = [
   {
     id: "simona-damkova",
     name: "Simona Damková",
-    photo: `${EP}2026/05/simca-damkova-edu-partners-768x760.jpeg`,
+    photo: "/lektori/simona-damkova.webp",
     focus: "Grafika, logo a web design",
     bio: "Grafička a ilustrátorka, specialistka na Adobe. Pomůže s logem, webdesignem a tiskovinami.",
     phases: [4],
@@ -156,7 +156,7 @@ export const ADVISORS: Advisor[] = [
   {
     id: "honza-novak",
     name: "Bc. Honza Novák",
-    photo: `${EP}2026/05/honza.webp`,
+    photo: "/lektori/honza-novak.webp",
     focus: "Data, programování a AI",
     bio: "Webové technologie, Python, databáze a datová analytika. AI a data vysvětlí tak, aby jim rozuměl každý.",
     phases: [4, 6],
@@ -165,7 +165,7 @@ export const ADVISORS: Advisor[] = [
   {
     id: "tomas-chara",
     name: "Ing. Tomáš Chára",
-    photo: `${EP}2026/08/tomas_chara-768x954.jpeg`,
+    photo: "/lektori/tomas-chara.webp",
     focus: "Automatizace s AI",
     bio: "Ve Škoda Auto automatizuje rutinní práci pomocí AI. Ukáže, jak s AI ušetřit čas v podnikání.",
     phases: [7],

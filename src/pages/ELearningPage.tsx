@@ -63,7 +63,7 @@ function CatalogCard({ c, onOpen }: { c: Course; onOpen: () => void }) {
       onClick={onOpen}
       className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-left transition-shadow hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+      <div className="relative aspect-[16/9] mx-3 mt-3 overflow-hidden rounded-xl bg-muted">
         <img
           src={c.course.cover}
           alt=""

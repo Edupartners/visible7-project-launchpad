@@ -29,7 +29,7 @@ export const CourseCard = ({
         recommended ? "border-transparent ring-[3px] ring-leaf-500" : "border-border"
       }`}
     >
-      <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+      <div className="relative aspect-[16/9] mx-3 mt-3 overflow-hidden rounded-xl bg-muted">
         <img
           src={course.cover}
           alt=""

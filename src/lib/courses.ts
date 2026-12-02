@@ -26,7 +26,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "Tvorba webu na WordPressu s AI",
     gate: "Brána 4",
     lecturer: "Michal Míček",
-    cover: "/video-covers/web.webp",
+    cover: "/obalky/web.webp",
     keys: [
       "tvorba:domena",
       "tvorba:hosting",
@@ -43,7 +43,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "E-shop na Shoptetu krok za krokem",
     gate: "Brána 4",
     lecturer: "Lukáš",
-    cover: "/video-covers/eshop.webp",
+    cover: "/obalky/shoptet.webp",
     keys: ["tvorba:shoptet", "tvorba:produkty", "tvorba:platby"],
   },
   {
@@ -51,7 +51,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "Copywriting: texty, které prodávají",
     gate: "Brány 4–5",
     lecturer: "Andrea Votrubová",
-    cover: "/video-covers/copywriting.webp",
+    cover: "/obalky/copy.webp",
     keys: ["tvorba:texty", "tvorba:prodejni", "marketing:texty"],
   },
   {
@@ -59,7 +59,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "Affiliate: partnerské programy",
     gate: "Brány 4–5",
     lecturer: "Patrik Zapletal",
-    cover: "/video-covers/affiliate.webp",
+    cover: "/obalky/affiliate.webp",
     keys: ["tvorba:affiliate", "marketing:affiliate_program"],
   },
   {
@@ -67,7 +67,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "PPC: výkonnostní reklama v Google Ads a Skliku",
     gate: "Brána 5",
     lecturer: "Veronika Miklová",
-    cover: "/video-covers/ppc.webp",
+    cover: "/obalky/ppc.webp",
     keys: ["marketing:google_klic", "marketing:google_kampan", "marketing:sklik_kampan"],
   },
   {
@@ -75,7 +75,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "Facebook a Instagram reklama",
     gate: "Brána 5",
     lecturer: "Renata Dimitrov, Martina a Štěpán",
-    cover: "/video-covers/facebook.webp",
+    cover: "/obalky/meta.webp",
     keys: ["marketing:meta_strategie", "marketing:meta_ucet", "marketing:meta_kreativy", "marketing:meta_kampan"],
   },
   {
@@ -83,7 +83,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "SEO: základ a obsah",
     gate: "Brána 5",
     lecturer: "Michal Míček",
-    cover: "/video-covers/seo.webp",
+    cover: "/obalky/seo.webp",
     keys: ["marketing:seo_zaklad", "marketing:seo_obsah"],
   },
   {
@@ -91,7 +91,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "Ochranná známka a legislativa",
     gate: "Brána 6",
     lecturer: "Michaela Stančová",
-    cover: "/video-covers/znacka.webp",
+    cover: "/obalky/znacka.webp",
     keys: ["start:znacka"],
   },
   {
@@ -99,7 +99,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "Data a Power BI",
     gate: "Brána 7",
     lecturer: "Honza Novák",
-    cover: "/video-covers/data.webp",
+    cover: "/obalky/data.webp",
     keys: ["rust:data"],
   },
   {
@@ -107,7 +107,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "Google Analytics 4 a Tag Manager",
     gate: "Brány 4–5",
     lecturer: "Patrik Zapletal",
-    cover: "/video-covers/data.webp",
+    cover: "/obalky/ga4.webp",
     keys: ["tvorba:mereni", "marketing:mereni"],
   },
   {
@@ -115,7 +115,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "Buď vidět pro lidi i AI",
     gate: "Bonus",
     lecturer: "Michal Míček",
-    cover: "/video-covers/seo.webp",
+    cover: "/obalky/ai_viditelnost.webp",
     keys: ["bonus:ai_viditelnost"],
   },
   {
@@ -123,7 +123,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "Grafika ve Photopea",
     gate: "Bonus",
     lecturer: "Hana Antonová",
-    cover: "/video-covers/grafika.webp",
+    cover: "/obalky/grafika.webp",
     keys: ["bonus:grafika"],
   },
   {
@@ -131,7 +131,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     title: "AI Act v praxi (s\u00a0osvědčením)",
     gate: "Bonus",
     lecturer: "Michal Míček",
-    cover: "/video-covers/ai.webp",
+    cover: "/obalky/aiact.webp",
     keys: ["bonus:ai_act"],
   },
 ];
