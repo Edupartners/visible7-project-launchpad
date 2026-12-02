@@ -353,7 +353,7 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
             </p>
             <h1 className="mt-8 font-extrabold tracking-[-0.035em]">
               <span className="block text-[2.3rem] leading-[1.08] min-[400px]:text-[2.7rem] sm:text-6xl lg:text-[4.25rem]">
-                Kompletní kurz online byznysu a&nbsp;marketingu. Na vlastním projektu s&nbsp;mentory.
+                Rozjeďte vlastní online byznys. Celou cestu od nápadu po marketing projdete s&nbsp;mentory.
               </span>
               <span className="mt-8 block text-lg font-bold leading-relaxed sm:text-xl tracking-normal text-foreground sm:text-[1.375rem]">
                 Získejte profesní kvalifikaci{" "}
