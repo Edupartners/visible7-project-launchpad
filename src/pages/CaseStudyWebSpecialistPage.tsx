@@ -207,7 +207,7 @@ const CaseStudyWebSpecialistPage = () => {
   const navigate = useNavigate();
   const start = () => {
     track("feature_cta_click", { page: "case-study-webovy-specialista" });
-    navigate("/home?novy");
+    navigate("/diagnostika-zdarma");
   };
 
   useEffect(() => {

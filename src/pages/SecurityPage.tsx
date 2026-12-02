@@ -71,7 +71,7 @@ const SecurityPage = () => {
   const navigate = useNavigate();
   const start = () => {
     track("feature_cta_click", { page: "bezpecnost" });
-    navigate("/home?novy");
+    navigate("/diagnostika-zdarma");
   };
 
   useEffect(() => {

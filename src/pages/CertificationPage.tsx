@@ -156,7 +156,7 @@ const CertificationPage = () => {
   const navigate = useNavigate();
   const shop = useShop();
   const { hours, lessons } = useLessonStats();
-  const start = () => navigate("/home?novy");
+  const start = () => navigate("/diagnostika-zdarma");
   const syllabus = certificateSyllabus("gold", null);
   const open = studyOpen();
   const { hash } = useLocation();

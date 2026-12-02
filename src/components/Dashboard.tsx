@@ -18,6 +18,8 @@ import { stageFor } from "@/lib/guide";
 import { GrowthBadge } from "./GrowthBadge";
 import { DIAGNOSIS_KEY } from "@/lib/diagnosis";
 import { ENTRY_KEY } from "@/lib/entryDiagnosis";
+import { readPendingEntry } from "@/lib/pendingDiagnosis";
+
 import { NSK_QUALIFICATION, qualificationMailto } from "@/lib/qualification";
 import { GATE_NAMES, listMyCertificates } from "@/lib/certificates";
 import { useSupabaseProgress } from "@/hooks/useSupabaseProgress";
@@ -47,6 +49,9 @@ import {
   Presentation,
   UserRound,
 } from "lucide-react";
+
+/** Přesměrování na uložení výsledku z veřejné diagnostiky jen jednou za návštěvu. */
+let pendingRedirected = false;
 
 const phases = [
   {
@@ -159,6 +164,12 @@ const ProjectTitle = () => {
 
 export const Dashboard = (_props: DashboardProps) => {
   const navigate = useNavigate();
+  // Výsledek z veřejné diagnostiky (vyplněný před registrací) čeká na uložení: rovnou na vyhodnocení.
+  useEffect(() => {
+    if (pendingRedirected || !readPendingEntry()) return;
+    pendingRedirected = true;
+    navigate("/diagnostika", { replace: true });
+  }, [navigate]);
   const { resume } = useResume();
   const { currentProject } = useProject();
   const [completedPhases] = useSupabaseProgress<number[]>("completed_phases", []);

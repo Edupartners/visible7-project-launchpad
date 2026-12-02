@@ -140,7 +140,7 @@ export default function ELearningPage() {
   };
   const start = (where: string) => {
     track("elearning_cta_click", { where });
-    navigate("/home?novy");
+    navigate("/diagnostika-zdarma");
   };
 
   return (

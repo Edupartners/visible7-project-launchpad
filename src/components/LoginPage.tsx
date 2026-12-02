@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/visible7/client";
 import { ConsentFields, ConsentValues } from "@/components/ConsentFields";
 import { LEGAL_VERSION } from "@/lib/legal";
 import { useToast } from "@/hooks/use-toast";
+import { readPendingEntry } from "@/lib/pendingDiagnosis";
 
 interface LoginPageProps {
   // onLogin se volá až po reálném ověření v Supabase (přes onAuthStateChange ve vyšší komponentě)
@@ -29,6 +30,8 @@ export const LoginPage = ({ onLogin, redirectTo }: LoginPageProps) => {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   // Z výzev ke vstupní diagnostice přichází nový uživatel (?novy) – rovnou registrace.
+  // Kdo přichází z veřejné diagnostiky, má výsledek připravený v prohlížeči.
+  const [hasResult] = useState(() => readPendingEntry() !== null);
   const [isLogin, setIsLogin] = useState(() => !new URLSearchParams(window.location.search).has("novy"));
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
@@ -137,7 +140,9 @@ export const LoginPage = ({ onLogin, redirectTo }: LoginPageProps) => {
       aria-selected={isLogin === login}
       onClick={() => setIsLogin(login)}
       className={`flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors ${
-        isLogin === login ? "bg-primary text-primary-foreground shadow-sm" : "text-foreground/70 hover:bg-white hover:text-foreground"
+        isLogin === login
+          ? "bg-primary text-primary-foreground shadow-sm"
+          : "text-foreground/70 hover:bg-white hover:text-foreground"
       }`}
     >
       {label}
@@ -154,12 +159,18 @@ export const LoginPage = ({ onLogin, redirectTo }: LoginPageProps) => {
         </Link>
         <div className="max-w-md">
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight">
-            {isLogin ? "Vítejte zpátky." : "Zjistěte, jak málo stačí ke startu."}
+            {isLogin
+              ? "Vítejte zpátky."
+              : hasResult
+                ? "Uložte si svůj výsledek."
+                : "Zjistěte, jak málo stačí ke startu."}
           </h1>
           <p className="mt-4 text-lg text-white/75">
             {isLogin
               ? "Pokračujte tam, kde jste skončili. Váš projekt i všechna čísla na vás čekají."
-              : "Po registraci vás čeká vstupní diagnostika. Za 4 minuty uvidíte, na co máte talent, co už umíte a co se doučíte. Pak si vyberete rychlý start, nebo kompletní studium e-commerce."}
+              : hasResult
+                ? "Vaše diagnostika je hotová. Po registraci se uloží do profilu a uvidíte podrobné vyhodnocení: co se doučíte brána po bráně, které podnikání se vám hodí a čím začít."
+                : "Po registraci vás čeká vstupní diagnostika. Za 4 minuty uvidíte, na co máte talent, co už umíte a co se doučíte. Pak si vyberete rychlý start, nebo kompletní studium e-commerce."}
           </p>
           {!isLogin && (
             <ul className="mt-8 space-y-3">
@@ -204,7 +215,9 @@ export const LoginPage = ({ onLogin, redirectTo }: LoginPageProps) => {
           <p className="mt-1 text-muted-foreground">
             {isLogin
               ? "E-mail a heslo, které jste zadali při registraci."
-              : "Zabere to minutu. Pak hned začnete vstupní diagnostikou."}
+              : hasResult
+                ? "Zabere to minutu. Pak hned uvidíte celé vyhodnocení."
+                : "Zabere to minutu. Pak hned začnete vstupní diagnostikou."}
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-5">

@@ -71,7 +71,7 @@ const OfficePage = () => {
   const navigate = useNavigate();
   const start = () => {
     track("feature_cta_click", { page: "digitalni-kancelar" });
-    navigate("/home?novy");
+    navigate("/diagnostika-zdarma");
   };
 
   useEffect(() => {

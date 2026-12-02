@@ -5,9 +5,8 @@ const LauncherPage = () => {
   const navigate = useNavigate();
 
   const handleAccessGranted = () => {
-    // /home je chráněná routa - AuthGate nepřihlášeného uživatele
-    // automaticky zobrazí registrační formulář (LoginPage).
-    navigate("/home?novy");
+    // Veřejná diagnostika: otázky bez registrace, registrace až u podrobného vyhodnocení.
+    navigate("/diagnostika-zdarma");
   };
 
   return <LauncherComponent onAccessGranted={handleAccessGranted} />;

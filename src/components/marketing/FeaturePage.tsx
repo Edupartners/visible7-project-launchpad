@@ -63,7 +63,7 @@ export const FeaturePage = ({ d }: { d: FeaturePageData }) => {
   const navigate = useNavigate();
   const start = () => {
     track("feature_cta_click", { page: d.slug });
-    navigate("/home?novy");
+    navigate("/diagnostika-zdarma");
   };
   const author = ADVISORS.find((a) => a.name.includes("Míček"));
 

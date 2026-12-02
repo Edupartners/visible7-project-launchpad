@@ -51,7 +51,7 @@ const MembershipPage = () => {
     const mail = email ?? (paidMail && !paidMail.includes("{") ? paidMail : null);
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <PublicHeader onStart={() => navigate("/home?novy")} />
+        <PublicHeader onStart={() => navigate("/diagnostika-zdarma")} />
         <main className="mx-auto max-w-2xl px-4 py-16 text-center sm:px-8 lg:py-24">
           <PartyPopper className="mx-auto h-12 w-12 text-leaf-500" />
           <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">Děkujeme, platba je přijatá</h1>
@@ -90,7 +90,7 @@ const MembershipPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <PublicHeader onStart={() => navigate("/home?novy")} />
+      <PublicHeader onStart={() => navigate("/diagnostika-zdarma")} />
       <main className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:px-12 lg:py-16">
         <section>
           <p className="font-semibold text-leaf-700">Členství VISIBLE7</p>

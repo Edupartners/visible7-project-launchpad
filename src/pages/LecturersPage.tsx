@@ -30,7 +30,7 @@ const LecturersPage = () => {
   const navigate = useNavigate();
   const start = () => {
     track("feature_cta_click", { page: "lektori" });
-    navigate("/home?novy");
+    navigate("/diagnostika-zdarma");
   };
 
   useEffect(() => {

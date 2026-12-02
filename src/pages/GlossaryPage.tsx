@@ -231,7 +231,7 @@ const GlossaryPage = () => {
 
   const start = (where: string) => {
     track("glossary_cta_click", { where });
-    navigate("/home?novy");
+    navigate("/diagnostika-zdarma");
   };
 
   const lessonTotal = useMemo(() => new Set([...byTerm.values()].flat().map((l) => l.id)).size, [byTerm]);

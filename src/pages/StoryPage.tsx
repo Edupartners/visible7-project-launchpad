@@ -112,7 +112,7 @@ const StoryPage = () => {
   const author = ADVISORS.find((a) => a.id === "michal-micek");
   const start = () => {
     track("feature_cta_click", { page: "pribeh-metodiky" });
-    navigate("/home?novy");
+    navigate("/diagnostika-zdarma");
   };
 
   useEffect(() => {

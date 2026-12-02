@@ -34,6 +34,7 @@ import BusinessPlanPage from "./pages/features/BusinessPlanPage";
 import MarketingChannelsPage from "./pages/features/MarketingChannelsPage";
 import BankConnectPage from "./pages/features/BankConnectPage";
 import StartBusinessPage from "./pages/features/StartBusinessPage";
+import PublicDiagnosisPage from "./pages/PublicDiagnosisPage";
 import ExistingBusinessPage from "./pages/features/ExistingBusinessPage";
 import WhyDifferentPage from "./pages/features/WhyDifferentPage";
 import CaseStudyWebSpecialistPage from "./pages/CaseStudyWebSpecialistPage";
@@ -236,6 +237,8 @@ const App = () => (
           {/* Veřejné ověření osvědčení – bez přihlášení */}
           <Route path="/osvedceni/:code" element={<CertificatePage />} />
           <Route path="/cenik" element={<PricingPage />} />
+          {/* Veřejná vstupní diagnostika: krátký výsledek bez registrace */}
+          <Route path="/diagnostika-zdarma" element={<PublicDiagnosisPage />} />
           <Route path="/financni-plan" element={<FinancialPlanPage />} />
           <Route path="/test-napadu" element={<Navigate to="/" replace />} />
           <Route path="/podnikatelsky-plan" element={<BusinessPlanPage />} />

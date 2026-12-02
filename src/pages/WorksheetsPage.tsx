@@ -176,7 +176,7 @@ const WorksheetsPage = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <PublicHeader onStart={() => navigate("/home?novy")} />
+      <PublicHeader onStart={() => navigate("/diagnostika-zdarma")} />
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-12 sm:px-8 md:grid-cols-[1.1fr_1fr] md:pt-16 lg:px-12">
           <div>
@@ -295,7 +295,7 @@ const WorksheetsPage = () => {
               </a>
               <button
                 type="button"
-                onClick={() => navigate("/home?novy")}
+                onClick={() => navigate("/diagnostika-zdarma")}
                 className="w-full rounded-xl border border-border px-5 py-3 text-sm font-semibold hover:border-primary hover:text-primary"
               >
                 Zjistit, co mi chybí ke startu

@@ -168,7 +168,7 @@ const PricingPage = () => {
   const navigate = useNavigate();
   const shop = useShop();
   const [email, setEmail] = useState<string | null>(null);
-  const start = () => navigate("/home?novy");
+  const start = () => navigate("/diagnostika-zdarma");
   useEffect(() => {
     document.title = "Ceník | VISIBLE7 MICEK";
     const id = window.location.hash.slice(1);
