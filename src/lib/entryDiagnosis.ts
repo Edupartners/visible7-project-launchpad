@@ -264,3 +264,36 @@ export function entryResult(a: EntryAnswers) {
   );
   return { can, some, learn, models, talent, easySkills, slow, total: SKILL_AREAS.length };
 }
+
+/** Poloha v matici 2 × 2: vodorovně dovednosti ke startu, svisle jasnost směru (0–1). */
+export const QUADRANTS = {
+  hledac: {
+    name: "Hledač",
+    text: "Hledáte směr a sbíráte základy. Začněte bránou 1, kde zjistíte, co vám dává smysl.",
+  },
+  vizionar: {
+    name: "Vizionář",
+    text: "Víte, co chcete, ale chybí vám nářadí. Nejvíc vám dají kurzy a brány 3 až 5.",
+  },
+  remeslnik: {
+    name: "Řemeslník",
+    text: "Umíte toho dost, chybí jasný směr. Zaměřte se na brány 1 a 2.",
+  },
+  spoustec: {
+    name: "Spouštěč",
+    text: "Máte jasno a většinu základů. Můžete jít k ověření zájmu a spuštění, zbytek doučíte cestou.",
+  },
+} as const;
+export type QuadrantId = keyof typeof QUADRANTS;
+
+export function entryPosition(a: EntryAnswers) {
+  const val = (id: string) => (a.skills[id] === "umim" ? 1 : a.skills[id] === "trochu" ? 0.5 : 0);
+  const x = SKILL_AREAS.reduce((n, s) => n + val(s.id), 0) / SKILL_AREAS.length;
+  const gate1 = SKILL_AREAS.filter((s) => s.gate === 1);
+  const y =
+    (a.want && a.want !== "nevim" ? 0.4 : 0) +
+    (a.idea.trim().length >= 10 ? 0.3 : 0) +
+    (0.3 * gate1.reduce((n, s) => n + val(s.id), 0)) / gate1.length;
+  const id: QuadrantId = x < 0.5 ? (y < 0.5 ? "hledac" : "vizionar") : y < 0.5 ? "remeslnik" : "spoustec";
+  return { x, y, id, ...QUADRANTS[id] };
+}

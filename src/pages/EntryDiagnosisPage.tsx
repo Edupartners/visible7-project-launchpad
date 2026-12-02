@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Check, Compass, GraduationCap, Loader2, RotateCcw, Sparkles } from "lucide-react";
 import { SidebarLayout } from "@/components/layout/AppSidebar";
 import { DiagnosisWizard } from "@/components/diagnosis/DiagnosisWizard";
+import { PositionMatrix } from "@/components/diagnosis/PositionMatrix";
 import { Button } from "@/components/ui/button";
 import { useSupabaseProgress } from "@/hooks/useSupabaseProgress";
 import { useProject } from "@/contexts/ProjectContext";
@@ -101,6 +102,8 @@ const EntryResult = ({ d, onEdit, onTalent }: { d: EntryDiagnosis; onEdit: () =>
           </button>
         </div>
       )}
+
+      <PositionMatrix answers={d.answers} />
 
       <section aria-labelledby="start">
         <h2 id="start" className="text-xl font-bold sm:text-2xl">

@@ -5,6 +5,7 @@ import { PublicHeader } from "@/components/marketing/PublicHeader";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { DiagnosisWizard } from "@/components/diagnosis/DiagnosisWizard";
+import { PositionMatrix } from "@/components/diagnosis/PositionMatrix";
 import { supabase } from "@/integrations/visible7/client";
 import { EMPTY_ENTRY, EntryDiagnosis, GATE_LABEL, entryResult } from "@/lib/entryDiagnosis";
 import { readPendingEntry, savePendingEntry } from "@/lib/pendingDiagnosis";
@@ -59,6 +60,8 @@ const Teaser = ({ d }: { d: EntryDiagnosis }) => {
           )}
         </section>
       )}
+
+      <PositionMatrix answers={d.answers} />
 
       <h2 className="text-xl font-bold sm:text-2xl">
         {toLearn.length === 0
