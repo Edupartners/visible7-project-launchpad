@@ -2,6 +2,19 @@ import { Link } from "react-router-dom";
 import { Check, Sparkles } from "lucide-react";
 import type { BlockVideoRow } from "@/lib/blockVideos";
 import { FeaturedCourse, hoursLabel, lessonsLabel, videoMinutes } from "@/lib/courses";
+import { ADVISORS, initials } from "@/lib/advisors";
+
+/** Lektoři kurzu s fotkou z přehledu poradců (podle příjmení, u „Lukáš“ podle křestního jména). */
+const lecturerPeople = (lecturer: string) =>
+  ADVISORS.filter((a) => {
+    const parts = a.name
+      .replace(/,.*$/, "")
+      .split(" ")
+      .filter((w) => !w.includes("."));
+    const first = parts[0];
+    const last = parts[parts.length - 1];
+    return lecturer.includes(last) || lecturer.trim() === first;
+  });
 
 /** Karta kurzu jako v katalogu LMS: obrázek, název, lektor, délka, postup a tlačítko (stejně jako typy byznysu v bráně 4). */
 export const CourseCard = ({
@@ -21,6 +34,7 @@ export const CourseCard = ({
   const minutes = videos.reduce((s, v) => s + videoMinutes(v), 0);
   const seen = videos.filter((v) => watched.has(v.id)).length;
   const done = videos.length > 0 && seen === videos.length;
+  const people = lecturerPeople(course.lecturer);
   return (
     <Link
       to={`/kurz/${course.id}`}
@@ -46,30 +60,47 @@ export const CourseCard = ({
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="text-lg font-bold leading-snug">{course.title}</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{course.lecturer}</p>
-        <p className="mt-auto pt-3 text-sm text-muted-foreground">
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center gap-2.5">
+          {people.length > 0 && (
+            <span className="flex -space-x-2">
+              {people.map((a) =>
+                a.photo ? (
+                  <img
+                    key={a.id}
+                    src={a.photo}
+                    alt=""
+                    loading="lazy"
+                    className="h-9 w-9 rounded-full border-2 border-card object-cover"
+                  />
+                ) : (
+                  <span
+                    key={a.id}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-card bg-muted text-xs font-bold"
+                  >
+                    {initials(a.name)}
+                  </span>
+                ),
+              )}
+            </span>
+          )}
+          <p className="text-sm font-semibold text-leaf-700">{course.lecturer}</p>
+        </div>
+        <h3 className="mt-3 text-xl font-extrabold leading-snug tracking-tight">{course.title}</h3>
+        <p className="mt-auto pt-4 text-sm text-muted-foreground">
           {lessonsLabel(videos.length)}
           {minutes > 0 ? ` · ${hoursLabel(minutes)}` : ""}
         </p>
-        {price && <p className="mt-1 text-sm font-semibold text-leaf-700">Samostatně za {price}</p>}
-        {seen > 0 && !done && (
+        {seen > 0 && (
           <div className="mt-3">
             <p className="text-sm font-semibold">Hotovo {Math.round((seen / videos.length) * 100)} %</p>
-            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted">
-              <div className="h-full bg-leaf-500" style={{ width: `${(seen / videos.length) * 100}%` }} />
+            <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
+              <div className="h-full bg-primary" style={{ width: `${(seen / videos.length) * 100}%` }} />
             </div>
           </div>
         )}
-        <span
-          className={`mt-4 inline-flex h-10 items-center justify-center rounded-xl text-sm font-bold transition-colors ${
-            recommended || seen > 0
-              ? "bg-primary text-white group-hover:bg-primary/90"
-              : "border border-border text-foreground group-hover:bg-muted"
-          }`}
-        >
-          {done ? "Pustit znovu" : seen > 0 ? "Pokračovat" : "Otevřít kurz"}
+        <span className="mt-4 inline-flex h-12 items-center justify-center rounded-xl bg-primary text-base font-bold text-white transition-colors group-hover:bg-primary/90">
+          {done ? "Pustit znovu" : seen > 0 ? "Pokračovat" : price ? `Koupit kurz za ${price}` : "Otevřít kurz"}
         </span>
       </div>
     </Link>
