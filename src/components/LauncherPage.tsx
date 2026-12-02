@@ -354,7 +354,7 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
             <h1 className="mt-8 text-[2.3rem] font-extrabold leading-[1.08] tracking-[-0.035em] min-[400px]:text-[2.7rem] sm:text-6xl lg:text-[4.25rem]">
               Staňte se specialistou na&nbsp;online byznys
             </h1>
-            <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-lg font-semibold text-foreground sm:text-xl">
+            <ul className="mx-auto mt-6 flex w-fit flex-col items-start gap-x-5 gap-y-2 text-lg font-semibold text-foreground sm:flex-row sm:flex-wrap sm:justify-center sm:text-xl">
               {["Kompletní program", "S mentory", "Na vlastním projektu"].map((t) => (
                 <li key={t} className="inline-flex items-center gap-2">
                   <Check className="h-5 w-5 shrink-0 text-leaf-600" aria-hidden="true" />
@@ -432,7 +432,7 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
 
         {/* Absolventi: odpověď na nejčastější otázku „pomohlo to někomu?“ */}
         <section id="absolventi" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-16 sm:px-8 md:pt-20 lg:px-12">
-          <div className="grid gap-8 rounded-3xl border-2 border-signal bg-card p-6 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
+          <div className="grid gap-8 rounded-3xl border-2 border-signal bg-card p-5 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.08em] text-leaf-700">Pomohlo to někomu?</p>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -458,17 +458,18 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
                 ["beata", "Beata", "Našla svůj obor a začala pracovat v Alze jako copywriterka."],
                 ["sylva", "Sylva", "Z doktorandky japanologie copywriterka, která se tím živí."],
               ].map(([id, name, t]) => (
-                <li key={id} className="flex items-center gap-4 rounded-2xl bg-muted/50 p-4 leading-relaxed">
+                <li
+                  key={id}
+                  className="grid grid-cols-[3rem_1fr] items-center gap-x-3 gap-y-2 rounded-2xl bg-muted/50 p-4 leading-relaxed sm:grid-cols-[3.5rem_1fr] sm:gap-x-4"
+                >
                   <img
                     src={`/absolventi/${id}.webp`}
                     alt={`${name}, absolventka kurzu`}
-                    className="h-14 w-14 shrink-0 rounded-full object-cover"
+                    className="h-12 w-12 rounded-full object-cover sm:row-span-2 sm:h-14 sm:w-14"
                     loading="lazy"
                   />
-                  <span>
-                    <b className="block">{name}</b>
-                    {t}
-                  </span>
+                  <b className="sm:self-end">{name}</b>
+                  <span className="col-span-2 sm:col-span-1 sm:col-start-2 sm:self-start">{t}</span>
                 </li>
               ))}
             </ul>

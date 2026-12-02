@@ -13,9 +13,12 @@ export const FearsSection = ({ from, compact = false }: { from: string; compact?
     <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
       Tyhle obavy má skoro každý, kdo začíná podnikat. Tady je, co s nimi uděláme.
     </p>
-    <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="mt-10 -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
       {FEARS.map(({ icon: Icon, fear, answer }) => (
-        <li key={fear} className="flex flex-col rounded-2xl border border-border bg-card p-6">
+        <li
+          key={fear}
+          className="w-[85%] shrink-0 snap-start sm:w-auto flex flex-col rounded-2xl border border-border bg-card p-6"
+        >
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-leaf-50 text-leaf-700">
             <Icon className="h-5 w-5" aria-hidden="true" />
           </span>
@@ -23,7 +26,7 @@ export const FearsSection = ({ from, compact = false }: { from: string; compact?
           <p className="mt-2 text-muted-foreground">{answer}</p>
         </li>
       ))}
-      <li className="flex flex-col justify-center rounded-2xl border-[3px] border-signal bg-leaf-50 p-6">
+      <li className="w-[85%] shrink-0 snap-start sm:w-auto flex flex-col justify-center rounded-2xl border-[3px] border-signal bg-leaf-50 p-6">
         <h3 className="text-xl font-bold leading-snug">Pořád váháte?</h3>
         <p className="mt-2 text-muted-foreground">
           Za 20 minut zdarma probereme váš nápad a řekneme si upřímně, jestli a jak do toho jít.

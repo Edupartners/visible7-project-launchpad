@@ -24,9 +24,9 @@ export const FeaturedCourses = () => {
           ceně a v aplikaci vám ukážeme, které se hodí k vašemu projektu.
         </p>
       </div>
-      <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-10 -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 sm:gap-5 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
         {MAIN.map((c) => (
-          <li key={c.id}>
+          <li key={c.id} className="w-[85%] shrink-0 snap-start sm:w-auto">
             <Link
               to="/e-learning"
               className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg"
