@@ -861,6 +861,10 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
               <h2 className="mx-auto mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
                 Štěstí přeje odvážným. A připraveným.
               </h2>
+              <p className="mx-auto mt-6 max-w-2xl text-xl leading-relaxed text-white/90 sm:text-2xl">
+                Vy máte sílu budovat. My máme systém: {STUDY.sessions} setkání se seniorními poradci, e-learning,
+                vlastní projekt, osvědčení.
+              </p>
               <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">
                 Za 4 minuty zjistíte, co už umíte a co vám chybí ke startu. Zdarma.
               </p>
