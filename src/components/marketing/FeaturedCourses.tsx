@@ -42,6 +42,9 @@ export const FeaturedCourses = () => {
               <div className="flex flex-1 flex-col p-5">
                 {c.lecturer && <CourseLecturer lecturer={c.lecturer} />}
                 <h3 className="mt-3 text-xl font-extrabold leading-snug tracking-tight">{c.title}</h3>
+                {c.description && (
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{c.description}</p>
+                )}
                 <p className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm text-muted-foreground">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                   {durationLabel(course(c))}

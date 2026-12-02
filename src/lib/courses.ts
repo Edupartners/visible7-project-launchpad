@@ -17,12 +17,16 @@ export interface FeaturedCourse {
   gate: string;
   lecturer: string;
   cover: string;
+  /** Jedna až dvě věty o kurzu na kartě (podle osnovy) */
+  description?: string;
   keys: string[];
 }
 
 export const FEATURED_COURSES: FeaturedCourse[] = [
   {
     id: "web",
+    description:
+      "Postavíte si web na WordPressu od nákupu domény a hostingu až po hotové stránky v Elementoru. S AI navrhnete strukturu i texty.",
     title: "Tvorba webu na WordPressu s AI",
     gate: "Brána 4",
     lecturer: "Michal Míček",
@@ -40,6 +44,8 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
   },
   {
     id: "shoptet",
+    description:
+      "Založíte e-shop na Shoptetu a krok za krokem ho nastavíte: kategorie podle hledanosti, produkty, obrázky a popisky pro vyhledávače.",
     title: "E-shop na Shoptetu krok za krokem",
     gate: "Brána 4",
     lecturer: "Lukáš",
@@ -48,6 +54,8 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
   },
   {
     id: "copy",
+    description:
+      "Jak psát texty, které prodávají: titulky, na které lidé kliknou, benefity místo funkcí a emoce, které zákazníka přesvědčí.",
     title: "Copywriting: texty, které prodávají",
     gate: "Brány 4–5",
     lecturer: "Andrea Votrubová",
@@ -56,6 +64,8 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
   },
   {
     id: "affiliate",
+    description:
+      "Patrik ukazuje, jak funguje affiliate marketing a jak začít jako publisher: výběr tématu, affiliate sítě v Česku a web postavený na provizích.",
     title: "Affiliate: partnerské programy",
     gate: "Brány 4–5",
     lecturer: "Patrik Zapletal",
@@ -64,6 +74,8 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
   },
   {
     id: "ppc",
+    description:
+      "Základy výkonnostní reklamy v Google Ads a Skliku: pojmy jako CPC a PNO, výběr klíčových slov a založení prvních kampaní.",
     title: "PPC: výkonnostní reklama v Google Ads a Skliku",
     gate: "Brána 5",
     lecturer: "Veronika Miklová",
@@ -72,6 +84,8 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
   },
   {
     id: "meta",
+    description:
+      "Nastavíte firemní stránku, Instagram a reklamní účet v Metě, změříte nákupy přes Pixel a spustíte první kampaně.",
     title: "Facebook a Instagram reklama",
     gate: "Brána 5",
     lecturer: "Renata Dimitrov, Martina a Štěpán",
@@ -80,6 +94,8 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
   },
   {
     id: "seo",
+    description:
+      "Jak vás najde Google a Seznam: indexace, Search Console, struktura stránek a technické základy SEO na WordPressu.",
     title: "SEO: základ a obsah",
     gate: "Brána 5",
     lecturer: "Michal Míček",
@@ -88,6 +104,8 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
   },
   {
     id: "znacka",
+    description:
+      "Kdy a jak chránit název a logo: rozdíl mezi značkou a ochrannou známkou, rešerše v databázi ÚPV a přihláška krok za krokem.",
     title: "Ochranná známka a legislativa",
     gate: "Brána 6",
     lecturer: "Michaela Stančová",
@@ -96,6 +114,8 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
   },
   {
     id: "data",
+    description:
+      "Jak číst a ukazovat data: správné grafy, datový model a report v Power BI z objednávek ze Shoptetu a marketingových dat.",
     title: "Data a Power BI",
     gate: "Brána 7",
     lecturer: "Honza Novák",
@@ -104,6 +124,8 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
   },
   {
     id: "ga4",
+    description:
+      "Nastavíte Google Analytics 4 a Tag Manager na Shoptetu i WordPressu, změříte konverze a připravíte report pro marketing.",
     title: "Google Analytics 4 a Tag Manager",
     gate: "Brány 4–5",
     lecturer: "Patrik Zapletal",
@@ -112,6 +134,8 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
   },
   {
     id: "ai_viditelnost",
+    description:
+      "Lidé se čím dál častěji ptají AI místo Googlu. Ukážeme, jak upravit web, aby vás AI uměla najít a citovat: struktura, schema.org, FAQ a recenze.",
     title: "Buď vidět pro lidi i AI",
     gate: "Bonus",
     lecturer: "Michal Míček",
@@ -120,6 +144,8 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
   },
   {
     id: "grafika",
+    description:
+      "Bannery a grafika pro web ve Photopea, bezplatné obdobě Photoshopu v prohlížeči. A kde legálně brát fotky, ikony a písma.",
     title: "Grafika ve Photopea",
     gate: "Bonus",
     lecturer: "Hana Antonová",
@@ -128,6 +154,8 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
   },
   {
     id: "aiact",
+    description:
+      "Co nařízení EU o umělé inteligenci znamená pro vaši práci: rizika, lidský dohled, co do AI nevkládat a jak označovat výstupy.",
     title: "AI Act v praxi (s\u00a0osvědčením)",
     gate: "Bonus",
     lecturer: "Michal Míček",

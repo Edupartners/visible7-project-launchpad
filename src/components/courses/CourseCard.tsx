@@ -50,6 +50,9 @@ export const CourseCard = ({
       <div className="flex flex-1 flex-col p-5">
         <CourseLecturer lecturer={course.lecturer} />
         <h3 className="mt-3 text-xl font-extrabold leading-snug tracking-tight">{course.title}</h3>
+        {course.description && (
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{course.description}</p>
+        )}
         <p className="mt-auto pt-4 text-sm text-muted-foreground">
           {lessonsLabel(videos.length)}
           {minutes > 0 ? ` · ${hoursLabel(minutes)}` : ""}

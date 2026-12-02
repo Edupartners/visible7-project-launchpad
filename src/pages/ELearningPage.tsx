@@ -77,6 +77,9 @@ function CatalogCard({ c, onOpen }: { c: Course; onOpen: () => void }) {
       <div className="flex flex-1 flex-col p-5">
         <CourseLecturer lecturer={c.course.lecturer} />
         <h3 className="mt-3 text-xl font-extrabold leading-snug tracking-tight">{c.course.title}</h3>
+        {c.course.description && (
+          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{c.course.description}</p>
+        )}
         <p className="mt-auto pt-3 text-sm text-muted-foreground">
           {c.lessons.length} {lessonsWord(c.lessons.length)} · {fmtLen(c.minutes)}
         </p>
