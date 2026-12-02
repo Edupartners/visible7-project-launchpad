@@ -1,13 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock } from "lucide-react";
-import {
-  FEATURED_COURSES,
-  durationLabel,
-  firstNames,
-  hoursFloor10,
-  useCourseHours,
-  useLessonStats,
-} from "@/lib/courses";
+import { CourseLecturer } from "@/components/courses/CourseLecturer";
+import { FEATURED_COURSES, durationLabel, hoursFloor10, useCourseHours, useLessonStats } from "@/lib/courses";
 
 type Course = (typeof FEATURED_COURSES)[number];
 
@@ -24,9 +18,7 @@ export const FeaturedCourses = () => {
     <section id="kurzy" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-8 md:py-24 lg:px-12">
       <div className="max-w-3xl">
         <p className="text-sm font-bold uppercase tracking-[0.08em] text-leaf-700">Kurzy</p>
-        <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-          Lektoři z praxe.
-        </h2>
+        <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Lektoři z praxe.</h2>
         <p className="mt-4 text-lg text-muted-foreground">
           Přes {hoursFloor10(hours)} hodin videí v {lessons.toLocaleString("cs-CZ")} krátkých lekcích. Všechny jsou v
           ceně a v aplikaci vám ukážeme, které se hodí k vašemu projektu.
@@ -34,18 +26,31 @@ export const FeaturedCourses = () => {
       </div>
       <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {MAIN.map((c) => (
-          <li key={c.id} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card">
-            <div className="aspect-[16/9] bg-muted">
-              <img src={c.cover} alt="" loading="lazy" className="h-full w-full object-cover" />
-            </div>
-            <div className="flex flex-1 flex-col p-5">
-              <h3 className="text-lg font-bold leading-snug">{c.title}</h3>
-              {c.lecturer && <p className="mt-1 text-sm text-muted-foreground">{firstNames(c.lecturer)}</p>}
-              <p className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-leaf-700">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                {durationLabel(course(c))}
-              </p>
-            </div>
+          <li key={c.id}>
+            <Link
+              to="/e-learning"
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg"
+            >
+              <div className="aspect-[16/9] overflow-hidden bg-muted">
+                <img
+                  src={c.cover}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                {c.lecturer && <CourseLecturer lecturer={c.lecturer} />}
+                <h3 className="mt-3 text-xl font-extrabold leading-snug tracking-tight">{c.title}</h3>
+                <p className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm text-muted-foreground">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  {durationLabel(course(c))}
+                </p>
+                <span className="mt-4 inline-flex h-12 items-center justify-center rounded-xl bg-primary text-base font-bold text-white transition-colors group-hover:bg-primary/90">
+                  Zobrazit osnovu
+                </span>
+              </div>
+            </Link>
           </li>
         ))}
       </ul>

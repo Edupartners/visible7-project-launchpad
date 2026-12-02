@@ -2,19 +2,7 @@ import { Link } from "react-router-dom";
 import { Check, Sparkles } from "lucide-react";
 import type { BlockVideoRow } from "@/lib/blockVideos";
 import { FeaturedCourse, hoursLabel, lessonsLabel, videoMinutes } from "@/lib/courses";
-import { ADVISORS, initials } from "@/lib/advisors";
-
-/** Lektoři kurzu s fotkou z přehledu poradců (podle příjmení, u „Lukáš“ podle křestního jména). */
-const lecturerPeople = (lecturer: string) =>
-  ADVISORS.filter((a) => {
-    const parts = a.name
-      .replace(/,.*$/, "")
-      .split(" ")
-      .filter((w) => !w.includes("."));
-    const first = parts[0];
-    const last = parts[parts.length - 1];
-    return lecturer.includes(last) || lecturer.trim() === first;
-  });
+import { CourseLecturer } from "@/components/courses/CourseLecturer";
 
 /** Karta kurzu jako v katalogu LMS: obrázek, název, lektor, délka, postup a tlačítko (stejně jako typy byznysu v bráně 4). */
 export const CourseCard = ({
@@ -34,7 +22,6 @@ export const CourseCard = ({
   const minutes = videos.reduce((s, v) => s + videoMinutes(v), 0);
   const seen = videos.filter((v) => watched.has(v.id)).length;
   const done = videos.length > 0 && seen === videos.length;
-  const people = lecturerPeople(course.lecturer);
   return (
     <Link
       to={`/kurz/${course.id}`}
@@ -61,31 +48,7 @@ export const CourseCard = ({
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center gap-2.5">
-          {people.length > 0 && (
-            <span className="flex -space-x-2">
-              {people.map((a) =>
-                a.photo ? (
-                  <img
-                    key={a.id}
-                    src={a.photo}
-                    alt=""
-                    loading="lazy"
-                    className="h-9 w-9 rounded-full border-2 border-card object-cover"
-                  />
-                ) : (
-                  <span
-                    key={a.id}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-card bg-muted text-xs font-bold"
-                  >
-                    {initials(a.name)}
-                  </span>
-                ),
-              )}
-            </span>
-          )}
-          <p className="text-sm font-semibold text-leaf-700">{course.lecturer}</p>
-        </div>
+        <CourseLecturer lecturer={course.lecturer} />
         <h3 className="mt-3 text-xl font-extrabold leading-snug tracking-tight">{course.title}</h3>
         <p className="mt-auto pt-4 text-sm text-muted-foreground">
           {lessonsLabel(videos.length)}

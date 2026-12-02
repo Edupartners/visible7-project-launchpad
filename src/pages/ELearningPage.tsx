@@ -6,7 +6,7 @@ import { PublicHeader } from "@/components/marketing/PublicHeader";
 import { Footer } from "@/components/layout/Footer";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/visible7/client";
-import { ADVISORS } from "@/lib/advisors";
+import { CourseLecturer } from "@/components/courses/CourseLecturer";
 import {
   COURSE_CATEGORIES,
   COURSE_CATEGORY,
@@ -49,12 +49,6 @@ const fmtLen = (min: number) => {
 const lessonsWord = (n: number) => (n === 1 ? "lekce" : n >= 2 && n <= 4 ? "lekce" : "lekcí");
 
 /** Fotka lektora z přehledu poradců (podle příjmení prvního lektora). */
-const lecturerPhoto = (lecturer: string) => {
-  const first = lecturer.split(/,| a /)[0].trim();
-  const last = first.split(" ").pop() ?? first;
-  return ADVISORS.find((a) => a.photo && a.name.includes(last))?.photo ?? null;
-};
-
 interface Course {
   course: FeaturedCourse;
   lessons: CatalogLesson[];
@@ -63,7 +57,6 @@ interface Course {
 
 /** Karta kurzu jako v katalogu e-learningu: obrázek, kategorie, název, lektor s fotkou, rozsah a osnova. */
 function CatalogCard({ c, onOpen }: { c: Course; onOpen: () => void }) {
-  const photo = lecturerPhoto(c.course.lecturer);
   return (
     <button
       type="button"
@@ -81,18 +74,13 @@ function CatalogCard({ c, onOpen }: { c: Course; onOpen: () => void }) {
           {CATEGORY[c.course.id]}
         </span>
       </div>
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="text-lg font-bold leading-snug">{c.course.title}</h3>
-        <div className="mt-2 flex items-center gap-2">
-          {photo ? (
-            <img src={photo} alt="" loading="lazy" className="h-7 w-7 rounded-full bg-muted object-cover object-top" />
-          ) : null}
-          <p className="text-sm text-muted-foreground">{firstNames(c.course.lecturer)}</p>
-        </div>
+      <div className="flex flex-1 flex-col p-5">
+        <CourseLecturer lecturer={c.course.lecturer} />
+        <h3 className="mt-3 text-xl font-extrabold leading-snug tracking-tight">{c.course.title}</h3>
         <p className="mt-auto pt-3 text-sm text-muted-foreground">
           {c.lessons.length} {lessonsWord(c.lessons.length)} · {fmtLen(c.minutes)}
         </p>
-        <span className="mt-4 inline-flex h-10 items-center justify-center rounded-xl border border-border text-sm font-bold transition-colors group-hover:bg-muted">
+        <span className="mt-4 inline-flex h-12 items-center justify-center rounded-xl bg-primary text-base font-bold text-white transition-colors group-hover:bg-primary/90">
           Zobrazit osnovu
         </span>
       </div>
