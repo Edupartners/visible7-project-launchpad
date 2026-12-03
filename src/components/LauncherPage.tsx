@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Footer } from "@/components/layout/Footer";
 import { ADVISORS, CONSULTATION } from "@/lib/advisors";
@@ -23,6 +23,7 @@ import {
   Check,
   Layers,
   Lightbulb,
+  Pause,
   Play,
   Rocket,
   Target,
@@ -178,51 +179,56 @@ const TAG_STYLE: Record<Tag, string> = {
   Výpočet: "bg-emerald-100 text-emerald-800",
 };
 
-/** Úvodní video s Michalem. Dokud není natočené, ukazujeme fotku a štítek „připravujeme“. */
-const HERO_VIDEO_EMBED = "";
-
-const HeroVideo = ({ photo }: { photo?: string }) => {
-  const [playing, setPlaying] = useState(false);
-  if (playing && HERO_VIDEO_EMBED)
-    return (
-      <div className="aspect-video w-full overflow-hidden rounded-3xl bg-black">
-        <iframe
-          src={`${HERO_VIDEO_EMBED}?autoplay=1`}
-          title="Jak VISIBLE7 funguje"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-          className="h-full w-full"
-        />
-      </div>
-    );
+/** Krátké video o micek.academy: hraje samo, ztlumeně a dokola. Kdo má omezené animace, spustí ho sám. */
+const PromoVideo = () => {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      v.pause();
+      setPaused(true);
+    }
+  }, []);
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) {
+      void v.play();
+      setPaused(false);
+      track("promo_video_play", {});
+    } else {
+      v.pause();
+      setPaused(true);
+    }
+  };
   return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-primary shadow-[0_40px_80px_-40px_hsl(160_61%_15%/0.6)] sm:aspect-[16/8]">
-      {photo && (
-        <img
-          src={photo}
-          alt="Michal Míček, autor metodiky VISIBLE7 MICEK®"
-          className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
-        />
-      )}
-      <div className="absolute inset-x-0 bottom-0 flex justify-center p-4 sm:p-7">
-        <button
-          type="button"
-          disabled={!HERO_VIDEO_EMBED}
-          onClick={() => {
-            setPlaying(true);
-            track("hero_video_play", {});
-          }}
-          className="flex min-h-11 items-center gap-3 rounded-full bg-[hsl(160_61%_10%/0.88)] py-2 pl-2 pr-5 text-left text-sm text-white backdrop-blur transition-colors hover:bg-[hsl(160_61%_10%)] disabled:cursor-default sm:text-base"
-        >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-leaf-500">
-            <Play className="h-4 w-4 fill-white text-white" aria-hidden="true" />
-          </span>
-          <span>
-            <strong className="font-semibold">Michal ukazuje, jak VISIBLE7 funguje</strong>
-            <span className="ml-2 text-white/70">{HERO_VIDEO_EMBED ? "~2 min" : "video připravujeme"}</span>
-          </span>
-        </button>
-      </div>
+    <div className="relative overflow-hidden rounded-3xl border border-border bg-[#f4f1ea] shadow-[0_40px_80px_-40px_hsl(160_61%_15%/0.45)]">
+      <video
+        ref={ref}
+        src="/video/micek-academy-30s.mp4"
+        poster="/video/micek-academy-30s.webp"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className="block aspect-video w-full"
+        aria-label="Video: co je micek.academy. Kompletní kurz online byznysu, státem uznaná profesní kvalifikace, 7 bran od nápadu po růst, web a e-shop s pomocí AI a mentoři z praxe."
+      />
+      <button
+        type="button"
+        onClick={toggle}
+        className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-[hsl(160_61%_10%/0.8)] text-white hover:bg-[hsl(160_61%_10%)]"
+        aria-label={paused ? "Přehrát video" : "Zastavit video"}
+      >
+        {paused ? (
+          <Play className="h-4 w-4 fill-white" aria-hidden="true" />
+        ) : (
+          <Pause className="h-4 w-4 fill-white" aria-hidden="true" />
+        )}
+      </button>
     </div>
   );
 };
@@ -311,7 +317,6 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
   const shop = useShop();
   const navigate = useNavigate();
   const { lessons } = useLessonStats();
-  const author = ADVISORS.find((a) => a.name.includes("Míček"));
   // Odkaz /#jak z jiné stránky: po načtení posunout na sekci.
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -395,6 +400,9 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
               Semestrální studium {STUDY.dates}
             </Link>
           </div>
+          <div className="mx-auto mt-10 max-w-4xl">
+            <PromoVideo />
+          </div>
         </section>
 
         <TrustBand />
@@ -426,9 +434,6 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
                 Pro studenty a absolventy kurzu Specialista internetového obchodu. Pozvánku dostanete e-mailem.
               </p>
             </div>
-          </div>
-          <div id="video" className="mx-auto mt-12 max-w-3xl scroll-mt-24">
-            <HeroVideo photo={author?.photo} />
           </div>
         </section>
 
