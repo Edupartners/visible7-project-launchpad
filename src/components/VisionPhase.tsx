@@ -214,6 +214,9 @@ const Field = ({ label, hint, children }: { label: string; hint?: string; childr
 
 const shorten = (s: string, n = 16) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
+/** Položka ERRC o ceně (Cena, Cena opravy…) patří na začátek hodnotové křivky. */
+const isPrice = (t: string) => /^cen(a|y|e|u|ou)?\b/i.test(t.normalize("NFD").replace(/\p{M}/gu, "").trim());
+
 export const VisionPhase = ({ onComplete }: VisionPhaseProps) => {
   const navigate = useNavigate();
   const [basics, setBasics] = useSupabaseProgress<VisionBasics>(VISION_KEYS.basics, {
@@ -277,7 +280,10 @@ export const VisionPhase = ({ onComplete }: VisionPhaseProps) => {
             "Prémiová konkurence": q.key === "create" ? 0 : i.premium,
             "Můj projekt": q.key === "eliminate" ? 0 : i.mine,
           })),
-      ).map((p, x) => ({ ...p, x })),
+      )
+        // Hodnotová křivka začíná vždy cenou (položka „Cena…“), pak ostatní faktory, na konci to, co vytváříte.
+        .sort((a, b) => Number(isPrice(b.name)) - Number(isPrice(a.name)))
+        .map((p, x) => ({ ...p, x })),
     [errc],
   );
   // Modrý oceán = souvislý úsek položek Zvýšit a Vytvořit (v matici jdou za sebou).
