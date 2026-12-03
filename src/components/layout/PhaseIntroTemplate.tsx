@@ -151,7 +151,14 @@ export const PhaseIntroTemplate = ({
                 className="group relative mt-4 flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl bg-black/25"
                 aria-label={`Přehrát úvodní video k bráně ${name}`}
               >
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-primary shadow-lg transition-transform group-hover:scale-110">
+                {video?.cover && (
+                  <img
+                    src={video.cover}
+                    alt=""
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                )}
+                <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white text-primary shadow-lg transition-transform group-hover:scale-110">
                   <Play className="ml-1 h-7 w-7 fill-current" />
                 </span>
                 {video?.minutes ? (
