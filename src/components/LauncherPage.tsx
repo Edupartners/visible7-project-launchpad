@@ -232,6 +232,9 @@ const HeroVideo = ({ photo }: { photo?: string }) => {
 const PromoVideo = () => {
   const ref = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
+  // Na mobilu verze na výšku s většími nápisy.
+  const [mobile] = useState(() => window.matchMedia?.("(max-width: 639px)").matches ?? false);
+  const src = mobile ? "/video/micek-academy-mobil" : "/video/micek-academy";
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
@@ -256,20 +259,20 @@ const PromoVideo = () => {
     <div className="relative overflow-hidden rounded-3xl border border-border bg-[#f4f1ea] shadow-[0_40px_80px_-40px_hsl(160_61%_15%/0.45)]">
       <video
         ref={ref}
-        src="/video/micek-academy-30s.mp4"
-        poster="/video/micek-academy-30s.webp"
+        src={`${src}.mp4`}
+        poster={`${src}.webp`}
         autoPlay
         muted
         loop
         playsInline
         preload="metadata"
-        className="block aspect-video w-full"
-        aria-label="Video: co je micek.academy. Kompletní kurz online byznysu, státem uznaná profesní kvalifikace, 7 bran od nápadu po růst, web a e-shop s pomocí AI a mentoři z praxe."
+        className={`block w-full ${mobile ? "aspect-[4/5]" : "aspect-video"}`}
+        aria-label="Video: skuteční lidé a projekty, státem uznaná kvalifikace Specialista internetového obchodu, 7 bran, web a e-shop s AI, mentoři z praxe, micek.academy."
       />
       <button
         type="button"
         onClick={toggle}
-        className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-[hsl(160_61%_10%/0.8)] text-white hover:bg-[hsl(160_61%_10%)]"
+        className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-[hsl(160_61%_10%/0.8)] text-white hover:bg-[hsl(160_61%_10%)]"
         aria-label={paused ? "Přehrát video" : "Zastavit video"}
       >
         {paused ? (
@@ -409,10 +412,10 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
                 <Award className="h-4 w-4 shrink-0 text-leaf-600" aria-hidden="true" />
                 <span>Edu Partners · vzděláváme od roku 2011</span>
               </p>
-              <h1 className="mt-8 text-[2.3rem] font-extrabold leading-[1.08] tracking-[-0.035em] min-[400px]:text-[2.7rem] sm:text-6xl lg:text-[3.6rem] xl:text-[4rem]">
+              <h1 className="mt-8 text-[2.3rem] font-extrabold leading-[1.08] tracking-[-0.035em] min-[400px]:text-[2.7rem] sm:text-6xl lg:text-[3.4rem] xl:text-[3.8rem]">
                 Staňte se specialistou na&nbsp;online byznys
               </h1>
-              <ul className="mx-auto mt-6 flex w-fit flex-col items-start gap-x-5 gap-y-2 text-lg font-semibold text-foreground sm:flex-row sm:flex-wrap sm:justify-center sm:text-xl lg:mx-0 lg:justify-start">
+              <ul className="mx-auto mt-6 flex w-fit flex-col items-start gap-x-5 gap-y-2 text-lg font-semibold text-foreground sm:flex-row sm:flex-wrap sm:justify-center sm:text-xl lg:mx-0 lg:justify-start lg:gap-x-4 lg:text-lg">
                 {["Kompletní program", "S mentory", "Na vlastním projektu"].map((t) => (
                   <li key={t} className="inline-flex items-center gap-2">
                     <Check className="h-5 w-5 shrink-0 text-leaf-600" aria-hidden="true" />
@@ -422,7 +425,7 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
               </ul>
               <p className="mt-6 text-base text-muted-foreground sm:text-lg">
                 Zakončeno profesní kvalifikací{" "}
-                <span className="box-decoration-clone bg-[linear-gradient(transparent_58%,hsl(var(--signal))_58%,hsl(var(--signal))_92%,transparent_92%)] px-[0.15em] font-semibold text-primary">
+                <span className="box-decoration-clone bg-[linear-gradient(transparent_58%,hsl(var(--signal))_58%,hsl(var(--signal))_92%,transparent_92%)] px-[0.15em] font-semibold text-primary sm:whitespace-nowrap">
                   Specialista internetového obchodu
                 </span>
               </p>
