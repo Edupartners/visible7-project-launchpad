@@ -412,10 +412,10 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
                 <Award className="h-4 w-4 shrink-0 text-leaf-600" aria-hidden="true" />
                 <span>Edu Partners · vzděláváme od roku 2011</span>
               </p>
-              <h1 className="mt-8 text-[2.3rem] font-extrabold leading-[1.08] tracking-[-0.035em] min-[400px]:text-[2.7rem] sm:text-6xl lg:text-[3.4rem] xl:text-[3.8rem]">
+              <h1 className="mt-7 text-[2.05rem] font-extrabold leading-[1.1] tracking-[-0.03em] min-[400px]:text-[2.35rem] sm:text-5xl lg:text-[2.85rem] xl:text-[3.2rem]">
                 Staňte se specialistou na&nbsp;online byznys
               </h1>
-              <ul className="mx-auto mt-6 flex w-fit flex-col items-start gap-x-5 gap-y-2 text-lg font-semibold text-foreground sm:flex-row sm:flex-wrap sm:justify-center sm:text-xl lg:mx-0 lg:justify-start lg:gap-x-4 lg:text-lg">
+              <ul className="mx-auto mt-6 flex w-fit flex-col items-start gap-x-5 gap-y-2 text-base font-semibold text-foreground sm:flex-row sm:flex-wrap sm:justify-center sm:text-lg lg:mx-0 lg:justify-start lg:gap-x-4">
                 {["Kompletní program", "S mentory", "Na vlastním projektu"].map((t) => (
                   <li key={t} className="inline-flex items-center gap-2">
                     <Check className="h-5 w-5 shrink-0 text-leaf-600" aria-hidden="true" />
