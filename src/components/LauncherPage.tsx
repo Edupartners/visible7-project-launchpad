@@ -405,17 +405,17 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
 
       <main id="top">
         {/* Hero: na střed, důvěra nahoře, pod ním velké video s Michalem */}
-        <section className="bg-muted/50 px-4 pb-12 pt-10 sm:px-8 sm:pt-12 md:pb-16">
+        <section className="bg-muted/50 px-4 pb-10 pt-6 sm:px-8 sm:pt-10 md:pb-14">
           <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
             <div className="mx-auto flex max-w-3xl flex-col items-center text-center lg:mx-0 lg:items-start lg:text-left">
-              <p className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-1.5 text-sm font-semibold text-primary">
+              <p className="hidden items-center gap-2 rounded-full border border-border bg-background px-4 py-1.5 text-sm font-semibold text-primary sm:inline-flex">
                 <Award className="h-4 w-4 shrink-0 text-leaf-600" aria-hidden="true" />
                 <span>Edu Partners · vzděláváme od roku 2011</span>
               </p>
-              <h1 className="mt-7 text-[2.05rem] font-extrabold leading-[1.1] tracking-[-0.03em] min-[400px]:text-[2.35rem] sm:text-5xl lg:text-[2.85rem] xl:text-[3.2rem]">
+              <h1 className="text-[2.05rem] sm:mt-7 font-extrabold leading-[1.1] tracking-[-0.03em] min-[400px]:text-[2.35rem] sm:text-5xl lg:text-[2.85rem] xl:text-[3.2rem]">
                 Staňte se specialistou na&nbsp;online byznys
               </h1>
-              <ul className="mx-auto mt-6 flex w-fit flex-col items-start gap-x-5 gap-y-2 text-base font-semibold text-foreground sm:flex-row sm:flex-wrap sm:justify-center sm:text-lg lg:mx-0 lg:justify-start lg:gap-x-4">
+              <ul className="mx-auto mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-base sm:mt-6 sm:w-fit sm:gap-x-5 sm:gap-y-2 font-semibold text-foreground sm:flex-row sm:flex-wrap sm:justify-center sm:text-lg lg:mx-0 lg:justify-start lg:gap-x-4">
                 {["Kompletní program", "S mentory", "Na vlastním projektu"].map((t) => (
                   <li key={t} className="inline-flex items-center gap-2">
                     <Check className="h-5 w-5 shrink-0 text-leaf-600" aria-hidden="true" />
@@ -423,13 +423,13 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-base text-muted-foreground sm:text-lg">
+              <p className="mt-4 text-[0.95rem] text-muted-foreground sm:mt-5 sm:text-base">
                 Zakončeno profesní kvalifikací{" "}
                 <span className="box-decoration-clone bg-[linear-gradient(transparent_58%,hsl(var(--signal))_58%,hsl(var(--signal))_92%,transparent_92%)] px-[0.15em] font-semibold text-primary sm:whitespace-nowrap">
                   Specialista internetového obchodu
                 </span>
               </p>
-              <div className="mt-10 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center lg:justify-start">
+              <div className="mt-6 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:items-center lg:justify-start">
                 <Cta
                   onClick={() => {
                     track("hero_idea_test_click", {});
