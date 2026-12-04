@@ -20,6 +20,8 @@ export interface FeaturedCourse {
   /** Jedna až dvě věty o kurzu na kartě (podle osnovy) */
   description?: string;
   keys: string[];
+  /** Bloky bran, ke kterým kurz patří, když má vlastní osnovu (jinak se berou keys) */
+  blocks?: string[];
 }
 
 export const FEATURED_COURSES: FeaturedCourse[] = [
@@ -31,7 +33,21 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     gate: "Brána 4",
     lecturer: "Michal Míček",
     cover: "/obalky/web.webp",
+    // Osnova jako původní kurz v LearnWorlds (11 kapitol), bez doplňkových videí z brány 4
     keys: [
+      "tvorba:wp_01",
+      "tvorba:wp_02",
+      "tvorba:wp_03",
+      "tvorba:wp_04",
+      "tvorba:wp_05",
+      "tvorba:wp_06",
+      "tvorba:wp_07",
+      "tvorba:wp_08",
+      "tvorba:wp_09",
+      "tvorba:wp_10",
+      "tvorba:wp_11",
+    ],
+    blocks: [
       "tvorba:domena",
       "tvorba:hosting",
       "tvorba:vzhled",

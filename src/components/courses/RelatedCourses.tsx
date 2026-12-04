@@ -18,7 +18,7 @@ export function RelatedCourses({ blockKeys }: { blockKeys: string[] }) {
     listMyCertificates().then(setCerts);
   }, []);
 
-  const courses = FEATURED_COURSES.filter((c) => c.keys.some((k) => blockKeys.includes(k)));
+  const courses = FEATURED_COURSES.filter((c) => (c.blocks ?? c.keys).some((k) => blockKeys.includes(k)));
   if (!ready || courses.length === 0) return null;
   const seenSigs = new Set(all.filter((v) => watched.has(v.id)).map(sig));
 
