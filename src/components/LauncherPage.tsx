@@ -96,16 +96,6 @@ const GATES: { name: string; icon: typeof Target; does: string; get: string; tag
   },
 ];
 
-const STEPS = [
-  {
-    title: "Zjistěte, co už umíte",
-    meta: "zdarma",
-    text: "Za 4 minuty uvidíte, na co máte talent a co se ke startu doučíte.",
-  },
-  { title: "Čísla, která sedí", meta: "v členství", text: "Tržby, náklady, daně a bod zvratu spočítané za vás." },
-  { title: "Hotový plán", meta: "PRICE", text: "Sedm fází od vize po škálování, s videi, AI a poradci." },
-];
-
 const FAQ = [
   [
     "Je vstupní diagnostika opravdu zdarma?",
@@ -439,7 +429,7 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
                   Zjistěte, co už umíte
                 </Cta>
                 <a
-                  href="#uvnitr"
+                  href="#video"
                   className="v7-phi-out inline-flex h-14 items-center justify-center gap-2 border-2 border-primary px-6 text-base font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
                 >
                   Jak to funguje
@@ -642,36 +632,6 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Jak to funguje */}
-        <section id="uvnitr" className="scroll-mt-20 px-3 py-2 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-[1280px] overflow-hidden rounded-[2rem] bg-muted/50">
-            <div className="mx-auto max-w-6xl px-4 py-10 sm:px-8 lg:px-12">
-              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Jak to funguje</h2>
-              <ol className="mt-6 grid gap-4 md:grid-cols-3">
-                {STEPS.map((st, i) => (
-                  <li key={st.title} className="flex gap-4 rounded-2xl bg-background p-5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-bold text-white">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-bold">{st.title}</p>
-                      <p className="text-sm font-semibold text-leaf-700">
-                        {st.meta === "PRICE" ? kc(shop.price) : st.meta}
-                      </p>
-                      <p className="mt-1 text-sm text-muted-foreground">{st.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-6 border-t border-border pt-5 text-sm text-muted-foreground">
-                Od tvůrců kurzů Edu Partners: přes 1 000 absolventů kurzů podnikání, vzděláváme od roku 2011, akreditace
-                MŠMT pro rekvalifikace a autorizace MPO pro zkoušku profesní kvalifikace. Metodika vyrostla z kurzů, ne
-                od stolu.
-              </p>
             </div>
           </div>
         </section>
