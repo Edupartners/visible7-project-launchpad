@@ -216,11 +216,9 @@ export const AppHeader = ({
                 Studium
               </button>
             )}
-            {!isStudent && (
-              <button type="button" onClick={() => navigate("/seminare")} className={navCls(pathname === "/seminare")}>
-                Semináře
-              </button>
-            )}
+            <button type="button" onClick={() => navigate("/seminare")} className={navCls(pathname === "/seminare")}>
+              Semináře
+            </button>
             <button
               type="button"
               onClick={() => navigate("/kurzy")}

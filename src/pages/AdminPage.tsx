@@ -36,6 +36,9 @@ import { BlockVideosAdmin } from "@/components/admin/BlockVideosAdmin";
 import { WorksheetsAdmin } from "@/components/admin/WorksheetsAdmin";
 import { TagChip, UserTagEditor } from "@/components/admin/UserTags";
 import { DeleteUserButton } from "@/components/admin/DeleteUser";
+import { CourseGrant, UserAccess } from "@/components/admin/UserAccess";
+import { loadStudents } from "@/lib/studySchedule";
+import { supabase } from "@/integrations/visible7/client";
 import { TAG_DOT, TagColor, UserTag, createTag, loadTags, setUserTag } from "@/lib/adminExtras";
 
 type Filter = "vse" | "aktivni" | "platici" | "klub";
@@ -142,6 +145,19 @@ const AdminPage = () => {
   const [tags, setTags] = useState<UserTag[]>([]);
   const [tagLinks, setTagLinks] = useState<Record<string, string[]>>({});
   const [tagFilter, setTagFilter] = useState<string | null>(null);
+  const [students, setStudents] = useState<Set<string>>(new Set());
+  const [grants, setGrants] = useState<CourseGrant[]>([]);
+
+  const reloadAccess = useCallback(() => {
+    loadStudents()
+      .then((l) => setStudents(new Set(l.map((s) => s.user_id))))
+      .catch(() => undefined);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (supabase as any)
+      .from("course_access")
+      .select("user_id, course_id, access_until")
+      .then(({ data }: { data: CourseGrant[] | null }) => setGrants(data ?? []));
+  }, []);
 
   const reloadTags = useCallback(() => {
     loadTags()
@@ -192,8 +208,11 @@ const AdminPage = () => {
   }, []);
 
   useEffect(() => {
-    if (isAdmin) load();
-  }, [isAdmin, load]);
+    if (isAdmin) {
+      load();
+      reloadAccess();
+    }
+  }, [isAdmin, load, reloadAccess]);
 
   const users = useMemo(() => data?.users ?? [], [data]);
   const stats = useMemo(() => adminStats(users), [users]);
@@ -471,6 +490,11 @@ const AdminPage = () => {
                                         správce
                                       </span>
                                     )}
+                                    {students.has(u.id) && (
+                                      <span className="ml-2 rounded-full bg-signal/30 px-2 py-0.5 text-xs">
+                                        student
+                                      </span>
+                                    )}
                                   </p>
                                   <p className="break-all text-muted-foreground">{u.email}</p>
                                   {!u.confirmed && <p className="text-xs text-amber-700">e-mail nepotvrzen</p>}
@@ -564,6 +588,19 @@ const AdminPage = () => {
                                       selected={tagLinks[u.id] ?? []}
                                       onToggle={(tagId, on) => toggleTag(u.id, tagId, on)}
                                       onCreate={(name, color) => addNewTag(u.id, name, color)}
+                                    />
+                                    <UserAccess
+                                      userId={u.id}
+                                      email={u.email}
+                                      plan={u.plan}
+                                      until={u.access_until}
+                                      paid={u.paid}
+                                      isStudent={students.has(u.id)}
+                                      courses={grants.filter((g) => g.user_id === u.id)}
+                                      onChanged={() => {
+                                        load();
+                                        reloadAccess();
+                                      }}
                                     />
                                     <ProjectList projects={u.projects} />
                                     {!u.is_admin && (

@@ -362,7 +362,7 @@ const SidebarBody = ({ onNavigate, onCollapse }: { onNavigate?: () => void; onCo
             </li>
           )}
           {/* Na mobilu není horní menu: semináře a nástroje jsou tady */}
-          {isStudent ? (
+          {(isStudent || isAdmin) && (
             <li className="lg:hidden">
               <button
                 type="button"
@@ -372,13 +372,12 @@ const SidebarBody = ({ onNavigate, onCollapse }: { onNavigate?: () => void; onCo
                 <Presentation className="h-[18px] w-[18px] text-muted-foreground" /> Studium
               </button>
             </li>
-          ) : (
-            <li className="lg:hidden">
-              <button type="button" onClick={() => go("/seminare")} className={mainCls(pathname === "/seminare")}>
-                <Presentation className="h-[18px] w-[18px] text-muted-foreground" /> Živé semináře
-              </button>
-            </li>
           )}
+          <li className="lg:hidden">
+            <button type="button" onClick={() => go("/seminare")} className={mainCls(pathname === "/seminare")}>
+              <Presentation className="h-[18px] w-[18px] text-muted-foreground" /> Živé semináře
+            </button>
+          </li>
           <li className="lg:hidden">
             <button
               type="button"
