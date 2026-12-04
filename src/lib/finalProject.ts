@@ -161,3 +161,25 @@ export const fileSlug = (s: string) =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^A-Za-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+
+/**
+ * Pracovní listy a místa v aplikaci, které pomohou s otázkou závěrečného projektu.
+ * Klíč = „část.otázka“ (např. „1.2“). Jen listy, které jsou opravdu k dispozici ke stažení.
+ */
+export const FP_HELP: Record<string, { sheets: string[]; app?: { to: string; label: string } }> = {
+  "1.1": {
+    sheets: ["v4-mapa-modreho-oceanu", "v5-mapa-uzitku", "v2-six-paths"],
+    app: { to: "/vision", label: "Brána 1: Vize" },
+  },
+  "1.2": { sheets: ["v3-errc"], app: { to: "/vision", label: "Brána 1: Vize, matice ERRC" } },
+  "1.3": { sheets: ["i1-lean-canvas"], app: { to: "/ideation", label: "Brána 2: Lean Canvas" } },
+  "1.4": { sheets: ["i1-lean-canvas", "v0-karta-projektu"], app: { to: "/ideation", label: "Brána 2: Lean Canvas" } },
+  "1.6": { sheets: ["i1-lean-canvas"] },
+  "1.10": { sheets: ["i1-lean-canvas"], app: { to: "/strategy", label: "Brána 3: Strategie a čísla" } },
+  "1.11": { sheets: ["i1-lean-canvas"], app: { to: "/strategy", label: "Brána 3: Strategie a čísla" } },
+  "1.12": { sheets: ["v7-swot", "v6-hooked-model"] },
+  "2.1": { sheets: ["v1-vyber-napadu", "i3-pre-mortem"] },
+  "3.1": { sheets: ["im3-checklist-ai-first-web"], app: { to: "/implementation", label: "Brána 4: Implementace" } },
+  "3.4": { sheets: ["b3-errc-pro-seo-a-ai", "im3-checklist-ai-first-web"] },
+  "6.1": { sheets: ["v0-karta-projektu", "i2-projektovy-plan"] },
+};

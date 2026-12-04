@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Check, Download, Loader2, Presentation } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Download, FileText, Loader2, Presentation } from "lucide-react";
 import { SidebarLayout } from "@/components/layout/AppSidebar";
 import { useAuth } from "@/components/AuthGate";
 import { Button } from "@/components/ui/button";
 import { useIsAdmin } from "@/lib/admin";
 import { useIsStudent } from "@/lib/studySchedule";
 import {
+  FP_HELP,
   type FpAnswers,
   type FpPart,
   type FpTemplate,
@@ -22,6 +23,45 @@ import {
   saveAnswers,
 } from "@/lib/finalProject";
 import { cn } from "@/lib/utils";
+import { WORKSHEETS, worksheetFile } from "@/lib/worksheets";
+
+/** Pracovní listy ke stažení a odkaz do brány, kde se k otázce dá vyplnit podklad. */
+const QuestionHelp = ({ id }: { id: string }) => {
+  const help = FP_HELP[id];
+  if (!help) return null;
+  const sheets = help.sheets
+    .map((slug) => WORKSHEETS.find((w) => w.slug === slug))
+    .filter(Boolean) as typeof WORKSHEETS;
+  return (
+    <div className="mt-3 rounded-xl border border-signal/60 bg-signal/10 px-4 py-3">
+      <p className="text-sm font-semibold">Nevíte, jak začít? Pomůže pracovní list:</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {sheets.map((w) => (
+          <a
+            key={w.slug}
+            href={worksheetFile(w)}
+            download
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-1.5 text-sm font-semibold hover:border-primary"
+          >
+            <FileText className="h-4 w-4 text-leaf-700" aria-hidden="true" />
+            {w.code} {w.title}
+            <Download className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+          </a>
+        ))}
+        {help.app && (
+          <Link
+            to={help.app.to}
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold text-primary hover:underline"
+          >
+            Vyplnit v aplikaci: {help.app.label} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+};
 
 const MODE_CLS: Record<Mode, string> = {
   P: "bg-primary text-primary-foreground",
@@ -436,6 +476,7 @@ function PartBlock({
             {q.note && (
               <p className="mt-2 rounded-r-lg border-l-[3px] border-signal bg-signal/10 px-3 py-2 text-sm">{q.note}</p>
             )}
+            <QuestionHelp id={`${part.k}.${q.c}`} />
             <details className="mt-3 rounded-xl bg-muted/60 px-4">
               <summary className="cursor-pointer py-2.5 text-sm font-semibold text-primary">
                 Co má odpověď obsahovat
