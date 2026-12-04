@@ -6,6 +6,7 @@ import MembershipPage from "./pages/MembershipPage";
 import UnsubscribePage from "./pages/UnsubscribePage";
 import { PromoAutoRedeem } from "@/components/access/PromoRedeem";
 import { CookieBanner } from "@/components/cookies/CookieBanner";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import { courseById, courseGate } from "@/lib/courses";
 import { AuthGate } from "@/components/AuthGate";
@@ -228,6 +229,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <AppCookieBanner />
         <Routes>
           {/* Veřejná marketingová landing page - bez přihlášení */}
