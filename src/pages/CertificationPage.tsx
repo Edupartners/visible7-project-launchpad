@@ -31,6 +31,10 @@ import { track } from "@/lib/track";
 import { ADVISORS } from "@/lib/advisors";
 import { FearsSection } from "@/components/marketing/FearsSection";
 
+/** Zelené zvýraznění textu (jako na úvodní stránce) */
+const MARK =
+  "box-decoration-clone bg-[linear-gradient(transparent_58%,hsl(var(--signal))_58%,hsl(var(--signal))_92%,transparent_92%)] px-[0.15em] font-semibold text-foreground";
+
 const POSITIONS = [
   {
     icon: Rocket,
@@ -251,8 +255,9 @@ const CertificationPage = () => {
             </p>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">{STUDY.name}</h1>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Za čtyři měsíce si s lektory postavíte vlastní online byznys a zakončíte to zkouškou profesní kvalifikace{" "}
-              {NSK_QUALIFICATION.code}. Lektoři, e-learning, plán 7 bran, AI i zkouška v jedné ceně.
+              Za <span className={MARK}>čtyři měsíce</span> si s lektory postavíte vlastní online byznys a zakončíte to{" "}
+              <span className={MARK}>zkouškou profesní kvalifikace {NSK_QUALIFICATION.code}</span>. Lektoři, e-learning,
+              plán 7 bran, AI i zkouška v jedné ceně.
             </p>
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
               {[
