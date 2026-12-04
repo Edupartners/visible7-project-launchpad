@@ -38,11 +38,16 @@ export const AuthGate = ({ children }: { children: React.ReactNode }) => {
       if (data.session) trackSessionStart();
     });
 
+    // Uvnitř tohoto callbacku se nesmí volat Supabase (drží zámek přihlášení a další
+    // dotazy by čekaly navždy – aplikace se „zasekne“). Proto vše další až přes setTimeout.
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") setRecovering(true);
-      setUser(session?.user ?? null);
+      const next = session?.user ?? null;
+      // Obnova tokenu nebo návrat na kartu nemění uživatele: necháme stejný objekt,
+      // ať se zbytečně znovu nenačítají všechna data.
+      setUser((prev) => (prev && next && prev.id === next.id && event !== "USER_UPDATED" ? prev : next));
       setLoading(false);
-      if (event === "SIGNED_IN") trackSessionStart();
+      if (event === "SIGNED_IN") setTimeout(trackSessionStart, 0);
     });
 
     return () => {
