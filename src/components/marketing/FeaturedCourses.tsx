@@ -50,7 +50,7 @@ export const FeaturedCourses = () => {
                   {durationLabel(course(c))}
                 </p>
                 <span className="mt-4 inline-flex h-12 items-center justify-center rounded-xl bg-primary text-base font-bold text-white transition-colors group-hover:bg-primary/90">
-                  Zobrazit osnovu
+                  Získat přístup
                 </span>
               </div>
             </Link>
