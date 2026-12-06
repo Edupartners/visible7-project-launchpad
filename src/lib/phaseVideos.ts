@@ -13,7 +13,7 @@ export interface PhaseVideo {
 export const PHASE_VIDEOS: Record<number, PhaseVideo> = {
   1: { vimeoId: "1252478892", minutes: 3, cover: "/video-covers/brana-1.webp" },
   2: { vimeoId: "1252493101", minutes: 2, cover: "/video-covers/brana-2.webp" },
-  3: {},
+  3: { vimeoId: "1253035782", minutes: 6, cover: "/video-covers/brana-3.webp" },
   4: {},
   5: {},
   6: {},
