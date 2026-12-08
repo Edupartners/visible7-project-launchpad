@@ -405,6 +405,9 @@ export const LauncherPage = ({ onAccessGranted }: LauncherPageProps) => {
               <h1 className="text-[2.05rem] sm:mt-7 font-extrabold leading-[1.1] tracking-[-0.03em] min-[400px]:text-[2.35rem] sm:text-5xl lg:text-[2.85rem] xl:text-[3.2rem]">
                 Staňte se specialistou na&nbsp;online byznys
               </h1>
+              <p className="mt-3 text-lg font-medium text-foreground/80 sm:mt-4 sm:text-xl">
+                Práce z&nbsp;domova, online. Dovednosti, které trh hledá.
+              </p>
               <ul className="mx-auto mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-base sm:mt-6 sm:w-fit sm:gap-x-5 sm:gap-y-2 font-semibold text-foreground sm:flex-row sm:flex-wrap sm:justify-center sm:text-lg lg:mx-0 lg:justify-start lg:gap-x-4">
                 {["Kompletní program", "S mentory", "Na vlastním projektu"].map((t) => (
                   <li key={t} className="inline-flex items-center gap-2">
