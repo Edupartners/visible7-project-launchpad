@@ -18,10 +18,10 @@ export const FeaturedCourses = () => {
     <section id="kurzy" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-8 md:py-24 lg:px-12">
       <div className="max-w-3xl">
         <p className="text-sm font-bold uppercase tracking-[0.08em] text-leaf-700">Kurzy</p>
-        <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Lektoři z praxe.</h2>
+        <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Osvědčení za každou dovednost.</h2>
         <p className="mt-4 text-lg text-muted-foreground">
-          Přes {hoursFloor10(hours)} hodin videí v {lessons.toLocaleString("cs-CZ")} krátkých lekcích. Všechny jsou v
-          ceně a v aplikaci vám ukážeme, které se hodí k vašemu projektu.
+          Naučíte se jednu věc, třeba SEO nebo reklamu v Googlu, a osvědčení máte hned. Nemusíte čekat na konec studia.
+          Přes {hoursFloor10(hours)} hodin videí v {lessons.toLocaleString("cs-CZ")} krátkých lekcích, všechny v ceně.
         </p>
       </div>
       <ul className="mt-10 -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 sm:gap-5 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
