@@ -394,7 +394,7 @@ export const BusinessTypeRoadmap = ({ businessTypeId }: BusinessTypeRoadmapProps
       <section className="rounded-3xl border border-border bg-card p-6 sm:p-8">
         <h2 className="text-xl font-bold">Adresa vašeho webu</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Uložíme ji k projektu. Použije se v dalších fázích a na osvědčení VISIBLE7 Gold.
+          Uložíme ji k projektu. Použije se v dalších fázích a na certifikátu VISIBLE7 Gold.
         </p>
         <Input
           className="mt-3"

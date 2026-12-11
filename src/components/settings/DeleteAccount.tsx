@@ -42,7 +42,7 @@ export const DeleteAccount = () => {
   return (
     <div className="space-y-3 text-sm">
       <p>
-        Smaže se účet, všechny projekty, výstupy AI, weby projektu se zájemci, osvědčení i vaše nastavení. Nejde to
+        Smaže se účet, všechny projekty, výstupy AI, weby projektu se zájemci, certifikáty i vaše nastavení. Nejde to
         vrátit.
       </p>
       <p className="text-muted-foreground">

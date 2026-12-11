@@ -199,7 +199,12 @@ export const NAV_MENUS: NavMenu[] = [
       {
         heading: "Výsledek, který se počítá",
         items: [
-          { title: "Osvědčení za každou bránu", hint: "S ověřením online podle kódu", icon: Award, to: "/certifikace" },
+          {
+            title: "Certifikát za každou bránu",
+            hint: "S ověřením online podle kódu",
+            icon: Award,
+            to: "/certifikace",
+          },
           {
             title: "Studium Specialista internetového obchodu",
             hint: "Semestr s lektory a zkouškou profesní kvalifikace v ceně",

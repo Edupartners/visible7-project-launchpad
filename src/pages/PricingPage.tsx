@@ -130,9 +130,9 @@ const ROWS = (specialist: string): { group: string; rows: [string, Cell, Cell, s
     ],
   },
   {
-    group: "Osvědčení a certifikace",
+    group: "Certifikáty a certifikace",
     rows: [
-      ["Osvědčení za brány 1–5", false, true],
+      ["Certifikáty za brány 1–5", false, true],
       [`${specialist}: certifikace po bráně 5`, false, true],
       ["VISIBLE7 Gold za spuštěný projekt", false, true],
       [

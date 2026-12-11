@@ -91,7 +91,7 @@ const STORIES: string[] = [
 const OFFER = [
   {
     title: "Jednotlivý kurz",
-    text: "E-learning s osvědčením, když potřebujete doplnit jednu dovednost.",
+    text: "E-learning s certifikátem, když potřebujete doplnit jednu dovednost.",
     to: "/e-learning",
   },
   {

@@ -179,7 +179,7 @@ export const EVENT_LABELS: Record<string, string> = {
   video_play: "Přehrání videa",
   excel_export: "Export do Excelu",
   pitch_pdf: "Pitch stažen do PDF",
-  certificate_issued: "Osvědčení vydáno",
+  certificate_issued: "Certifikát vydán",
   advisor_click: "Kontakt na poradce",
   nsk_interest: "Zájem o zkoušku NSK",
 };

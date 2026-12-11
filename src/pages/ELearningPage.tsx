@@ -161,7 +161,7 @@ export default function ELearningPage() {
               </p>
               <p className="mt-3 max-w-xl text-muted-foreground">
                 Přes {hoursFloor10(hours)} hodin videí: e-learningové kurzy i záznamy přednášek rozdělené do kapitol,
-                abyste našli přesně to, co potřebujete. Za dokončený kurz získáte osvědčení o absolvování.
+                abyste našli přesně to, co potřebujete. Za dokončený kurz získáte certifikát o absolvování.
               </p>
             </div>
             <div className="rounded-2xl bg-primary p-6 text-white">
@@ -172,7 +172,7 @@ export default function ELearningPage() {
                 {SINGLE_COURSES.some((id) => courseCheckoutUrl(shop, id))
                   ? `Vybrané kurzy koupíte i samostatně za ${nbsp(kc(coursePrice(shop)))}.`
                   : `Samostatně stojí jeden kurz ${nbsp(kc(COURSE_PRICE))}.`}{" "}
-                Ke kurzům máte i aplikaci, semináře a osvědčení.
+                Ke kurzům máte i aplikaci, semináře a certifikáty.
               </p>
               <button
                 type="button"

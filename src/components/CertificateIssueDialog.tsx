@@ -80,7 +80,7 @@ export const CertificateIssueDialog = ({ open, onOpenChange, kind, phase = null 
     });
     setBusy(false);
     if (error || !code) {
-      toast({ title: "Osvědčení se nepodařilo vydat", description: error, variant: "destructive" });
+      toast({ title: "Certifikát se nepodařilo vydat", description: error, variant: "destructive" });
       return;
     }
     onOpenChange(false);
@@ -96,7 +96,7 @@ export const CertificateIssueDialog = ({ open, onOpenChange, kind, phase = null 
           <div>
             <DialogHeader>
               <DialogTitle>{certificateTitle(kind, phase)}</DialogTitle>
-              <DialogDescription>Bránu máte hotovou. Osvědčení vás čeká.</DialogDescription>
+              <DialogDescription>Bránu máte hotovou. Certifikát vás čeká.</DialogDescription>
             </DialogHeader>
             <div className="mt-5">
               <PremiumLock feature="certificate" compact />
@@ -112,7 +112,7 @@ export const CertificateIssueDialog = ({ open, onOpenChange, kind, phase = null 
             <DialogTitle className="sr-only">Kontrolní otázky</DialogTitle>
             {quizGates.length > 1 && (
               <p className="mb-3 rounded-lg bg-muted px-3 py-2 text-sm">
-                Osvědčení {certificateTitle(kind, phase)} vyžaduje kontrolní otázky ke všem branám 1–5. Zbývá:{" "}
+                Certifikát {certificateTitle(kind, phase)} vyžaduje kontrolní otázky ke všem branám 1–5. Zbývá:{" "}
                 {missingQuiz.map((g) => `brána ${g}`).join(", ")}.
               </p>
             )}
@@ -133,8 +133,8 @@ export const CertificateIssueDialog = ({ open, onOpenChange, kind, phase = null 
               </DialogDescription>
             </DialogHeader>
             <p className="my-5 text-sm text-muted-foreground">
-              Na kartě „Založte živnost online“ v Mém podniku nebo v bráně 6 zadáte IČO – nové i to, pod kterým už podnikáte.
-              Ověření trvá pár vteřin.
+              Na kartě „Založte živnost online“ v Mém podniku nebo v bráně 6 zadáte IČO – nové i to, pod kterým už
+              podnikáte. Ověření trvá pár vteřin.
             </p>
             <DialogFooter>
               <Button type="button" variant="outline" className="rounded-[10px]" onClick={() => onOpenChange(false)}>
@@ -157,7 +157,7 @@ export const CertificateIssueDialog = ({ open, onOpenChange, kind, phase = null 
             <DialogHeader>
               <DialogTitle>{certificateTitle(kind, phase)}</DialogTitle>
               <DialogDescription>
-                Zkontrolujte jméno – na osvědčení bude přesně takhle a později ho už nepůjde změnit.
+                Zkontrolujte jméno – na certifikátu bude přesně takhle a později ho už nepůjde změnit.
                 {currentProject && ` Projekt: ${currentProject.name}.`}
               </DialogDescription>
             </DialogHeader>
@@ -186,12 +186,12 @@ export const CertificateIssueDialog = ({ open, onOpenChange, kind, phase = null 
                     placeholder="https://"
                     className="h-11 rounded-[10px]"
                   />
-                  <p className="text-xs text-muted-foreground">Bude uvedený na osvědčení jako důkaz spuštění.</p>
+                  <p className="text-xs text-muted-foreground">Bude uvedený na certifikátu jako důkaz spuštění.</p>
                 </div>
               )}
               {kind === "gold" && business && (
                 <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">
-                  Na osvědčení bude i ověřené IČO {business.ico} ({business.name}).
+                  Na certifikátu bude i ověřené IČO {business.ico} ({business.name}).
                 </p>
               )}
             </div>
@@ -209,7 +209,7 @@ export const CertificateIssueDialog = ({ open, onOpenChange, kind, phase = null 
                   (kind === "gold" && !/^https?:\/\/\S+\.\S+/.test(url.trim()))
                 }
               >
-                {busy ? "Vystavuji…" : "Získat osvědčení"}
+                {busy ? "Vystavuji…" : "Získat certifikát"}
               </Button>
             </DialogFooter>
           </form>

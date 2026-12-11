@@ -29,7 +29,7 @@ const STEPS: Record<string, Step> = {
   },
   "1": {
     title: "Máte svůj modrý oceán",
-    done: "Víte, čím se odlišíte, a máte první osvědčení.",
+    done: "Víte, čím se odlišíte, a máte první certifikát.",
     next: "Brána 2: Ideace",
     why: "Celý byznys poskládáte na jednu stránku (Lean Canvas). AI Michal navrhne zbylá pole a typ byznysu.",
     cta: "Otevřít bránu 2",
@@ -79,8 +79,8 @@ const STEPS: Record<string, Step> = {
     title: "Prošli jste všech 7 bran",
     done: "Od nápadu po růst. Gratuluji.",
     next: "Certifikace a zkouška",
-    why: "Stáhněte si osvědčení a certifikaci. Kdo chce doklad uznaný státem, může složit zkoušku profesní kvalifikace.",
-    cta: "Moje osvědčení",
+    why: "Stáhněte si certifikáty a certifikaci. Kdo chce doklad uznaný státem, může složit zkoušku profesní kvalifikace.",
+    cta: "Moje certifikáty",
     to: "/settings#osvedceni",
   },
 };

@@ -216,8 +216,8 @@ const CertificationPage = () => {
     },
     {
       icon: Award,
-      title: "Osvědčení za každou bránu a certifikace",
-      text: `Osvědčení s ověřovacím kódem a certifikace ${SPECIALIST_TITLE}. Do životopisu i na LinkedIn.`,
+      title: "Certifikát za každou bránu a certifikace",
+      text: `Certifikát s ověřovacím kódem a certifikace ${SPECIALIST_TITLE}. Do životopisu i na LinkedIn.`,
     },
     {
       icon: MapPin,
@@ -484,7 +484,7 @@ const CertificationPage = () => {
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Co budete umět</h2>
           <p className="mt-3 max-w-2xl text-lg text-muted-foreground">
             Obsah 7 bran VISIBLE7. Brány 1–5 vedou k certifikaci {SPECIALIST_TITLE}, brány 6–7 k VISIBLE7 Gold. Stejný
-            obsah uvádí příloha osvědčení.
+            obsah uvádí příloha certifikátu.
           </p>
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {syllabus.map((s) => (

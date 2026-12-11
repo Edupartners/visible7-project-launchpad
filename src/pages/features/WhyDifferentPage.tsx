@@ -73,8 +73,8 @@ const PILLARS: Pillar[] = [
   },
   {
     icon: Award,
-    title: "Osvědčení a kvalifikace",
-    text: "Osvědčení za každou bránu, certifikace a volitelně zkouška profesní kvalifikace.",
+    title: "Certifikáty a kvalifikace",
+    text: "Certifikát za každou bránu, certifikace a volitelně zkouška profesní kvalifikace.",
     to: "/certifikace",
   },
 ];
@@ -88,7 +88,7 @@ const COMPARE: { row: string; cells: [Cell, Cell, Cell, Cell] }[] = [
   { row: "Postup tvorby webu nebo e-shopu", cells: ["castecne", "castecne", "ne", "ano"] },
   { row: "Marketing navázaný na rozpočet", cells: ["castecne", "ne", "ne", "ano"] },
   { row: "Živý poradce k vašemu projektu", cells: ["castecne", "ne", "ne", "ano"] },
-  { row: "Osvědčení a cesta k profesní kvalifikaci", cells: ["castecne", "ne", "ne", "ano"] },
+  { row: "Certifikáty a cesta k profesní kvalifikaci", cells: ["castecne", "ne", "ne", "ano"] },
 ];
 const COMPARE_COLS = ["Kurz podnikání", "Obecný AI chat", "Excel a šablony", "VISIBLE7"];
 
@@ -194,7 +194,7 @@ const WhyDifferentPage = () => {
     slug: "cim-jsme-jini",
     metaTitle: "Čím je VISIBLE7 jiný: plán, AI, e-learning a poradci na jednom místě | VISIBLE7 MICEK",
     metaDescription:
-      "Podnikatelský a finanční plán, AI asistence, postup tvorby webu a e-shopu, marketingové kanály, e-learning, poradci, osvědčení a cesta k profesní kvalifikaci. Vše v jedné aplikaci.",
+      "Podnikatelský a finanční plán, AI asistence, postup tvorby webu a e-shopu, marketingové kanály, e-learning, poradci, certifikáty a cesta k profesní kvalifikaci. Vše v jedné aplikaci.",
     eyebrow: "Čím jsme jiní",
     title: (
       <>
@@ -205,7 +205,7 @@ const WhyDifferentPage = () => {
         .
       </>
     ),
-    lead: "Plán, čísla, AI asistence, tvorba webu nebo e-shopu, marketing, e-learning, poradci i osvědčení. Ne deset nástrojů a tři kurzy, ale jedna aplikace, která vás provede od nápadu po spuštěný projekt.",
+    lead: "Plán, čísla, AI asistence, tvorba webu nebo e-shopu, marketing, e-learning, poradci i certifikáty. Ne deset nástrojů a tři kurzy, ale jedna aplikace, která vás provede od nápadu po spuštěný projekt.",
     cta: "Diagnostika zdarma",
     note: "Vstupní diagnostika zdarma, bez platební karty. Pro registraci stačí e-mail.",
     heroImage: `${IMG}jini-implementace.webp`,
@@ -257,11 +257,11 @@ const WhyDifferentPage = () => {
         alt: "Kurzy marketingu v aplikaci s doporučením, který se hodí k vašemu projektu",
       },
       {
-        eyebrow: "Osvědčení a kvalifikace",
+        eyebrow: "Certifikáty a kvalifikace",
         title: "To, co uděláte, máte černé na bílém",
-        text: `Za každou bránu osvědčení, po bráně 5 certifikace ${SPECIALIST_TITLE}. Kdo chce víc, může složit zkoušku státem uznané profesní kvalifikace ${NSK_QUALIFICATION.name} (${NSK_QUALIFICATION.code}).`,
+        text: `Za každou bránu certifikát, po bráně 5 certifikace ${SPECIALIST_TITLE}. Kdo chce víc, může složit zkoušku státem uznané profesní kvalifikace ${NSK_QUALIFICATION.name} (${NSK_QUALIFICATION.code}).`,
         image: `${IMG}jini-certifikace.webp`,
-        alt: "Osvědčení o absolvování kurzu s ověřovacím kódem a QR kódem",
+        alt: "Certifikát o absolvování kurzu s ověřovacím kódem a QR kódem",
         points: ["Zkoušku pořádá Edu Partners jako autorizovaná osoba", "Kvalifikace je volitelná"],
       },
     ],

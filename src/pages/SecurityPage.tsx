@@ -30,7 +30,7 @@ const WHO: { icon: LucideIcon; who: string; text: string }[] = [
   {
     icon: Eye,
     who: "Ostatní uživatelé",
-    text: "Nevidí nic. Veřejný je jen web projektu, pokud ho sami zveřejníte, a osvědčení, pokud jeho odkaz sdílíte.",
+    text: "Nevidí nic. Veřejný je jen web projektu, pokud ho sami zveřejníte, a certifikát, pokud jeho odkaz sdílíte.",
   },
   {
     icon: Globe2,
@@ -54,7 +54,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "Co se stane, když projekt smažu?",
-    "Smaže se jeho obsah: všechny fáze, výstupy AI i web projektu se zájemci. Osvědčení, která jste za projekt získali, zůstanou platná. Projekt smažete v Nastavení.",
+    "Smaže se jeho obsah: všechny fáze, výstupy AI i web projektu se zájemci. Certifikáty, které jste za projekt získali, zůstanou platné. Projekt smažete v Nastavení.",
   ],
   [
     "Jak smažu celý účet?",

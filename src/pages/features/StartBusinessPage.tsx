@@ -80,7 +80,7 @@ const StartBusinessPage = () => {
         points: [
           "Tahák k ohlášení živnosti a ověření IČO",
           "Obchodní podmínky a GDPR s poradcem",
-          "Osvědčení za každou dokončenou bránu",
+          "Certifikát za každou dokončenou bránu",
         ],
       },
     ],

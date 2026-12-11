@@ -275,7 +275,7 @@ export const Dashboard = (_props: DashboardProps) => {
             <PartyPopper className="h-8 w-8 shrink-0 text-emerald-600" />
             <div>
               <h2 className="text-2xl font-bold">Všech 7 bran je otevřených</h2>
-              <p className="text-muted-foreground">Gratulujeme. Získejte osvědčení VISIBLE7 Gold.</p>
+              <p className="text-muted-foreground">Gratulujeme. Získejte certifikát VISIBLE7 Gold.</p>
             </div>
           </section>
         )}
@@ -353,13 +353,13 @@ export const Dashboard = (_props: DashboardProps) => {
               <Award className="mt-1 h-6 w-6 shrink-0 text-primary" />
               <div>
                 <h2 className="text-lg font-bold">
-                  {certsAvailable === 1 ? "Máte připravené osvědčení" : `Máte ${certsAvailable} osvědčení připravená`}
+                  {certsAvailable === 1 ? "Máte připravený certifikát" : `Připravené certifikáty: ${certsAvailable}`}
                 </h2>
                 <p className="text-sm text-muted-foreground">Vystavte si ho a přidejte na LinkedIn i do životopisu.</p>
               </div>
             </div>
             <Button className="shrink-0 rounded-[10px]" onClick={() => navigate("/settings#osvedceni")}>
-              Získat osvědčení
+              Získat certifikát
             </Button>
           </section>
         )}

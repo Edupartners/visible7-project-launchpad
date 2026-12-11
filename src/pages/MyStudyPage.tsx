@@ -261,13 +261,14 @@ export default function MyStudyPage() {
                 <ArrowRight className="ml-auto h-5 w-5 flex-none" aria-hidden="true" />
               </Link>
               <p className="mt-3 text-sm">
-                Připravte se průběžně: ke každé bráně 1–5 jsou v aplikaci kontrolní otázky, které otevřete u osvědčení.
+                Připravte se průběžně: ke každé bráně 1–5 jsou v aplikaci kontrolní otázky, které otevřete u
+                certifikátu.
               </p>
               <Link
                 to="/settings#osvedceni"
                 className="mt-4 inline-flex items-center gap-1.5 font-semibold text-leaf-700 hover:underline"
               >
-                Kontrolní otázky a osvědčení <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Kontrolní otázky a certifikáty <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </section>
           </>

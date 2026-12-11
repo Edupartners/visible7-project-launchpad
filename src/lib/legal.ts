@@ -73,10 +73,10 @@ export const TERMS: LegalDoc = {
       ],
     },
     {
-      title: "6. Osvědčení",
+      title: "6. Certifikáty",
       paragraphs: [
-        "Za dokončení fází může uživatel získat osvědčení s ověřovacím kódem. Na veřejné ověřovací stránce osvědčení je uvedeno jméno držitele, název projektu, druh osvědčení a datum vydání.",
-        "Osvědčení získané zneužitím aplikace nebo v rozporu s těmito podmínkami může provozovatel zneplatnit.",
+        "Za dokončení fází může uživatel získat certifikát s ověřovacím kódem. Na veřejné ověřovací stránce certifikátu je uvedeno jméno držitele, název projektu, druh certifikátu a datum vydání.",
+        "Certifikát získaný zneužitím aplikace nebo v rozporu s těmito podmínkami může provozovatel zneplatnit.",
       ],
     },
     {
@@ -130,14 +130,14 @@ export const PRIVACY: LegalDoc = {
         "Údaje o účtu: přihlašovací e-mail, zašifrované heslo, typ a platnost přístupu, záznamy o souhlasech.",
         "Obsah projektů: podnikatelský záměr, texty, čísla a výpočty, které do aplikace vložíte, a výstupy AI.",
         "Platební a fakturační údaje při nákupu přístupu nebo konzultace.",
-        "Údaje na osvědčeních: jméno držitele, název projektu a datum vydání.",
+        "Údaje na certifikátech: jméno držitele, název projektu a datum vydání.",
         "Technické údaje nutné pro provoz a bezpečnost (např. záznamy o přihlášení).",
       ],
     },
     {
       title: "2. Proč a na jakém základě",
       paragraphs: [
-        "Poskytování aplikace, účtu, AI funkcí a osvědčení – plnění smlouvy (čl. 6 odst. 1 písm. b) GDPR).",
+        "Poskytování aplikace, účtu, AI funkcí a certifikátů – plnění smlouvy (čl. 6 odst. 1 písm. b) GDPR).",
         "Vedení účetnictví a daňových dokladů – plnění právní povinnosti (čl. 6 odst. 1 písm. c) GDPR).",
         "Bezpečnost aplikace, prevence zneužití a ochrana práv správce – oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR).",
         "Členství v Klubu VISIBLE7 – plnění podmínek členství, o které jste požádali.",
@@ -182,7 +182,7 @@ export const PRIVACY: LegalDoc = {
       paragraphs: [
         "Údaje účtu a projektů po dobu existence účtu. Účet i jednotlivé projekty můžete smazat sami v Nastavení aplikace; data se tím smažou ihned, zálohy databáze se přepíšou do 30 dnů. Doklady o nákupu uchováváme po dobu, kterou ukládá zákon o účetnictví a zákon o DPH.",
         "Daňové doklady 10 let podle zákona o DPH.",
-        "Údaje pro ověření vydaných osvědčení po dobu jejich platnosti, aby šly ověřit; osvědčení můžete požádat zneplatnit.",
+        "Údaje pro ověření vydaných certifikátů po dobu jejich platnosti, aby šly ověřit; o zneplatnění certifikátu můžete požádat.",
         "Souhlas s marketingem do jeho odvolání.",
         "E-mail ze stažení pracovních listů bez souhlasu s tipy 12 měsíců, se souhlasem do jeho odvolání.",
         "E-mail z čekací listiny na napojení banky do odeslání oznámení o spuštění, nejdéle 12 měsíců.",

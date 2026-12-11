@@ -19,16 +19,15 @@ import { useToast } from "@/hooks/use-toast";
 
 /** Výběr, založení a přejmenování projektu na přehledu. */
 export const ProjectSwitcher = () => {
-  const { projects, currentProject, loading, switchProject, createProject, renameProject, deleteProject } = useProject();
+  const { projects, currentProject, loading, switchProject, createProject, renameProject, deleteProject } =
+    useProject();
   const { toast } = useToast();
   const [mode, setMode] = useState<"view" | "create" | "rename">("view");
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
 
   if (loading) {
-    return (
-      <div className="mb-8 h-16 animate-pulse rounded-xl bg-muted" />
-    );
+    return <div className="mb-8 h-16 animate-pulse rounded-xl bg-muted" />;
   }
 
   const startRename = () => {
@@ -45,7 +44,7 @@ export const ProjectSwitcher = () => {
       toast(
         created
           ? { title: "Projekt založen", description: `Pracujete na projektu „${created.name}“.` }
-          : { title: "Projekt se nepodařilo založit", variant: "destructive" }
+          : { title: "Projekt se nepodařilo založit", variant: "destructive" },
       );
     } else if (mode === "rename" && currentProject) {
       const ok = await renameProject(currentProject.id, name);
@@ -102,8 +101,8 @@ export const ProjectSwitcher = () => {
                   <AlertDialogHeader>
                     <AlertDialogTitle>Smazat projekt „{currentProject.name}“?</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Projekt i všechny jeho fáze zmizí z vašeho přehledu a nepůjde ho obnovit. Osvědčení, která jste za něj
-                      získali, zůstanou platná.
+                      Projekt i všechny jeho fáze zmizí z vašeho přehledu a nepůjde ho obnovit. Certifikáty, které jste
+                      za něj získali, zůstanou platné.
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
@@ -116,7 +115,7 @@ export const ProjectSwitcher = () => {
                         toast(
                           ok
                             ? { title: "Projekt smazán", description: `„${name}“ už na přehledu neuvidíte.` }
-                            : { title: "Projekt se nepodařilo smazat", variant: "destructive" }
+                            : { title: "Projekt se nepodařilo smazat", variant: "destructive" },
                         );
                       }}
                     >

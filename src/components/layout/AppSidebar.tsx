@@ -346,7 +346,7 @@ const SidebarBody = ({ onNavigate, onCollapse }: { onNavigate?: () => void; onCo
               aria-current={onCerts ? "page" : undefined}
               className={mainCls(onCerts)}
             >
-              <Award className="h-[18px] w-[18px] text-muted-foreground" /> Osvědčení
+              <Award className="h-[18px] w-[18px] text-muted-foreground" /> Certifikáty
             </button>
           </li>
           {(isStudent || isAdmin) && (
@@ -536,7 +536,7 @@ const SidebarRail = ({ onExpand }: { onExpand: () => void }) => {
         })}
         <span className="my-1 h-px w-8 bg-border" />
         {icon("Poradci", "/poradci", Users)}
-        {icon("Osvědčení", "/profil#osvedceni", Award)}
+        {icon("Certifikáty", "/profil#osvedceni", Award)}
       </div>
       <div className="flex flex-col items-center gap-1 border-t border-border pt-2">
         {done.size >= 2 && !access.loading && !access.paid && icon("Získat členství", "/clenstvi", Crown)}

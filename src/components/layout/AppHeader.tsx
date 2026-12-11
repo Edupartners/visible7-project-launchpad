@@ -281,7 +281,7 @@ export const AppHeader = ({
                   <Settings className="mr-2.5 h-4 w-4 text-muted-foreground" /> Nastavení
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => navigate("/profil#osvedceni")}>
-                  <Award className="mr-2.5 h-4 w-4 text-muted-foreground" /> Moje osvědčení
+                  <Award className="mr-2.5 h-4 w-4 text-muted-foreground" /> Moje certifikáty
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => navigate("/")}>
                   <Globe className="mr-2.5 h-4 w-4 text-muted-foreground" /> Úvodní stránka webu

@@ -181,9 +181,9 @@ export default function ProfilePage() {
   // Krátká povzbudivá věta podle toho, co už má člověk za sebou.
   const cheer =
     certCount >= 3
-      ? `${first}, ${certCount} osvědčení. To je výkon, klobouk dolů!`
+      ? `${first}, certifikátů: ${certCount}. To je výkon, klobouk dolů!`
       : certCount > 0
-        ? `${first}, máte ${certCount === 1 ? "první osvědčení" : `${certCount} osvědčení`}. Skvělá práce, jen tak dál!`
+        ? `${first}, máte ${certCount === 1 ? "první certifikát" : `${certCount} certifikáty`}. Skvělá práce, jen tak dál!`
         : seenVideos.length > 0
           ? `${first}, máte za sebou ${seenVideos.length} ${seenVideos.length === 1 ? "lekci" : seenVideos.length <= 4 ? "lekce" : "lekcí"}. Šikovné, pokračujte!`
           : `${first}, vítejte! První lekce je nejtěžší, pak už to jede samo.`;
@@ -256,7 +256,7 @@ export default function ProfilePage() {
           <Tile
             icon={<Award className="h-7 w-7" />}
             value={certs ? String(certCount) : "…"}
-            label="Osvědčení"
+            label="Certifikáty"
             color="bg-primary"
             active={open === "osvedceni"}
             onClick={() => toggle("osvedceni")}
@@ -296,14 +296,14 @@ export default function ProfilePage() {
 
         {/* Rozbalené podrobnosti */}
         {open === "osvedceni" && (
-          <section id="osvedceni" aria-label="Moje osvědčení" className="space-y-3">
+          <section id="osvedceni" aria-label="Moje certifikáty" className="space-y-3">
             {certs && certs.length === 0 && (
               <p className="rounded-2xl border border-border bg-card p-5 text-muted-foreground">
-                Zatím žádné osvědčení. Dokončete kurz v{" "}
+                Zatím žádný certifikát. Dokončete kurz v{" "}
                 <Link to="/kurzy" className="font-semibold text-primary underline">
                   e-learningu
                 </Link>{" "}
-                a osvědčení si vystavíte jedním klikem.
+                a certifikát si vystavíte jedním klikem.
               </p>
             )}
             {certs?.map((c) => (

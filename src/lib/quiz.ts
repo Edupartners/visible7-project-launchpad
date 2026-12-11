@@ -266,7 +266,7 @@ export const BARRIERS: Record<BarrierId, { name: string; tip: string }> = {
   },
   dokoncovani: {
     name: "dotahování věcí do konce",
-    tip: "Brány a osvědčení vás vedou krok za krokem. Každá brána je malé vítězství, které vás táhne dál.",
+    tip: "Brány a certifikáty vás vedou krok za krokem. Každá brána je malé vítězství, které vás táhne dál.",
   },
 };
 

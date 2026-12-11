@@ -136,7 +136,7 @@ export const TradeLicenseCard = ({ placement, launchDate }: TradeLicenseCardProp
               {verified.established ? ` · od ${fmt(verified.established)}` : ""}
             </p>
             <p className="mt-1 text-xs text-emerald-900/70">
-              Ověřeno v registru ARES {fmt(verified.verified_at)}. Splňuje podmínku pro osvědčení Gold.
+              Ověřeno v registru ARES {fmt(verified.verified_at)}. Splňuje podmínku pro certifikát Gold.
             </p>
           </div>
         </div>
@@ -157,7 +157,7 @@ export const TradeLicenseCard = ({ placement, launchDate }: TradeLicenseCardProp
       </h2>
       <p className="mt-1 max-w-2xl text-muted-foreground">
         Za 15 minut z domova, za {TRADE_FEE_ONLINE} Kč místo {TRADE_FEE_PAPER.toLocaleString("cs-CZ")} Kč na úřadě.
-        Připravíme vám tahák a po zápisu IČO ověříme v registru ARES – je to podmínka pro osvědčení Gold.
+        Připravíme vám tahák a po zápisu IČO ověříme v registru ARES – je to podmínka pro certifikát Gold.
       </p>
 
       <ol className="mt-5 flex flex-wrap gap-2 text-xs font-semibold" aria-label="Postup">

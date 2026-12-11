@@ -32,7 +32,7 @@ export default function ELearningAppPage() {
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">E-learning</h1>
           <p className="mt-2 max-w-2xl text-lg text-muted-foreground">
             {rows.length || 13} kurzů od lektorů z praxe{minutes ? `, ${hoursLabel(minutes)} videí` : ""}. Za každý
-            dokončený kurz si vystavíte osvědčení o absolvování.
+            dokončený kurz si vystavíte certifikát o absolvování.
           </p>
           {finished > 0 && (
             <p className="mt-1 text-sm font-semibold text-leaf-700">

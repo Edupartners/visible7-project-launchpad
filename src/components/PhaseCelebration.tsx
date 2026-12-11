@@ -50,7 +50,7 @@ export const PhaseCelebration = ({ gate, title, message, nextLabel, onNext, onHo
           )}
           <Button variant="outline" className="h-12 rounded-[10px]" onClick={() => setCertOpen(true)}>
             <Award className="mr-2 h-4 w-4" />
-            Získat osvědčení za fázi {gate}
+            Získat certifikát za fázi {gate}
           </Button>
           <CelebrationMembership gate={gate} />
           <QuizRepeatLink gate={gate} />

@@ -99,7 +99,7 @@ export const GateLock = ({ gate, children }: { gate: number; children: React.Rea
 const PREMIUM_COPY = {
   excel: { icon: FileSpreadsheet, title: "Export do Excelu je v placeném přístupu" },
   pitch: { icon: FileText, title: "Pitch na A4 je v placeném přístupu" },
-  certificate: { icon: Award, title: "Osvědčení za brány 3–7 je v placeném přístupu" },
+  certificate: { icon: Award, title: "Certifikáty za brány 3–7 jsou v placeném přístupu" },
   market: { icon: Globe2, title: "Velikost trhu je v placeném přístupu" },
 };
 

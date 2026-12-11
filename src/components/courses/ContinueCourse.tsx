@@ -26,7 +26,7 @@ export function ContinueCourse({
         <span className="flex-1">
           <span className="block text-lg font-bold">E-learning</span>
           <span className="block text-sm text-muted-foreground">
-            Kurzy od lektorů z praxe. Za každý dokončený kurz osvědčení o absolvování.
+            Kurzy od lektorů z praxe. Za každý dokončený kurz certifikát o absolvování.
           </span>
         </span>
         <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

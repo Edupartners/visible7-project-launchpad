@@ -17,7 +17,7 @@ export const FEARS = [
     fear: "Nedotáhnu to.",
     faq: "Co když to nedotáhnu?",
     answer:
-      "Průvodce vás vede krok po kroku a vždy víte, co je další. Za každou bránu dostanete osvědčení. Ve studiu máte pevné termíny, lektory a závěrečný den, takže to dotáhnete spolu s ostatními.",
+      "Průvodce vás vede krok po kroku a vždy víte, co je další. Za každou bránu dostanete certifikát. Ve studiu máte pevné termíny, lektory a závěrečný den, takže to dotáhnete spolu s ostatními.",
   },
   {
     icon: Gem,

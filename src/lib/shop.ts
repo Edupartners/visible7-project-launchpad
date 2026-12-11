@@ -54,7 +54,7 @@ export const MEMBER_ITEMS = [
   "E-learning s lekcemi od lektorů z praxe",
   "4 vybrané živé semináře s praktiky",
   "AI pomocník, byznys case v Excelu a pitch na A4",
-  "Osvědčení za každou bránu, zkouška profesní kvalifikace za zvýhodněnou cenu",
+  "Certifikát za každou bránu, zkouška profesní kvalifikace za zvýhodněnou cenu",
 ];
 
 export const kc = (n: number) => `${Math.round(n).toLocaleString("cs-CZ")} Kč`;

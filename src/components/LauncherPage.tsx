@@ -92,7 +92,7 @@ const GATES: { name: string; icon: typeof Target; does: string; get: string; tag
     does: "Když projekt běží: automatizace, tým a další trhy.",
     get: "Plán růstu",
     tags: ["Výpočet"],
-    sample: "Osvědčení VISIBLE7 Gold",
+    sample: "Certifikát VISIBLE7 Gold",
   },
 ];
 
@@ -138,8 +138,8 @@ const FAQ = [
     "Jednou měsíčně 90 minut online s lektory Edu Partners: AI, SEO, reklama, WordPress, affiliate a další. Výklad, práce na projektech účastníků a otázky. Jsou součástí členství, záznamy najdete v aplikaci.",
   ],
   [
-    "Co mi osvědčení dá?",
-    "Za každou bránu dostanete osvědčení VISIBLE7 s ověřovacím kódem. Kdo chce doklad uznaný státem, může na konci složit zkoušku profesní kvalifikace Specialista internetového obchodu (66-043-N) podle zákona č. 179/2006 Sb. Osvědčení o profesní kvalifikaci platí v celé ČR a hodí se při hledání práce, změně kariéry i jako doklad pro klienty.",
+    "Co mi certifikát dá?",
+    "Za každou bránu dostanete certifikát VISIBLE7 s ověřovacím kódem. Kdo chce doklad uznaný státem, může na konci složit zkoušku profesní kvalifikace Specialista internetového obchodu (66-043-N) podle zákona č. 179/2006 Sb. Osvědčení o profesní kvalifikaci platí v celé ČR a hodí se při hledání práce, změně kariéry i jako doklad pro klienty.",
   ],
   [
     "Kolik stojí zkouška profesní kvalifikace?",

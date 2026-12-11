@@ -91,7 +91,7 @@ export function LegacyCertificatesAdmin() {
       <h2 className="text-lg font-bold">Převedené certifikáty z LearnWorlds</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         {rows.length} certifikátů · {withPdf} s původním PDF · {issued} už vystaveno (člověk se zaregistroval). Původní
-        PDF si majitel stáhne v profilu v sekci Osvědčení.
+        PDF si majitel stáhne v profilu v sekci Certifikáty.
       </p>
       <div className="mt-4 rounded-2xl bg-muted/50 p-4">
         <p className="text-sm">
@@ -110,8 +110,8 @@ export function LegacyCertificatesAdmin() {
               Založit účty ({waiting})
             </button>
             <p className="mt-2 text-xs text-muted-foreground">
-              Účty vzniknou bez hesla a nikomu se nepošle e-mail. Členství na 12 měsíců a převedená osvědčení se přidělí
-              hned. Heslo si lidé nastaví přes „Zapomněli jste heslo?“ na přihlášení.
+              Účty vzniknou bez hesla a nikomu se nepošle e-mail. Členství na 12 měsíců a převedené certifikáty se
+              přidělí hned. Heslo si lidé nastaví přes „Zapomněli jste heslo?“ na přihlášení.
             </p>
           </>
         )}

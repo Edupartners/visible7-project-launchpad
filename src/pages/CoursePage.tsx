@@ -39,7 +39,7 @@ export default function CoursePage() {
           <p className="mt-2 text-muted-foreground">
             {lessonsLabel(videos.length)}
             {minutes > 0 ? ` · ${hoursLabel(minutes)}` : ""}. Lekce jdou za sebou, můžete ale začít kdekoli. Po
-            zhlédnutí všech lekcí si vystavíte osvědčení o absolvování.
+            zhlédnutí všech lekcí si vystavíte certifikát o absolvování.
           </p>
           <MyCourseToggle id={course.id} />
         </header>

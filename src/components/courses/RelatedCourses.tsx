@@ -38,11 +38,11 @@ export function RelatedCourses({ blockKeys }: { blockKeys: string[] }) {
   return (
     <section aria-labelledby="kurzy-osvedceni" className="rounded-2xl border border-border bg-card p-5 sm:p-6">
       <h2 id="kurzy-osvedceni" className="flex items-center gap-2 text-lg font-bold">
-        <Award className="h-5 w-5 text-primary" aria-hidden="true" /> Kurzy a osvědčení o absolvování
+        <Award className="h-5 w-5 text-primary" aria-hidden="true" /> Kurzy a certifikáty o absolvování
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         Videa z tohoto plánu patří do {rows.length === 1 ? "kurzu" : "kurzů"} níže. Co zhlédnete tady, započítá se. Po
-        dokončení kurzu si vystavíte osvědčení.
+        dokončení kurzu si vystavíte certifikát.
       </p>
       <ul className="mt-4 space-y-3">
         {rows.map(({ c, total, seen, cert }) => {
@@ -71,7 +71,7 @@ export function RelatedCourses({ blockKeys }: { blockKeys: string[] }) {
                   to={`/osvedceni/${cert.code}`}
                   className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-100"
                 >
-                  <Check className="h-4 w-4" aria-hidden="true" /> Osvědčení
+                  <Check className="h-4 w-4" aria-hidden="true" /> Certifikát
                 </Link>
               ) : (
                 <Link
@@ -80,7 +80,7 @@ export function RelatedCourses({ blockKeys }: { blockKeys: string[] }) {
                     done ? "bg-primary text-white hover:bg-primary/90" : "border border-border hover:bg-muted"
                   }`}
                 >
-                  {done ? "Vystavit osvědčení" : "Otevřít kurz"}
+                  {done ? "Vystavit certifikát" : "Otevřít kurz"}
                 </Link>
               )}
             </li>

@@ -282,7 +282,7 @@ export const DiagnosisResult = ({
               <BadgeIcon level={0} size={48} />
               <div>
                 <p className="font-bold">Jste Průzkumník</p>
-                <p className="text-sm text-muted-foreground">Za bránu 1 získáte odznak Vizionář a první osvědčení.</p>
+                <p className="text-sm text-muted-foreground">Za bránu 1 získáte odznak Vizionář a první certifikát.</p>
               </div>
             </div>
           </div>

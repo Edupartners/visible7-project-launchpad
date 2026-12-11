@@ -31,10 +31,10 @@ function BonusCertificate({ bonus, cert, onIssued }: { bonus: Bonus; cert: Certi
     return (
       <div className="flex flex-col gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="flex items-center gap-2 text-sm font-semibold text-emerald-900">
-          <Check className="h-4 w-4" /> Osvědčení máte vystavené (kód {cert.code}).
+          <Check className="h-4 w-4" /> Certifikát máte vystavený (kód {cert.code}).
         </p>
         <Button asChild variant="outline" size="sm" className="rounded-[10px]">
-          <Link to={`/osvedceni/${cert.code}`}>Zobrazit osvědčení</Link>
+          <Link to={`/osvedceni/${cert.code}`}>Zobrazit certifikát</Link>
         </Button>
       </div>
     );
@@ -44,7 +44,7 @@ function BonusCertificate({ bonus, cert, onIssued }: { bonus: Bonus; cert: Certi
     return (
       <p className="flex items-center gap-2 rounded-2xl border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
         <Award className="h-4 w-4 shrink-0" />
-        Po zhlédnutí všech videí si tu vystavíte osvědčení. Zatím máte {seen} z {videosLabel(videos.length)}.
+        Po zhlédnutí všech videí si tu vystavíte certifikát. Zatím máte {seen} z {videosLabel(videos.length)}.
       </p>
     );
   }
@@ -55,7 +55,7 @@ function BonusCertificate({ bonus, cert, onIssued }: { bonus: Bonus; cert: Certi
     const { code, error } = await issueBonusCertificate(bonus.id, name);
     setBusy(false);
     if (error || !code) {
-      toast({ title: "Osvědčení se nepodařilo vydat", description: error, variant: "destructive" });
+      toast({ title: "Certifikát se nepodařilo vydat", description: error, variant: "destructive" });
       return;
     }
     track("bonus_certificate", { bonus: bonus.id });
@@ -67,20 +67,20 @@ function BonusCertificate({ bonus, cert, onIssued }: { bonus: Bonus; cert: Certi
   return (
     <form onSubmit={submit} className="space-y-3 rounded-2xl border border-primary/30 bg-primary/5 p-4">
       <p className="flex items-center gap-2 font-semibold">
-        <Award className="h-5 w-5 text-primary" /> Máte všechno zhlédnuté. Vystavte si osvědčení.
+        <Award className="h-5 w-5 text-primary" /> Máte všechno zhlédnuté. Vystavte si certifikát.
       </p>
       <div className="flex flex-col gap-2 sm:flex-row">
         <Input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Jméno a příjmení na osvědčení"
-          aria-label="Jméno a příjmení na osvědčení"
+          placeholder="Jméno a příjmení na certifikátu"
+          aria-label="Jméno a příjmení na certifikátu"
           maxLength={120}
           className="sm:max-w-sm"
         />
         <Button type="submit" disabled={busy || name.trim().length < 3} className="rounded-[10px]">
           {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          Vystavit osvědčení
+          Vystavit certifikát
         </Button>
       </div>
     </form>
@@ -102,7 +102,7 @@ const BonusesPage = () => {
             <Gift className="h-8 w-8 text-primary" /> Bonusy
           </h1>
           <p className="mt-2 max-w-2xl text-muted-foreground">
-            Krátké videokurzy navíc, mimo sedm bran. Za každý si po zhlédnutí všech videí vystavíte osvědčení.
+            Krátké videokurzy navíc, mimo sedm bran. Za každý si po zhlédnutí všech videí vystavíte certifikát.
           </p>
         </header>
 

@@ -60,10 +60,10 @@ export function MembershipCard({
     state === "trial"
       ? "Máte otevřené všechny brány a videa. Aby vám po skončení nic nezamklo, zajistěte si členství."
       : state === "after"
-        ? "Zkušební přístup skončil, vaše data zůstávají. Členstvím odemknete brány, e-learning, Excel, pitch a osvědčení."
+        ? "Zkušební přístup skončil, vaše data zůstávají. Členstvím odemknete brány, e-learning, Excel, pitch a certifikáty."
         : state === "pilot"
-          ? "Teď v pilotním provozu máte vše odemčené. Členstvím si zajistíte brány, e-learning, Excel, pitch a osvědčení i po jeho skončení."
-          : "Všech 7 bran, e-learning, byznys case v Excelu, 4 vybrané semináře a osvědčení za každou bránu.";
+          ? "Teď v pilotním provozu máte vše odemčené. Členstvím si zajistíte brány, e-learning, Excel, pitch a certifikáty i po jeho skončení."
+          : "Všech 7 bran, e-learning, byznys case v Excelu, 4 vybrané semináře a certifikát za každou bránu.";
 
   return (
     <section

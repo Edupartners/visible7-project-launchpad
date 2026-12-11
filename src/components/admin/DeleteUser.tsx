@@ -60,7 +60,7 @@ export const DeleteUserButton = ({
           <DialogHeader>
             <DialogTitle>Smazat uživatele {email}?</DialogTitle>
             <DialogDescription>
-              Nevratně se smaže účet, všechny projekty, data bran, výstupy AI, weby projektů se zájemci, osvědčení,
+              Nevratně se smaže účet, všechny projekty, data bran, výstupy AI, weby projektů se zájemci, certifikáty,
               souhlasy a nastavení e-mailů. Záznamy o platbách zůstanou bez vazby na účet (doklady musíme uchovat).
             </DialogDescription>
           </DialogHeader>

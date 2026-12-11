@@ -39,7 +39,7 @@ const PLAN_LABELS: Record<string, string> = {
 const SECTIONS = [
   { id: "ucet", label: "Profil" },
   { id: "projekty", label: "Projekty" },
-  { id: "osvedceni", label: "Osvědčení" },
+  { id: "osvedceni", label: "Certifikáty" },
   { id: "terminy", label: "Termíny" },
   { id: "souhlasy", label: "Souhlasy a GDPR" },
   { id: "zabezpeceni", label: "Zabezpečení" },
@@ -119,7 +119,7 @@ const ProjectRow = ({ project }: { project: Project }) => {
               <AlertDialogTitle>Smazat projekt „{project.name}“?</AlertDialogTitle>
               <AlertDialogDescription>
                 Smaže se obsah projektu: všechny fáze, výstupy AI i web projektu se zájemci. Nepůjde ho obnovit.
-                Osvědčení, která jste za něj získali, zůstanou platná.
+                Certifikáty, které jste za něj získali, zůstanou platné.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>

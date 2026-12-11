@@ -179,14 +179,14 @@ export const PhaseCards = ({
                       icon={PencilLine}
                       label="Vyplnit fázi"
                     />
-                    <Step done={hasCert} active={isDone && !hasCert} icon={Award} label="Získat osvědčení" />
+                    <Step done={hasCert} active={isDone && !hasCert} icon={Award} label="Získat certifikát" />
                   </ul>
 
                   <div className="mt-auto flex flex-wrap items-center gap-3 pt-1">
                     {isDone && !hasCert ? (
                       <>
                         <Button className="rounded-[10px]" onClick={onCertificate}>
-                          <Award className="mr-2 h-4 w-4" /> Získat osvědčení
+                          <Award className="mr-2 h-4 w-4" /> Získat certifikát
                         </Button>
                         <Button variant="ghost" className="rounded-[10px]" onClick={() => onOpen(phase.route)}>
                           Otevřít fázi
@@ -195,7 +195,11 @@ export const PhaseCards = ({
                     ) : (
                       <Button
                         variant={isCurrent ? "default" : "outline"}
-                        className={isCurrent ? "v7-trap-btn v7-phi-sm rounded-none font-bold text-signal-foreground" : "rounded-[10px]"}
+                        className={
+                          isCurrent
+                            ? "v7-trap-btn v7-phi-sm rounded-none font-bold text-signal-foreground"
+                            : "rounded-[10px]"
+                        }
                         onClick={() => onOpen(phase.route)}
                       >
                         {isDone ? "Otevřít fázi" : isCurrent ? (done.size === 0 ? "Začít" : "Pokračovat") : "Otevřít"}

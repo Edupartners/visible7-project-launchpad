@@ -138,7 +138,7 @@ export const PhaseIntroTemplate = ({
               <BadgeIcon level={phaseNumber} size={36} />
               <p className="text-sm leading-snug text-white/75">
                 {thisDone ? "Máte" : "Získáte"} <span className="font-bold text-white">odznak {level?.name}</span>
-                <span className="block">a osvědčení s ověřovacím kódem pro LinkedIn</span>
+                <span className="block">a certifikát s ověřovacím kódem pro LinkedIn</span>
               </p>
             </div>
             {withVideo ? (

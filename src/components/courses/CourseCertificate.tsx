@@ -55,10 +55,10 @@ export function CourseCertificate({
     return (
       <div className="flex flex-col gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="flex items-center gap-2 text-sm font-semibold text-emerald-900">
-          <Check className="h-4 w-4" aria-hidden="true" /> Osvědčení o absolvování kurzu máte (kód {cert.code}).
+          <Check className="h-4 w-4" aria-hidden="true" /> Certifikát o absolvování kurzu máte (kód {cert.code}).
         </p>
         <Button asChild variant="outline" size="sm" className="rounded-[10px]">
-          <Link to={`/osvedceni/${cert.code}`}>Zobrazit osvědčení</Link>
+          <Link to={`/osvedceni/${cert.code}`}>Zobrazit certifikát</Link>
         </Button>
       </div>
     );
@@ -70,7 +70,7 @@ export function CourseCertificate({
         <p className="flex items-center gap-2 text-sm">
           <Award className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <span>
-            <span className="font-semibold">Osvědčení o absolvování kurzu</span> si vystavíte po zhlédnutí všech lekcí.
+            <span className="font-semibold">Certifikát o absolvování kurzu</span> si vystavíte po zhlédnutí všech lekcí.
             Máte {seen} z {videos.length}.
           </span>
         </p>
@@ -89,7 +89,7 @@ export function CourseCertificate({
       : await issueCourseCertificate(course.id, name);
     setBusy(false);
     if (error || !code) {
-      toast({ title: "Osvědčení se nepodařilo vydat", description: error, variant: "destructive" });
+      toast({ title: "Certifikát se nepodařilo vydat", description: error, variant: "destructive" });
       return;
     }
     track("course_certificate", { course: course.id });
@@ -100,25 +100,25 @@ export function CourseCertificate({
   return (
     <form onSubmit={submit} className="space-y-3 rounded-2xl border border-primary/30 bg-primary/5 p-4">
       <p className="flex items-center gap-2 font-semibold">
-        <Award className="h-5 w-5 text-primary" aria-hidden="true" /> Kurz máte za sebou. Vystavte si osvědčení o
+        <Award className="h-5 w-5 text-primary" aria-hidden="true" /> Kurz máte za sebou. Vystavte si certifikát o
         absolvování.
       </p>
       <div className="flex flex-col gap-2 sm:flex-row">
         <Input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="Jméno a příjmení na osvědčení"
-          aria-label="Jméno a příjmení na osvědčení"
+          placeholder="Jméno a příjmení na certifikátu"
+          aria-label="Jméno a příjmení na certifikátu"
           maxLength={120}
           className="sm:max-w-sm"
         />
         <Button type="submit" disabled={busy || name.trim().length < 3} className="rounded-[10px]">
           {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          Vystavit osvědčení
+          Vystavit certifikát
         </Button>
       </div>
       <p className="text-xs text-muted-foreground">
-        Osvědčení má ověřovací kód a odkaz, který přidáte na LinkedIn nebo pošlete zaměstnavateli.
+        Certifikát má ověřovací kód a odkaz, který přidáte na LinkedIn nebo pošlete zaměstnavateli.
       </p>
     </form>
   );

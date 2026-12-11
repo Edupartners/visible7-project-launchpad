@@ -51,7 +51,7 @@ export function CourseLock({ course, children }: { course: FeaturedCourse; child
             <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">{course.title}</h1>
             <p className="mt-2 text-muted-foreground">
               {lessonsLabel(videos.length)}
-              {minutes > 0 ? ` · ${hoursLabel(minutes)}` : ""}. Po zhlédnutí všech lekcí si vystavíte osvědčení o
+              {minutes > 0 ? ` · ${hoursLabel(minutes)}` : ""}. Po zhlédnutí všech lekcí si vystavíte certifikát o
               absolvování.
             </p>
 
@@ -85,7 +85,7 @@ export function CourseLock({ course, children }: { course: FeaturedCourse; child
                     <Clock className="h-4 w-4 text-leaf-700" aria-hidden="true" /> Přístup na {months} měsíců
                   </li>
                   <li className="flex items-center gap-2">
-                    <Award className="h-4 w-4 text-leaf-700" aria-hidden="true" /> Osvědčení o absolvování
+                    <Award className="h-4 w-4 text-leaf-700" aria-hidden="true" /> Certifikát o absolvování
                   </li>
                 </ul>
                 <a

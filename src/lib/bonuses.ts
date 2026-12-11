@@ -22,7 +22,7 @@ export const BONUSES: Bonus[] = [
     id: "ai_act",
     title: "AI Act v praxi",
     lead: "Pravidla Evropské unie pro umělou inteligenci za 23 minut: co smíte, co ne a na co si dát pozor ve firmě.",
-    why: "Firmy, které AI používají, mají podle AI Actu povinnost zajistit, aby lidé uměli s AI zacházet. Osvědčení to doloží.",
+    why: "Firmy, které AI používají, mají podle AI Actu povinnost zajistit, aby lidé uměli s AI zacházet. Certifikát to doloží.",
     certificateFor: "za absolvování videokurzu o pravidlech Evropské unie pro umělou inteligenci (AI Act)",
     skills: ["odpovědné používání AI", "orientace v pravidlech AI Actu"],
     topics: [

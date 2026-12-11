@@ -172,7 +172,7 @@ export const FEATURED_COURSES: FeaturedCourse[] = [
     id: "aiact",
     description:
       "Co nařízení EU o umělé inteligenci znamená pro vaši práci: rizika, lidský dohled, co do AI nevkládat a jak označovat výstupy.",
-    title: "AI Act v praxi (s\u00a0osvědčením)",
+    title: "AI Act v praxi (s\u00a0certifikátem)",
     gate: "Bonus",
     lecturer: "Michal Míček",
     cover: "/obalky/aiact.webp",

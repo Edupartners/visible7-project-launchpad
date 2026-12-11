@@ -21,7 +21,7 @@ const PACKAGES = [
     items: [
       "Celá aplikace: 7 bran, videa, AI pomocník",
       "Pracovní listy pro výuku",
-      "Osvědčení žákům za každou bránu",
+      "Certifikát žákům za každou bránu",
       "Účet pro učitele zdarma",
     ],
   },
@@ -150,7 +150,7 @@ const SchoolsPage = () => {
     slug: "pro-skoly",
     metaTitle: "VISIBLE7 pro školy: podnikání v praxi s roční licencí pro žáky | VISIBLE7 MICEK",
     metaDescription:
-      "Roční licence VISIBLE7 pro střední a vyšší odborné školy. Žáci si projdou vlastní podnikatelský projekt v sedmi branách, s videi, AI pomocníkem a osvědčením. Školení učitelů.",
+      "Roční licence VISIBLE7 pro střední a vyšší odborné školy. Žáci si projdou vlastní podnikatelský projekt v sedmi branách, s videi, AI pomocníkem a certifikátem. Školení učitelů.",
     eyebrow: "Pro školy a učitele",
     title: (
       <>
@@ -211,11 +211,11 @@ const SchoolsPage = () => {
         alt: "Plán tvorby e-shopu v aplikaci s bloky a kroky",
       },
       {
-        eyebrow: "Osvědčení",
+        eyebrow: "Certifikáty",
         title: "Výsledek, který si žák dá do životopisu",
-        text: `Za každou bránu osvědčení s popisem obsahu, po bráně 5 certifikace ${SPECIALIST_TITLE}. Kdo chce víc, může složit zkoušku státem uznané profesní kvalifikace ${NSK_QUALIFICATION.name}.`,
+        text: `Za každou bránu certifikát s popisem obsahu, po bráně 5 certifikace ${SPECIALIST_TITLE}. Kdo chce víc, může složit zkoušku státem uznané profesní kvalifikace ${NSK_QUALIFICATION.name}.`,
         image: `${IMG}jini-certifikace.webp`,
-        alt: "Cesta k certifikaci: osvědčení za fáze, certifikace, VISIBLE7 Gold a profesní kvalifikace",
+        alt: "Cesta k certifikaci: certifikáty za fáze, certifikace, VISIBLE7 Gold a profesní kvalifikace",
       },
     ],
     positioningTitle: "Za aplikací je 15 let výuky podnikání",

@@ -58,10 +58,10 @@ export const GateQuiz = ({
     return (
       <div id="gate-quiz-top">
         <p className="text-sm font-semibold text-leaf-700">Kontrolní otázky · {gateName}</p>
-        <h2 className="mt-1 text-xl font-bold tracking-tight">Než vydáme osvědčení, ověřte si, co umíte</h2>
+        <h2 className="mt-1 text-xl font-bold tracking-tight">Než vydáme certifikát, ověřte si, co umíte</h2>
         <ul className="mt-4 space-y-2 text-[15px]">
           <li>
-            {QUIZ_SIZE} otázek z praxe, k osvědčení stačí {QUIZ_PASS} správně.
+            {QUIZ_SIZE} otázek z praxe, k certifikátu stačí {QUIZ_PASS} správně.
           </li>
           <li>Zabere to asi 6 minut.</li>
           <li>Když to nevyjde, uvidíte, co si zopakovat, a můžete to zkusit znovu s jinými otázkami.</li>
@@ -99,8 +99,8 @@ export const GateQuiz = ({
           </p>
           <p className="mt-1 text-sm">
             {result.passed
-              ? "Výborně. Níže si můžete projít vysvětlení a pak si vyzvednout osvědčení."
-              : `K osvědčení je potřeba ${QUIZ_PASS} z ${result.total}. Projděte si vysvětlení a zkuste to znovu s jinými otázkami.`}
+              ? "Výborně. Níže si můžete projít vysvětlení a pak si vyzvednout certifikát."
+              : `K certifikátu je potřeba ${QUIZ_PASS} z ${result.total}. Projděte si vysvětlení a zkuste to znovu s jinými otázkami.`}
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             {result.passed ? (
@@ -109,7 +109,7 @@ export const GateQuiz = ({
                 onClick={onPassed}
                 className="v7-trap-btn inline-flex h-11 items-center gap-2 pl-5 pr-10 font-bold text-signal-foreground"
               >
-                Pokračovat k osvědčení <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Pokračovat k certifikátu <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
             ) : (
               <>

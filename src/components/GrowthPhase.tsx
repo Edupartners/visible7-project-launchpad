@@ -183,8 +183,8 @@ export const GrowthPhase = () => {
         <PhaseCelebration
           gate={7}
           title="Všech 7 bran je otevřených"
-          message="Prošli jste celou metodiku VISIBLE7 MICEK®. Získejte osvědčení VISIBLE7 Gold."
-          nextLabel="Získat osvědčení Gold"
+          message="Prošli jste celou metodiku VISIBLE7 MICEK®. Získejte certifikát VISIBLE7 Gold."
+          nextLabel="Získat certifikát Gold"
           onNext={() => navigate("/settings#osvedceni")}
           onHome={() => navigate("/home")}
         />
@@ -514,7 +514,7 @@ export const GrowthPhase = () => {
 
       <section className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
-          <h2 className="text-xl font-bold">Dokončení fáze a osvědčení Gold</h2>
+          <h2 className="text-xl font-bold">Dokončení fáze a certifikát Gold</h2>
           <p className="text-muted-foreground">
             {phaseDone
               ? "Fáze Expanze je hotová. Všech 7 bran je otevřených."
@@ -523,7 +523,7 @@ export const GrowthPhase = () => {
                 : "Fázi dokončíte, až projdete povinné bloky „Jak růst krok za krokem“."}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            K osvědčení Gold budete potřebovat odkaz na spuštěný projekt a IČO ověřené v registru ARES.
+            K certifikátu Gold budete potřebovat odkaz na spuštěný projekt a IČO ověřené v registru ARES.
           </p>
         </div>
         <Button
