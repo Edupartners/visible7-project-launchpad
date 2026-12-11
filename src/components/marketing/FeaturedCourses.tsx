@@ -18,9 +18,9 @@ export const FeaturedCourses = () => {
     <section id="kurzy" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20 sm:px-8 md:py-24 lg:px-12">
       <div className="max-w-3xl">
         <p className="text-sm font-bold uppercase tracking-[0.08em] text-leaf-700">Kurzy</p>
-        <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Osvědčení za každou dovednost.</h2>
+        <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Certifikát za každou dovednost.</h2>
         <p className="mt-4 text-lg text-muted-foreground">
-          Naučíte se jednu věc, třeba SEO nebo reklamu v Googlu, a osvědčení máte hned. Nemusíte čekat na konec studia.
+          Naučíte se jednu věc, třeba SEO nebo reklamu v Googlu, a certifikát máte hned. Nemusíte čekat na konec studia.
           Přes {hoursFloor10(hours)} hodin videí v {lessons.toLocaleString("cs-CZ")} krátkých lekcích, všechny v ceně.
         </p>
       </div>
