@@ -1,15 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Check, Download, FileText, Loader2, Presentation } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, Download, FileText, Loader2, Presentation, Sparkles } from "lucide-react";
 import { SidebarLayout } from "@/components/layout/AppSidebar";
 import { useAuth } from "@/components/AuthGate";
 import { Button } from "@/components/ui/button";
 import { useIsAdmin } from "@/lib/admin";
 import { useIsStudent } from "@/lib/studySchedule";
+import { useProject } from "@/contexts/ProjectContext";
 import {
   FP_HELP,
   type FpAnswers,
   type FpPart,
+  type FpQuestion,
   type FpTemplate,
   type Mode,
   buildDocx,
@@ -59,6 +61,53 @@ const QuestionHelp = ({ id }: { id: string }) => {
           </Link>
         )}
       </div>
+    </div>
+  );
+};
+
+/** Prompt pro externí AI (ChatGPT, Claude, Gemini): zeptá se na obor a napíše odpověď podle kritérií otázky. */
+const buildPrompt = (part: FpPart, q: FpQuestion, project?: string) =>
+  [
+    "Pomoz mi se závěrečným projektem kurzu Specialista internetového obchodu.",
+    project ? `Můj projekt: ${project}` : "",
+    "",
+    "Nejdřív se mě zeptej na můj obor a projekt: co nabízím, komu a kdo je moje konkurence. Stačí 2–3 krátké otázky.",
+    "",
+    `Pak napiš hotovou odpověď na úkol z části „${part.n}“:`,
+    `„${q.t}“`,
+    "",
+    q.h.length ? "Odpověď musí obsahovat:" : "",
+    ...q.h.map((h) => `- ${h}`),
+    "",
+    "Piš česky, konkrétně pro můj projekt a bez obecných frází. Rozsah zhruba 150–250 slov, ať ji můžu rovnou vložit do projektu.",
+  ]
+    .filter((l, i, a) => l !== "" || a[i - 1] !== "")
+    .join("\n")
+    .trim();
+
+const AiPrompt = ({ part, q }: { part: FpPart; q: FpQuestion }) => {
+  const { currentProject } = useProject();
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(buildPrompt(part, q, currentProject?.name));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl border border-border px-4 py-3">
+      <Sparkles className="h-4 w-4 text-leaf-700" aria-hidden="true" />
+      <span className="text-sm font-semibold">Pomoc s AI</span>
+      <Button type="button" size="sm" variant="outline" onClick={copy}>
+        {copied ? <Check className="mr-1.5 h-4 w-4" /> : <Copy className="mr-1.5 h-4 w-4" />}
+        {copied ? "Zkopírováno" : "Zkopírovat prompt"}
+      </Button>
+      <span className="text-xs text-muted-foreground">
+        Vložte do ChatGPT, Claude nebo Gemini. Výsledek si přečtěte a upravte, u zkoušky ho budete vysvětlovat.
+      </span>
     </div>
   );
 };
@@ -477,6 +526,7 @@ function PartBlock({
               <p className="mt-2 rounded-r-lg border-l-[3px] border-signal bg-signal/10 px-3 py-2 text-sm">{q.note}</p>
             )}
             <QuestionHelp id={`${part.k}.${q.c}`} />
+            <AiPrompt part={part} q={q} />
             <details className="mt-3 rounded-xl bg-muted/60 px-4">
               <summary className="cursor-pointer py-2.5 text-sm font-semibold text-primary">
                 Co má odpověď obsahovat
