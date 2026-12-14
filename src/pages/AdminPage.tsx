@@ -83,7 +83,18 @@ const ago = (iso: string | null | undefined) => {
 };
 
 const GateDots = ({ p }: { p: AdminProject }) => (
-  <span className="inline-flex items-center gap-1" aria-label={`Splněné brány: ${p.gates.join(", ") || "žádná"}`}>
+  <span
+    className="inline-flex items-center gap-1"
+    aria-label={`Diagnostika: ${p.has_entry_diagnosis ? "ano" : "ne"}. Splněné brány: ${p.gates.join(", ") || "žádná"}`}
+  >
+    <span
+      title={p.has_entry_diagnosis ? "Vstupní diagnostika: hotová" : "Vstupní diagnostika: zatím ne"}
+      className={`mr-1 inline-flex h-4 w-4 items-center justify-center rounded-full text-[0.6rem] font-bold ${
+        p.has_entry_diagnosis ? "bg-emerald-500 text-white" : "bg-muted-foreground/15 text-muted-foreground"
+      }`}
+    >
+      D
+    </span>
     {[1, 2, 3, 4, 5, 6, 7].map((n) => (
       <span
         key={n}

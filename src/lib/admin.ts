@@ -11,6 +11,8 @@ export interface AdminProject {
   last_activity: string;
   gates: number[];
   has_diagnosis: boolean;
+  /** Vstupní diagnostika (co umím / co se potřebuji naučit) */
+  has_entry_diagnosis?: boolean;
   certificates: number;
   ai_calls: number;
 }
