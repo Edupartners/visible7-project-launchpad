@@ -50,7 +50,7 @@ export interface RevenueInputs {
   growthYear2: number;
 }
 
-export type CostKind = "jednorazove" | "mesicni" | "marketing";
+export type CostKind = "jednorazove" | "mesicni" | "rocni" | "marketing";
 
 export interface CostItem {
   id: string;
@@ -123,17 +123,33 @@ export interface MonthRow {
   cumulative: number;
 }
 
+/** Provoz za měsíc (bez marketingu): měsíční položky + roční / 12. */
+export const monthlyCost = (costs: CostItem[]) =>
+  costs.reduce((s, c) => s + (c.kind === "mesicni" ? c.amount || 0 : c.kind === "rocni" ? (c.amount || 0) / 12 : 0), 0);
+
 const pct = (v: number) => (Number.isFinite(v) ? v : 0) / 100;
 
 export function simulate(group: RevenueGroup, data: BusinessCaseData, factor = 1, horizon = HORIZON): MonthRow[] {
   const r = data.revenue;
   const oneOff = data.costs.filter((c) => c.kind === "jednorazove").reduce((s, c) => s + (c.amount || 0), 0);
-  const fixed = data.costs.filter((c) => c.kind === "mesicni").reduce((s, c) => s + (c.amount || 0), 0);
+  // Provoz za měsíc: měsíční položky + roční poplatky rozpočítané na 12 měsíců.
+  const fixed = monthlyCost(data.costs);
   const marketing = data.costs.filter((c) => c.kind === "marketing").reduce((s, c) => s + (c.amount || 0), 0);
   const gm = group === "content" && !r.grossMargin ? 1 : pct(r.grossMargin);
 
   const rows: MonthRow[] = [
-    { month: 0, volume: 0, newCustomers: 0, revenue: 0, grossProfit: 0, fixed: 0, marketing: 0, oneOff, profit: -oneOff, cumulative: -oneOff },
+    {
+      month: 0,
+      volume: 0,
+      newCustomers: 0,
+      revenue: 0,
+      grossProfit: 0,
+      fixed: 0,
+      marketing: 0,
+      oneOff,
+      profit: -oneOff,
+      cumulative: -oneOff,
+    },
   ];
   let active = 0;
   let cumulative = -oneOff;
@@ -169,7 +185,18 @@ export function simulate(group: RevenueGroup, data: BusinessCaseData, factor = 1
     const grossProfit = revenue * gm;
     const profit = grossProfit - fixed - marketing;
     cumulative += profit;
-    rows.push({ month: m, volume, newCustomers, revenue, grossProfit, fixed, marketing, oneOff: 0, profit, cumulative });
+    rows.push({
+      month: m,
+      volume,
+      newCustomers,
+      revenue,
+      grossProfit,
+      fixed,
+      marketing,
+      oneOff: 0,
+      profit,
+      cumulative,
+    });
   }
   return rows;
 }
@@ -274,7 +301,10 @@ export function computeMetrics(group: RevenueGroup, data: BusinessCaseData, rows
         { label: "Cena za kontakt", value: cpl !== null ? czk(cpl) : "—" },
         { label: "Konverze kontaktu na zákazníka", value: pctFmt(r.conversion) },
         { label: "Hodnota zakázky", value: czk(r.price) },
-        { label: "Zakázek za měsíc (12. měsíc)", value: (Math.round(m12.newCustomers * 10) / 10).toLocaleString("cs-CZ") },
+        {
+          label: "Zakázek za měsíc (12. měsíc)",
+          value: (Math.round(m12.newCustomers * 10) / 10).toLocaleString("cs-CZ"),
+        },
       );
       break;
     }
@@ -382,14 +412,20 @@ export const GROUP_COPY: Record<
 
 // ---- Převzetí položek z Lean Canvasu --------------------------------------
 
-const ONE_OFF = /(tvorb|vývoj|vyvoj|založ|zaloz|logo|design|grafik|nastaven|natáčen|natacen|vytvoř|vytvor|registrac|vybaven|počáteční|pocatecni)/i;
+const ONE_OFF =
+  /(tvorb|vývoj|vyvoj|založ|zaloz|logo|design|grafik|nastaven|natáčen|natacen|vytvoř|vytvor|registrac|vybaven|počáteční|pocatecni)/i;
 const MARKETING = /(reklam|marketing|ppc|ads\b|kampa|influenc|propagac|sponzor)/i;
 
 export const splitItems = (text: string | undefined | null) =>
   (text ?? "")
     // Víceřádkový výčet dělíme po řádcích, jednu větu po čárkách (mimo závorky).
     .split((text ?? "").includes("\n") ? /\n|•/ : /;|,(?![^(]*\))|•/)
-    .map((s) => s.replace(/^[\s\-–*\d.)]+/, "").replace(/\.$/, "").trim())
+    .map((s) =>
+      s
+        .replace(/^[\s\-–*\d.)]+/, "")
+        .replace(/\.$/, "")
+        .trim(),
+    )
     .filter((s) => s.length > 1)
     .map((s) => (s.length > 70 ? `${s.slice(0, 67)}…` : s))
     .slice(0, 12);
@@ -477,7 +513,13 @@ export function revenueFieldsFor(group: RevenueGroup): RevenueFieldDef[] {
       help: "Kolik vyděláte z reklam a provizí na každých 1\u00a0000 návštěv webu. U českých webů obvykle 50–300 Kč.",
     });
   } else {
-    fields.push({ key: "price", label: copy.price, suffix: "Kč", placeholder: copy.priceHint, help: PRICE_HELP[group] });
+    fields.push({
+      key: "price",
+      label: copy.price,
+      suffix: "Kč",
+      placeholder: copy.priceHint,
+      help: PRICE_HELP[group],
+    });
   }
   fields.push({
     key: "volume12",
@@ -493,8 +535,7 @@ export function revenueFieldsFor(group: RevenueGroup): RevenueFieldDef[] {
       suffix: "%",
       placeholder: "např. 35",
       max: 100,
-      help:
-        "Kolik procent z ceny vám zůstane po zaplacení přímých nákladů na prodej: zboží, doprava, balné, platební brána. Příklad: prodáte za 1\u00a0000 Kč, zboží a doprava stojí 650 Kč, hrubá marže je 35 %. Reklamu a provoz sem nepočítejte, ty patří do nákladů.",
+      help: "Kolik procent z ceny vám zůstane po zaplacení přímých nákladů na prodej: zboží, doprava, balné, platební brána. Příklad: prodáte za 1\u00a0000 Kč, zboží a doprava stojí 650 Kč, hrubá marže je 35 %. Reklamu a provoz sem nepočítejte, ty patří do nákladů.",
     });
   }
   if (group === "commerce")
@@ -513,8 +554,7 @@ export function revenueFieldsFor(group: RevenueGroup): RevenueFieldDef[] {
       suffix: "%",
       placeholder: "např. 5",
       max: 100,
-      help:
-        "Kolik procent předplatitelů každý měsíc předplatné zruší. 5 % znamená, že průměrný zákazník zůstane asi 20 měsíců. U jednorázově placeného kurzu zadejte 100 %.",
+      help: "Kolik procent předplatitelů každý měsíc předplatné zruší. 5 % znamená, že průměrný zákazník zůstane asi 20 měsíců. U jednorázově placeného kurzu zadejte 100 %.",
     });
   if (group === "leads")
     fields.push({
@@ -567,8 +607,7 @@ export const HELP = {
   pno: "Podíl nákladů na obratu: kolik procent z tržeb utratíte za marketing. Když je vyšší než maximum pro váš projekt, marketing vám sní zisk.",
   ltv: "Kolik na jednom zákazníkovi vyděláte (po odečtení přímých nákladů) za celou dobu, co u vás nakupuje.",
   cac: "Kolik vás stojí marketing na získání jednoho nového zákazníka. Měl by být alespoň třikrát nižší než LTV.",
-  dan:
-    "Daň z příjmu se platí ze zisku. Fyzická osoba (OSVČ) obvykle 15 %, s.r.o. 21 %. Počítáme ji zvlášť za každý rok a jen ze zisku. Paušální daň, pojištění a DPH tu nejsou. Pojištění OSVČ přidejte do měsíčních nákladů a ceny zadávejte bez DPH.",
+  dan: "Daň z příjmu se platí ze zisku. Fyzická osoba (OSVČ) obvykle 15 %, s.r.o. 21 %. Počítáme ji zvlášť za každý rok a jen ze zisku. Paušální daň, pojištění a DPH tu nejsou. Pojištění OSVČ přidejte do měsíčních nákladů a ceny zadávejte bez DPH.",
   ziskPoZdaneni: "Zisk za 2 roky po odečtení daně z příjmu. Kolik vám z projektu opravdu zůstane.",
   cilovyZisk:
     "Kolik procent z obratu chcete mít jako zisk. Čím vyšší cíl, tím méně peněz zbývá na marketing a tím nižší je maximální PNO.",

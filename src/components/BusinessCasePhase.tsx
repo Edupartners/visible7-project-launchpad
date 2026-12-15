@@ -110,9 +110,14 @@ const KIND_COPY: Record<CostKind, { title: string; hint: string; unit: string }>
     unit: "Kč celkem",
   },
   mesicni: {
-    title: "Měsíční provoz",
-    hint: "Hosting, nástroje, účetní, vaše odměna nebo externí pomoc…",
+    title: "Provoz",
+    hint: "Hosting, nástroje, účetní, vaše odměna nebo externí pomoc… U každé položky zvolte, jestli platíte měsíčně, nebo ročně. Roční částku rozpočítáme na 12 měsíců.",
     unit: "Kč měsíčně",
+  },
+  rocni: {
+    title: "Provoz",
+    hint: "",
+    unit: "Kč ročně",
   },
   marketing: {
     title: "Marketing",
@@ -171,6 +176,7 @@ const FIT_STYLE: Record<Fit, { label: string; border: string; badge: string }> =
 const KIND_SHORT: Record<CostKind, string> = {
   jednorazove: "jednorázově",
   mesicni: "měsíčně",
+  rocni: "ročně",
   marketing: "marketing měsíčně",
 };
 
@@ -604,7 +610,9 @@ export const BusinessCasePhase = ({ onComplete }: BusinessCasePhaseProps) => {
     cumulative: Math.round(r.cumulative),
   }));
   const trough = current.rows.reduce((a, b) => (b.cumulative < a.cumulative ? b : a), current.rows[0]);
-  const costsByKind = (kind: CostKind) => data.costs.filter((c) => c.kind === kind);
+  // Roční položky patří do sekce Provoz.
+  const costsByKind = (kind: CostKind) =>
+    data.costs.filter((c) => c.kind === kind || (kind === "mesicni" && c.kind === "rocni"));
 
   const guideSteps: GuideStep[] = [
     {
@@ -965,22 +973,28 @@ export const BusinessCasePhase = ({ onComplete }: BusinessCasePhaseProps) => {
                                 })
                               }
                               className="pr-10 text-right tabular-nums"
-                              aria-label={`Částka: ${c.name || "položka"} (${KIND_COPY[kind].unit})`}
+                              aria-label={`Částka: ${c.name || "položka"} (${KIND_COPY[c.kind].unit})`}
                             />
                             <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted-foreground">
                               Kč
                             </span>
                           </span>
-                          <select
-                            value={c.kind}
-                            onChange={(e) => updateCost(c.id, { kind: e.target.value as CostKind })}
-                            className="h-11 w-[7.5rem] shrink-0 rounded-xl border border-input bg-card px-2 text-sm sm:w-auto"
-                            aria-label="Druh nákladu"
-                          >
-                            <option value="jednorazove">jednorázově</option>
-                            <option value="mesicni">měsíčně</option>
-                            <option value="marketing">marketing</option>
-                          </select>
+                          {c.kind === "marketing" ? (
+                            <span className="flex h-11 w-[7.5rem] shrink-0 items-center px-2 text-sm text-muted-foreground">
+                              měsíčně
+                            </span>
+                          ) : (
+                            <select
+                              value={c.kind}
+                              onChange={(e) => updateCost(c.id, { kind: e.target.value as CostKind })}
+                              className="h-11 w-[7.5rem] shrink-0 rounded-xl border border-input bg-card px-2 text-sm"
+                              aria-label="Jak často platíte"
+                            >
+                              <option value="jednorazove">jednorázově</option>
+                              <option value="mesicni">měsíčně</option>
+                              <option value="rocni">ročně</option>
+                            </select>
+                          )}
                           <Button
                             variant="ghost"
                             size="icon"

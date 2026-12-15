@@ -55,7 +55,12 @@ export interface ExcelInput {
   results: Record<ScenarioId, { metrics: Metrics }>;
 }
 
-const KIND_LABEL = { jednorazove: "jednorázově", mesicni: "měsíčně", marketing: "marketing měsíčně" } as const;
+const KIND_LABEL = {
+  jednorazove: "jednorázově",
+  mesicni: "měsíčně",
+  rocni: "ročně",
+  marketing: "marketing měsíčně",
+} as const;
 
 export function buildBusinessCaseWorkbook(XLSX: typeof import("xlsx"), input: ExcelInput): WorkBook {
   const { group, data } = input;
@@ -100,7 +105,7 @@ export function buildBusinessCaseWorkbook(XLSX: typeof import("xlsx"), input: Ex
   input_("target", "Cílový zisk (% z tržeb)", data.targetProfit || 0, "Používá se pro výpočet maximálního PNO.");
   input_("tax", "Daň z příjmu (%)", data.taxRate ?? 0, "Počítá se zvlášť za 1. a 2. rok, jen z kladného zisku.");
 
-  pRows.push([], ["Náklady", "Částka", "Druh (jednorázově / měsíčně / marketing měsíčně)"]);
+  pRows.push([], ["Náklady", "Částka", "Druh (jednorázově / měsíčně / ročně / marketing měsíčně)"]);
   const costStart = pRows.length + 1;
   for (const c of data.costs) pRows.push([c.name, { v: c.amount || 0, z: KC }, KIND_LABEL[c.kind]]);
   // Volné řádky pro vlastní doplnění – počítají se do součtů.
@@ -111,7 +116,7 @@ export function buildBusinessCaseWorkbook(XLSX: typeof import("xlsx"), input: Ex
   pRows.push([]);
   pRows.push(["Jednorázové náklady celkem", { f: sumif("jednorázově"), z: KC }]);
   addr.oneOff = `${P}$B$${pRows.length}`;
-  pRows.push(["Měsíční provoz celkem", { f: sumif("měsíčně"), z: KC }]);
+  pRows.push(["Měsíční provoz celkem (roční položky / 12)", { f: `${sumif("měsíčně")}+${sumif("ročně")}/12`, z: KC }]);
   addr.fixed = `${P}$B$${pRows.length}`;
   pRows.push(["Marketing měsíčně celkem", { f: sumif("marketing měsíčně"), z: KC }]);
   addr.mkt = `${P}$B$${pRows.length}`;

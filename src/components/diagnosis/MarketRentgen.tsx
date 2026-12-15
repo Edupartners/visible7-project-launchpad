@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useSupabaseProgress } from "@/hooks/useSupabaseProgress";
 import { useProject } from "@/contexts/ProjectContext";
-import type { BusinessCaseData } from "@/lib/businessCase";
+import { monthlyCost, type BusinessCaseData } from "@/lib/businessCase";
 import { DIAGNOSIS_KEY, Diagnosis, caseFromDiagnosis } from "@/lib/diagnosis";
 import { track } from "@/lib/track";
 
@@ -19,7 +19,8 @@ interface MarketRentgenData {
 
 /** Kolik prodejů měsíčně je potřeba k pokrytí měsíčních nákladů (provoz + marketing). */
 export function breakEvenSales(bc: BusinessCaseData): number | null {
-  const fixed = bc.costs.filter((c) => c.kind !== "jednorazove").reduce((s, c) => s + (c.amount || 0), 0);
+  const fixed =
+    monthlyCost(bc.costs) + bc.costs.filter((c) => c.kind === "marketing").reduce((s, c) => s + (c.amount || 0), 0);
   const perSale = (bc.revenue.price || 0) * ((bc.revenue.grossMargin || 0) / 100);
   if (!fixed || perSale <= 0) return null;
   return Math.ceil(fixed / perSale);
