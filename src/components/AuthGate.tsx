@@ -1,4 +1,5 @@
 import { trackSessionStart } from "@/lib/track";
+import { clarityUser } from "@/lib/clarity";
 import { useState, useEffect, createContext, useContext } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/visible7/client";
@@ -34,6 +35,7 @@ export const AuthGate = ({ children }: { children: React.ReactNode }) => {
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return;
       setUser(data.session?.user ?? null);
+      clarityUser(data.session?.user.id ?? null);
       setLoading(false);
       if (data.session) trackSessionStart();
     });
@@ -48,6 +50,7 @@ export const AuthGate = ({ children }: { children: React.ReactNode }) => {
       setUser((prev) => (prev && next && prev.id === next.id && event !== "USER_UPDATED" ? prev : next));
       setLoading(false);
       if (event === "SIGNED_IN") setTimeout(trackSessionStart, 0);
+      clarityUser(next?.id ?? null);
     });
 
     return () => {

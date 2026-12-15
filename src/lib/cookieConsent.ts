@@ -44,6 +44,7 @@ export function saveConsent(analytics: boolean, marketing: boolean): CookieConse
   });
   const dl = (window as unknown as { dataLayer?: unknown[] }).dataLayer;
   dl?.push({ event: "cookie_consent_update", analytics, marketing });
+  void import("@/lib/clarity").then((m) => m.applyClarityConsent(analytics));
   return c;
 }
 

@@ -155,6 +155,7 @@ export const PRIVACY: LegalDoc = {
         "SimpleShop – objednávky, platby a faktury.",
         "Brevo – odesílání e-mailů aplikace (potvrzení registrace, změna hesla, připomínky k projektu).",
         "Google (Google Analytics, Google Tag Manager) – měření návštěvnosti a reklam, jen pokud jste s tím souhlasili v liště cookies.",
+        "Microsoft (Clarity) – záznamy pohybu a kliknutí v aplikaci, abychom viděli, kde se v ní lidé zasekávají. Text na stránce ani to, co píšete, se nezaznamenává; místo jména a e-mailu se předává jen interní číslo účtu. Jen pokud jste souhlasili s analytickými cookies.",
         "Seniorní poradci – při objednání konzultace obdrží údaje potřebné k jejímu poskytnutí.",
         "Při předání mimo EU (např. do USA) jsou údaje chráněny standardními smluvními doložkami nebo rozhodnutím Evropské komise o odpovídající ochraně (EU–US Data Privacy Framework).",
       ],
@@ -163,7 +164,7 @@ export const PRIVACY: LegalDoc = {
       title: "4. Cookies a měření návštěvnosti",
       paragraphs: [
         "Nezbytné cookies a místní úložiště prohlížeče drží přihlášení, bezpečnost a vaši volbu cookies. Bez nich aplikace nefunguje, souhlas k nim není potřeba.",
-        "Analytické cookies (Google Analytics 4) a marketingové cookies (měření reklam přes Google Tag Manager) používáme jen s vaším souhlasem (čl. 6 odst. 1 písm. a) GDPR). Do Google Analytics neposíláme jméno, e-mail ani obsah projektů.",
+        "Analytické cookies (Google Analytics 4, Microsoft Clarity) a marketingové cookies (měření reklam přes Google Tag Manager) používáme jen s vaším souhlasem (čl. 6 odst. 1 písm. a) GDPR). Do Google Analytics neposíláme jméno, e-mail ani obsah projektů.",
         "Bez souhlasu nastavujeme Google režim souhlasu (Consent Mode) tak, že se cookies neukládají. Volbu můžete kdykoli změnit odkazem „Nastavení cookies“ v patičce stránky.",
         "Připomínky k rozdělanému projektu nebo konci zkušebního přístupu posíláme e-mailem nejvýš jednou za 3 dny, bez nabídek. Vypnout je lze odkazem v každém e-mailu nebo v nastavení účtu.",
         "Pro zlepšování aplikace evidujeme ve vlastní databázi, které funkce používáte (např. dokončení brány, přehrání videa) – oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR).",
