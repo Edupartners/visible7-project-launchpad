@@ -5,7 +5,7 @@
  */
 import { readConsent } from "@/lib/cookieConsent";
 
-export const CLARITY_ID = "";
+export const CLARITY_ID = "ztll879tdh";
 
 type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] };
 type W = Window & { clarity?: ClarityFn; V7_TEST_PAGE?: boolean };
