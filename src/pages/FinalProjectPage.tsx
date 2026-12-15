@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, Copy, Download, FileText, Loader2, Presentation, Sparkles } from "lucide-react";
 import { SidebarLayout } from "@/components/layout/AppSidebar";
@@ -132,6 +132,43 @@ type SaveState = "idle" | "saving" | "saved" | "error";
 
 const inputCls =
   "w-full rounded-xl border border-border bg-background px-3 py-2.5 text-base focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
+
+/** Pole na odpověď: roste s textem, dá se roztáhnout a ukazuje počet slov. */
+function AnswerBox({
+  id,
+  value,
+  placeholder,
+  onChange,
+}: {
+  id: string;
+  value: string;
+  placeholder: string;
+  onChange: (v: string) => void;
+}) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.max(el.scrollHeight + 2, 240)}px`;
+  }, [value]);
+  const words = value.trim() ? value.trim().split(/\s+/).length : 0;
+  return (
+    <div className="mt-3">
+      <textarea
+        ref={ref}
+        id={id}
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => onChange(e.target.value)}
+        className={cn(inputCls, "min-h-[240px] resize-y leading-relaxed")}
+      />
+      <p className="mt-1 text-right text-xs text-muted-foreground tabular-nums">
+        {words} {words === 1 ? "slovo" : words >= 2 && words <= 4 ? "slova" : "slov"}
+      </p>
+    </div>
+  );
+}
 
 /** Závěrečný projekt a příprava na zkoušku 66-043-N. Odpovědi se ukládají k účtu studenta. */
 export default function FinalProjectPage() {
@@ -537,12 +574,11 @@ function PartBlock({
                 ))}
               </ul>
             </details>
-            <textarea
+            <AnswerBox
               id={id}
               value={answers[id] ?? ""}
               placeholder={q.ph || "Pište o svém projektu…"}
-              onChange={(e) => onChange(id, e.target.value)}
-              className={cn(inputCls, "mt-3 min-h-[140px] resize-y")}
+              onChange={(v) => onChange(id, v)}
             />
           </div>
         );
