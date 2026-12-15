@@ -1,3 +1,4 @@
+import { useVimeoProgress } from "@/lib/videoProgress";
 import { track } from "@/lib/track";
 import { useEffect, useRef, useState } from "react";
 import { Check, ListVideo, Play, PlayCircle, SkipForward, Video } from "lucide-react";
@@ -114,6 +115,12 @@ function PlayerFrame({
   const ref = useRef<HTMLIFrameElement>(null);
   const ended = useRef(onEnded);
   ended.current = onEnded;
+  // Měření sledování; 90 % se počítá jako zhlédnuté.
+  useVimeoProgress(ref, video.vimeo_id, {
+    start: video.start_sec,
+    end: video.end_sec,
+    onFinish: () => ended.current(),
+  });
   // Kapitola skončila: nabídnout další kapitolu, nebo pokračovat v záznamu bez zastavení.
   const [paused, setPaused] = useState(false);
   const keepGoing = useRef(false);
@@ -433,6 +440,8 @@ export function VideoPlaylist({
 /** Původní jedno video zadané v kódu bloku; dokud není, zobrazí se zástupná plocha. */
 function SingleVideo({ block }: { block: BuildBlock }) {
   const [play, setPlay] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null);
+  useVimeoProgress(frame, play ? block.vimeoId : null);
   if (!block.vimeoId) {
     return (
       <div
@@ -448,6 +457,7 @@ function SingleVideo({ block }: { block: BuildBlock }) {
   return play ? (
     <div className="aspect-video w-full overflow-hidden rounded-xl bg-black">
       <iframe
+        ref={frame}
         src={src}
         className="h-full w-full"
         allow="autoplay; fullscreen; picture-in-picture"

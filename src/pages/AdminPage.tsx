@@ -37,16 +37,18 @@ import { WorksheetsAdmin } from "@/components/admin/WorksheetsAdmin";
 import { TagChip, UserTagEditor } from "@/components/admin/UserTags";
 import { DeleteUserButton } from "@/components/admin/DeleteUser";
 import { CourseGrant, UserAccess } from "@/components/admin/UserAccess";
+import { UserVideos, VideoStatsAdmin } from "@/components/admin/VideoStatsAdmin";
 import { loadStudents } from "@/lib/studySchedule";
 import { supabase } from "@/integrations/visible7/client";
 import { TAG_DOT, TagColor, UserTag, createTag, loadTags, setUserTag } from "@/lib/adminExtras";
 
 type Filter = "vse" | "aktivni" | "platici" | "klub";
 
-type Tab = "prehled" | "uzivatele" | "studium" | "obsah" | "komunikace" | "prodej" | "instalace";
+type Tab = "prehled" | "uzivatele" | "videa" | "studium" | "obsah" | "komunikace" | "prodej" | "instalace";
 const TABS: { id: Tab; label: string; hint: string }[] = [
   { id: "prehled", label: "Přehled", hint: "čísla, brány, události, kdo jsou uživatelé" },
   { id: "uzivatele", label: "Uživatelé", hint: "hledání, štítky, smazání" },
+  { id: "videa", label: "Videa", hint: "co lidé sledují a dokoukají" },
   { id: "studium", label: "Studium", hint: "rozvrh povinných setkání, studenti" },
   { id: "obsah", label: "Obsah", hint: "videa, pracovní listy, semináře" },
   { id: "komunikace", label: "Komunikace", hint: "oznámení, připomínky, termíny" },
@@ -132,7 +134,7 @@ const ProjectList = ({ projects }: { projects: AdminProject[] }) =>
           <span className="text-muted-foreground">{buildType(p.business_type)?.name ?? "typ nezvolen"}</span>
           <GateDots p={p} />
           <span className="text-muted-foreground">
-            {p.certificates} osvědč. · {p.ai_calls}× AI
+            {p.certificates} certif. · {p.ai_calls}× AI
           </span>
           <span className="text-muted-foreground">aktivita {ago(p.last_activity)}</span>
         </li>
@@ -411,6 +413,7 @@ const AdminPage = () => {
 
             {tab === "instalace" && <InstallRequestsAdmin />}
             {tab === "studium" && <StudyAdmin />}
+            {tab === "videa" && <VideoStatsAdmin />}
 
             {tab === "uzivatele" && (
               <>
@@ -600,6 +603,7 @@ const AdminPage = () => {
                                       onToggle={(tagId, on) => toggleTag(u.id, tagId, on)}
                                       onCreate={(name, color) => addNewTag(u.id, name, color)}
                                     />
+                                    <UserVideos userId={u.id} />
                                     <UserAccess
                                       userId={u.id}
                                       email={u.email}

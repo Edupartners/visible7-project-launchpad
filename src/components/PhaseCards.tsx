@@ -1,5 +1,6 @@
+import { useVimeoProgress } from "@/lib/videoProgress";
 import { track } from "@/lib/track";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import { Award, Check, ChevronRight, Clock, PencilLine, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -93,6 +94,8 @@ export const PhaseCards = ({
   onCertificate,
 }: PhaseCardsProps) => {
   const [playing, setPlaying] = useState<PhaseCardData | null>(null);
+  const frame = useRef<HTMLIFrameElement>(null);
+  useVimeoProgress(frame, playing ? PHASE_VIDEOS[playing.id]?.vimeoId : null);
   const done = new Set(completed);
   const current = phases.find((p) => !done.has(p.id)) ?? null;
 
@@ -223,6 +226,7 @@ export const PhaseCards = ({
           {playing && (
             <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
               <iframe
+                ref={frame}
                 src={vimeoEmbedUrl(PHASE_VIDEOS[playing.id])}
                 className="h-full w-full"
                 allow="autoplay; fullscreen; picture-in-picture"

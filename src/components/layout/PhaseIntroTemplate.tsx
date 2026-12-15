@@ -1,5 +1,6 @@
+import { useVimeoProgress } from "@/lib/videoProgress";
 import { track } from "@/lib/track";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { ArrowRight, Play, Video } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useAuth } from "@/components/AuthGate";
@@ -62,6 +63,8 @@ export const PhaseIntroTemplate = ({
   const { user } = useAuth();
   const [completed] = useSupabaseProgress<number[]>("completed_phases", []);
   const [playing, setPlaying] = useState(false);
+  const frame = useRef<HTMLIFrameElement>(null);
+  useVimeoProgress(frame, playing ? PHASE_VIDEOS[phaseNumber]?.vimeoId : null);
   const firstName = (user?.user_metadata as { first_name?: string } | undefined)?.first_name?.trim();
   const done = new Set(completed);
   const doneCount = [1, 2, 3, 4, 5, 6, 7].filter((n) => done.has(n)).length;
@@ -231,6 +234,7 @@ export const PhaseIntroTemplate = ({
           {playing && video && (
             <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
               <iframe
+                ref={frame}
                 src={vimeoEmbedUrl(video)}
                 className="h-full w-full"
                 allow="autoplay; fullscreen; picture-in-picture"
