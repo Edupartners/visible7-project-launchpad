@@ -22,6 +22,12 @@ export interface EntryAnswers {
   hours: string;
   /** Volby ve dvojicích „co byste dělali raději“: index dvojice → vybraný talent */
   talent?: Record<number, TalentId>;
+  /** Co chce mít za 3 měsíce (starší diagnostiky ho nemají, odvodí se z level) */
+  goal?: GoalId;
+  /** Proč do toho jde (id z WHYS, nejvýš 3) */
+  why?: string[];
+  /** Vize vlastními slovy; prázdné = složí se z odpovědí */
+  vision?: string;
 }
 
 export interface EntryDiagnosis {
@@ -29,7 +35,15 @@ export interface EntryDiagnosis {
   createdAt: string;
 }
 
-export const EMPTY_ENTRY: EntryAnswers = { level: "start", want: "", idea: "", skills: {}, hours: "", talent: {} };
+export const EMPTY_ENTRY: EntryAnswers = {
+  level: "start",
+  want: "",
+  idea: "",
+  skills: {},
+  hours: "",
+  talent: {},
+  why: [],
+};
 
 export const LEVELS: { id: EntryLevel; label: string; text: string }[] = [
   {
@@ -43,6 +57,73 @@ export const LEVELS: { id: EntryLevel; label: string; text: string }[] = [
     text: "Základ a k tomu témata do hloubky. Připraví vás na zkoušku profesní kvalifikace.",
   },
 ];
+
+/* ---------- Cíl a důvody ---------- */
+
+export type GoalId = "certifikat" | "projekt" | "expert";
+
+/** Tři cesty: každá vede na jiný produkt micek.academy. */
+export const GOALS: { id: GoalId; label: string; text: string; level: EntryLevel }[] = [
+  {
+    id: "certifikat",
+    label: "Novou dovednost a certifikát",
+    text: "Naučit se něco, co firmy hledají, a mít to černé na bílém. Třeba kvůli práci.",
+    level: "start",
+  },
+  {
+    id: "projekt",
+    label: "Spuštěný vlastní projekt",
+    text: "Web, e-shop, kurz nebo služba. Krok za krokem od nápadu k prvním zákazníkům.",
+    level: "start",
+  },
+  {
+    id: "expert",
+    label: "Specializaci v e-commerce marketingu",
+    text: "Rozumět online prodeji jako celku a nabízet to jako služba firmám nebo zaměstnavateli.",
+    level: "full",
+  },
+];
+
+export const goalOf = (a: EntryAnswers): GoalId => a.goal ?? (a.level === "full" ? "expert" : "projekt");
+
+export const WHYS: { id: string; label: string }[] = [
+  { id: "volnost", label: "Víc volnosti a vlastní čas" },
+  { id: "doma", label: "Práce z domova, online" },
+  { id: "privydelek", label: "Přivýdělek vedle práce" },
+  { id: "kariera", label: "Nová nebo lepší práce" },
+  { id: "zkusenosti", label: "Využít, co už umím" },
+  { id: "napad", label: "Nápad, který mě nepustí" },
+  { id: "smysl", label: "Dělat něco, co má smysl" },
+];
+export const WHY_MAX = 3;
+
+const WANT_PHRASE: Record<string, string> = {
+  vyrobky: "prodávat výrobky",
+  sluzby: "nabízet své služby",
+  vzdelavani: "učit druhé online",
+  obsah: "tvořit obsah, který lidi sledují",
+  aplikace: "postavit vlastní aplikaci",
+};
+
+/** Vize jednou větou: vlastní text, nebo složená z odpovědí. Bez slibů výdělku. */
+export function visionText(a: EntryAnswers): string {
+  if (a.vision?.trim()) return a.vision.trim();
+  const raw = a.idea.trim().replace(/[.!]+$/, "");
+  // „Ručně šité tašky“ → „ručně šité tašky“ (zkratky jako „AI“ nechá být)
+  const idea = /^\p{Lu}\p{Ll}/u.test(raw) ? raw[0].toLowerCase() + raw.slice(1) : raw;
+  const want = WANT_PHRASE[a.want];
+  switch (goalOf(a)) {
+    case "certifikat":
+      return "Chci se naučit dovednosti, které firmy hledají, a doložit je certifikátem.";
+    case "expert":
+      return "Chci rozumět e-commerce marketingu jako celku a nabízet to firmám jako specialista.";
+    default:
+      if (idea) return `Chci rozjet vlastní projekt: ${idea}.`;
+      return want
+        ? `Chci ${want} a rozjet to jako vlastní projekt.`
+        : "Chci najít směr, který mě bude bavit, a vyzkoušet ho.";
+  }
+}
 
 export const WANTS: { id: string; label: string; text: string; models: string[] }[] = [
   { id: "vyrobky", label: "Prodávat výrobky", text: "vlastní nebo nakoupené zboží", models: ["eshop", "web-eshop"] },

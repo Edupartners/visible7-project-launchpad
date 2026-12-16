@@ -4,13 +4,16 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
   EntryAnswers,
+  GOALS,
   HOURS,
-  LEVELS,
   SKILL_AREAS,
   SkillLevel,
   TALENT_PAIRS,
   TalentId,
   WANTS,
+  WHYS,
+  WHY_MAX,
+  goalOf,
 } from "@/lib/entryDiagnosis";
 
 const SKILL_CHOICES: { id: SkillLevel; label: string; on: string }[] = [
@@ -19,7 +22,16 @@ const SKILL_CHOICES: { id: SkillLevel; label: string; on: string }[] = [
   { id: "ne", label: "Ještě ne", on: "border-slate-400 bg-slate-100 text-slate-900" },
 ];
 
-const STEP_TITLES = ["Co byste rádi dělali", "Co vás baví", "Co už umíte", "Kolik máte času", "Vaše cesta"];
+const STEP_TITLES = [
+  "Váš cíl",
+  "Co byste rádi dělali",
+  "Co vás baví",
+  "Co už umíte",
+  "Kolik máte času",
+  "Proč do toho jít",
+];
+/** Kroky s vlastním posunem (dvojice a dovednosti se posouvají samy) */
+const S = { goal: 0, want: 1, talent: 2, skills: 3, hours: 4, why: 5 } as const;
 const LAST = STEP_TITLES.length - 1;
 
 const choiceCls = (on: boolean) =>
@@ -189,20 +201,29 @@ export const DiagnosisWizard = ({
   onBack: () => void;
 }) => {
   const [step, setStep] = useState(startStep);
-  const [a, setA] = useState<EntryAnswers>(initial);
+  // Starší diagnostika bez cíle: předvyplníme ho podle zvolené cesty.
+  const [a, setA] = useState<EntryAnswers>(() => ({
+    ...initial,
+    goal: initial.goal ?? (initial.want ? goalOf(initial) : undefined),
+  }));
   const set = <K extends keyof EntryAnswers>(k: K, v: EntryAnswers[K]) => setA((p) => ({ ...p, [k]: v }));
   const answered = SKILL_AREAS.filter((s) => a.skills[s.id]).length;
   const talentDone = Object.keys(a.talent ?? {}).length === TALENT_PAIRS.length;
+  const why = a.why ?? [];
   const canNext =
-    step === 0
-      ? Boolean(a.want)
-      : step === 1
-        ? talentDone
-        : step === 2
-          ? answered === SKILL_AREAS.length
-          : step === 3
-            ? Boolean(a.hours)
-            : true;
+    step === S.goal
+      ? Boolean(a.goal)
+      : step === S.want
+        ? Boolean(a.want)
+        : step === S.talent
+          ? talentDone
+          : step === S.skills
+            ? answered === SKILL_AREAS.length
+            : step === S.hours
+              ? Boolean(a.hours)
+              : why.length > 0;
+  const toggleWhy = (id: string) =>
+    set("why", why.includes(id) ? why.filter((x) => x !== id) : why.length < WHY_MAX ? [...why, id] : why);
 
   return (
     <section className="mx-auto max-w-3xl">
@@ -217,27 +238,55 @@ export const DiagnosisWizard = ({
         ))}
       </ol>
 
-      {step === 4 && (
+      {step === S.goal && (
         <div className="mt-8">
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Kterou cestu si vyberete?</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Co chcete mít za 3 měsíce?</h1>
+          <p className="mt-2 text-muted-foreground">
+            Podle toho vám na konci ukážeme vaši cestu. Změnit ji můžete kdykoli.
+          </p>
           <div className="mt-5 grid gap-3">
-            {LEVELS.map((l) => (
+            {GOALS.map((g) => (
               <button
-                key={l.id}
+                key={g.id}
                 type="button"
-                onClick={() => set("level", l.id)}
-                className={choiceCls(a.level === l.id)}
+                onClick={() => setA((p) => ({ ...p, goal: g.id, level: g.level }))}
+                className={choiceCls(a.goal === g.id)}
               >
-                <span className="text-lg font-bold">{l.label}</span>
-                <span className="text-muted-foreground">{l.text}</span>
+                <span className="text-lg font-bold">{g.label}</span>
+                <span className="text-muted-foreground">{g.text}</span>
               </button>
             ))}
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">Cestu můžete kdykoli změnit.</p>
         </div>
       )}
 
-      {step === 0 && (
+      {step === S.why && (
+        <div className="mt-8">
+          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Proč do toho chcete jít?</h1>
+          <p className="mt-2 text-muted-foreground">
+            Vyberte nejvýš {WHY_MAX} důvody. Až to bude těžké, připomenou vám, proč jste začali.
+          </p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {WHYS.map((w) => {
+              const on = why.includes(w.id);
+              return (
+                <button
+                  key={w.id}
+                  type="button"
+                  aria-pressed={on}
+                  disabled={!on && why.length >= WHY_MAX}
+                  onClick={() => toggleWhy(w.id)}
+                  className={`${choiceCls(on)} disabled:opacity-40`}
+                >
+                  <span className="font-bold">{w.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {step === S.want && (
         <div className="mt-8">
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Co byste rádi dělali?</h1>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -261,23 +310,23 @@ export const DiagnosisWizard = ({
         </div>
       )}
 
-      {step === 1 && (
+      {step === S.talent && (
         <TalentStep
           choices={a.talent ?? {}}
           onPick={(i, t) => set("talent", { ...(a.talent ?? {}), [i]: t })}
-          onDone={() => (setStep(2), window.scrollTo({ top: 0 }))}
+          onDone={() => (setStep(S.skills), window.scrollTo({ top: 0 }))}
         />
       )}
 
-      {step === 2 && (
+      {step === S.skills && (
         <SkillStep
           skills={a.skills}
           onPick={(id, v) => set("skills", { ...a.skills, [id]: v })}
-          onDone={() => (setStep(3), window.scrollTo({ top: 0 }))}
+          onDone={() => (setStep(S.hours), window.scrollTo({ top: 0 }))}
         />
       )}
 
-      {step === 3 && (
+      {step === S.hours && (
         <div className="mt-8">
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Kolik času týdně můžete projektu dát?</h1>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -300,7 +349,7 @@ export const DiagnosisWizard = ({
         <Button variant="ghost" onClick={() => (step === 0 ? onBack() : setStep(step - 1))}>
           <ArrowLeft className="mr-2 h-4 w-4" /> Zpět
         </Button>
-        {step !== 1 && step !== 2 && (
+        {step !== S.talent && step !== S.skills && (
           <Button
             disabled={!canNext}
             onClick={() =>

@@ -5,6 +5,7 @@ import { PublicHeader } from "@/components/marketing/PublicHeader";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { DiagnosisWizard } from "@/components/diagnosis/DiagnosisWizard";
+import { VisionCard } from "@/components/diagnosis/PathResult";
 import { PositionMatrix } from "@/components/diagnosis/PositionMatrix";
 import { supabase } from "@/integrations/visible7/client";
 import { EMPTY_ENTRY, EntryDiagnosis, GATE_LABEL, entryResult } from "@/lib/entryDiagnosis";
@@ -34,6 +35,7 @@ const Teaser = ({ d }: { d: EntryDiagnosis }) => {
   return (
     <div className="space-y-6">
       <p className="text-sm font-semibold text-leaf-700">Váš krátký výsledek</p>
+      <VisionCard answers={d.answers} showTalent={false} />
       {t && (
         <section aria-labelledby="talent" className="rounded-3xl bg-primary p-6 text-white sm:p-8">
           <p className="flex items-center gap-2 text-sm font-semibold text-signal">
@@ -83,6 +85,10 @@ const Teaser = ({ d }: { d: EntryDiagnosis }) => {
           ))}
           <li className="flex items-center gap-3">
             <Lock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span className="font-semibold">Vaše cesta podle cíle a první krok na tento týden</span>
+          </li>
+          <li className="flex items-center gap-3">
+            <Lock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
             <span className="font-semibold">Které podnikání se vám hodí</span>
           </li>
           <li className="flex items-center gap-3">
@@ -126,7 +132,7 @@ const PublicDiagnosisPage = () => {
     savePendingEntry(d);
     setResult(d);
     const r = entryResult(answers);
-    track("public_diagnosis_done", { can: r.can.length, talent: r.talent?.top.id ?? null });
+    track("public_diagnosis_done", { can: r.can.length, talent: r.talent?.top.id ?? null, goal: answers.goal ?? null });
     window.scrollTo({ top: 0 });
   };
 

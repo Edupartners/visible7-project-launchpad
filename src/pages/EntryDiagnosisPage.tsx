@@ -19,14 +19,26 @@ import {
   EntryAnswers,
   EntryDiagnosis,
   GATE_LABEL,
-  LEVELS,
+  GOALS,
   MODEL_NAMES,
   entryResult,
   gateRoute,
+  goalOf,
 } from "@/lib/entryDiagnosis";
+import { PathCard, VisionCard } from "@/components/diagnosis/PathResult";
 
 /** Výsledek: talent jako hlavní zpráva, pak co umíte a co se doučíte (seskupeno po branách). */
-const EntryResult = ({ d, onEdit, onTalent }: { d: EntryDiagnosis; onEdit: () => void; onTalent: () => void }) => {
+const EntryResult = ({
+  d,
+  onEdit,
+  onTalent,
+  onSave,
+}: {
+  d: EntryDiagnosis;
+  onEdit: () => void;
+  onTalent: () => void;
+  onSave: (d: EntryDiagnosis) => void;
+}) => {
   const navigate = useNavigate();
   const isStudent = useIsStudent();
   const r = entryResult(d.answers);
@@ -39,24 +51,33 @@ const EntryResult = ({ d, onEdit, onTalent }: { d: EntryDiagnosis; onEdit: () =>
   const access = useAccess();
   const shop = useShop();
   const locked = !access.loading && !access.full;
-  const level = LEVELS.find((l) => l.id === d.answers.level);
+  const goal = GOALS.find((g) => g.id === goalOf(d.answers));
   const t = r.talent;
   const count = (n: number) => (n === 1 ? "1 věc" : `${n} ${n < 5 ? "věci" : "věcí"}`);
 
   return (
     <div className="space-y-6">
-      <p className="text-sm font-semibold text-leaf-700">Vaše mapa ke startu</p>
+      <p className="text-sm font-semibold text-leaf-700">Výsledek vaší diagnostiky</p>
+
+      <VisionCard
+        answers={d.answers}
+        onSave={(vision) => {
+          onSave({ ...d, answers: { ...d.answers, vision } });
+          track("entry_vision_edit", {});
+        }}
+      />
+      <PathCard answers={d.answers} nextGate={nextGate} />
 
       {t ? (
-        <section aria-labelledby="talent" className="rounded-3xl bg-primary p-6 text-white sm:p-8">
-          <p className="flex items-center gap-2 text-sm font-semibold text-signal">
+        <section aria-labelledby="talent" className="rounded-3xl border border-border bg-muted/40 p-6 sm:p-8">
+          <p className="flex items-center gap-2 text-sm font-semibold text-leaf-700">
             <Sparkles className="h-4 w-4" aria-hidden="true" /> Na co máte talent
           </p>
-          <h1 id="talent" className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          <h2 id="talent" className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
             {t.balanced ? "Všestranný typ" : t.top.name}
-            {t.second && <span className="text-white/70"> a {t.second.name.toLowerCase()}</span>}
-          </h1>
-          <p className="mt-3 max-w-2xl text-lg text-white/85">
+            {t.second && <span className="text-muted-foreground"> a {t.second.name.toLowerCase()}</span>}
+          </h2>
+          <p className="mt-3 max-w-2xl text-lg text-foreground/85">
             {t.balanced
               ? "Baví vás od všeho trochu. U startu je to výhoda: zvládnete tvořit, mluvit s lidmi, počítat i dotahovat věci. Začněte tím, co vás láká nejvíc."
               : t.top.text}
@@ -64,13 +85,13 @@ const EntryResult = ({ d, onEdit, onTalent }: { d: EntryDiagnosis; onEdit: () =>
           {!t.balanced && (
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               <div>
-                <p className="text-sm font-semibold text-white/60">Co vám půjde samo</p>
+                <p className="text-sm font-semibold text-muted-foreground">Co vám půjde samo</p>
                 <ul className="mt-2 space-y-1.5">
                   {[...t.top.easy, ...(t.second?.easy.slice(0, 1) ?? [])].map((e) => (
                     <li key={e.label} className="flex items-start gap-2">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-leaf-700" aria-hidden="true" />
                       <span>
-                        {e.label} <span className="text-sm text-white/60">· brána {e.gate}</span>
+                        {e.label} <span className="text-sm text-muted-foreground">· brána {e.gate}</span>
                       </span>
                     </li>
                   ))}
@@ -78,19 +99,19 @@ const EntryResult = ({ d, onEdit, onTalent }: { d: EntryDiagnosis; onEdit: () =>
               </div>
               {t.weakest && (
                 <div>
-                  <p className="text-sm font-semibold text-white/60">Na co si dát pozor</p>
-                  <p className="mt-2 text-white/85">{t.weakest.help}</p>
+                  <p className="text-sm font-semibold text-muted-foreground">Na co si dát pozor</p>
+                  <p className="mt-2 text-foreground/85">{t.weakest.help}</p>
                 </div>
               )}
             </div>
           )}
-          <p className="mt-6 text-xs text-white/50">
+          <p className="mt-6 text-xs text-muted-foreground">
             Vychází z vašich voleb ve dvojicích. Není to psychologický test, jen vodítko, kde začít s chutí.
           </p>
         </section>
       ) : (
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Tohle zvládnete.</h1>
+          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Tohle zvládnete.</h2>
           <button
             type="button"
             onClick={onTalent}
@@ -187,11 +208,8 @@ const EntryResult = ({ d, onEdit, onTalent }: { d: EntryDiagnosis; onEdit: () =>
             </li>
           )}
           <li>
-            <span className="font-semibold">Cesta: </span>
-            {level?.label}.{" "}
-            {d.answers.level === "start"
-              ? "Jen základ ke startu, témata do hloubky si přidáte, až budete chtít."
-              : "Základ a k tomu témata do hloubky jako příprava na zkoušku."}
+            <span className="font-semibold">Cíl: </span>
+            {goal?.label}. Změníte ho tlačítkem Upravit odpovědi.
           </li>
           <li>
             <span className="font-semibold">Čas: </span>
@@ -275,7 +293,13 @@ const EntryDiagnosisPage = () => {
     const r = entryResult(d.answers);
     track(
       "entry_diagnosis_done",
-      { level: answers.level, want: answers.want, can: r.can.length, talent: r.talent?.top.id ?? null },
+      {
+        level: answers.level,
+        goal: answers.goal ?? null,
+        want: answers.want,
+        can: r.can.length,
+        talent: r.talent?.top.id ?? null,
+      },
       currentProject?.id,
     );
     window.scrollTo({ top: 0 });
@@ -296,7 +320,7 @@ const EntryDiagnosisPage = () => {
         {loading ? (
           <Loader2 className="mx-auto h-8 w-8 animate-spin text-muted-foreground" />
         ) : saved && !editing ? (
-          <EntryResult d={saved} onEdit={edit} onTalent={() => edit(1)} />
+          <EntryResult d={saved} onEdit={edit} onTalent={() => edit(2)} onSave={setSaved} />
         ) : !started ? (
           <section className="mx-auto max-w-2xl">
             <p className="text-sm font-semibold text-leaf-700">Vstupní diagnostika · asi 4 minuty</p>
