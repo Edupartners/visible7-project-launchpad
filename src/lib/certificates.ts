@@ -31,8 +31,14 @@ export const GATE_NAMES: Record<number, string> = {
   7: "Expanze",
 };
 
-export const ISSUER_LINE = "Edu Partners s.r.o. | Partner: World eCommerce Business School | VISIBLE7 MICEK®";
-export const ISSUER_ORG = "Edu Partners s.r.o.";
+/** Vydavatel certifikátů, stejně jako na LinkedInu (firemní stránka micek.academy). */
+export const ISSUER_NAME = "micek.academy (provozuje Edu Partners s.r.o.)";
+export const ISSUER_LINE = `Vydavatel: ${ISSUER_NAME} | Partner: World eCommerce Business School | VISIBLE7 MICEK®`;
+/** Firemní stránka micek.academy na LinkedInu (linkedin.com/company/micek-academy).
+ *  Použije se u všech certifikátů včetně budoucích mikrocertifikátů. */
+export const LINKEDIN_ORG_ID = "145609555";
+/** Veřejná adresa pro ověřování certifikátů (i když se certifikát otevře z náhledu). */
+export const CERT_ORIGIN = "https://micek.academy";
 
 /** Název osvědčení tak, jak se zobrazí na osvědčení a na LinkedInu. */
 export const certificateTitle = (kind: CertificateKind, phase: number | null, bonusKey?: string | null) => {
@@ -163,20 +169,22 @@ export const certificateSyllabus = (kind: CertificateKind, phase: number | null,
 /** Krátký název celkového osvědčení pro texty na webu. */
 export const SPECIALIST_TITLE = "Certifikovaný marketingový a projektový specialista";
 
-export const certificateUrl = (code: string) => `${window.location.origin}/osvedceni/${code}`;
+export const certificateUrl = (code: string) => `${CERT_ORIGIN}/osvedceni/${encodeURIComponent(code)}`;
 
+/** Odkaz „Přidat na LinkedIn“. organizationId místo organizationName,
+ *  jinak LinkedIn ukáže jen text bez loga a prokliku na firemní stránku. */
 export const linkedInAddUrl = (c: Certificate) => {
   const d = new Date(c.issued_at);
-  const params = new URLSearchParams({
-    startTask: "CERTIFICATION_NAME",
-    name: certificateTitle(c.kind, c.phase, c.bonus_key),
-    organizationName: ISSUER_ORG,
-    issueYear: String(d.getFullYear()),
-    issueMonth: String(d.getMonth() + 1),
-    certUrl: certificateUrl(c.code),
-    certId: c.code,
-  });
-  return `https://www.linkedin.com/profile/add?${params.toString()}`;
+  const params: [string, string][] = [
+    ["startTask", "CERTIFICATION_NAME"],
+    ["name", certificateTitle(c.kind, c.phase, c.bonus_key)],
+    ["organizationId", LINKEDIN_ORG_ID],
+    ["issueYear", String(d.getFullYear())],
+    ["issueMonth", String(d.getMonth() + 1)],
+    ["certUrl", certificateUrl(c.code)],
+    ["certId", c.code],
+  ];
+  return `https://www.linkedin.com/profile/add?${params.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`;
 };
 
 export async function issueCertificate(args: {

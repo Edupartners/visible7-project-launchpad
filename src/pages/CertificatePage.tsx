@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import {
   Certificate,
   ISSUER_LINE,
+  ISSUER_NAME,
   certificateDescription,
   certificateSkills,
   certificateSyllabus,
@@ -88,7 +89,7 @@ const CertificatePage = () => {
         <div className="flex items-center gap-2 rounded-xl bg-emerald-500/10 px-4 py-2 text-sm text-emerald-700">
           <BadgeCheck className="h-5 w-5" />
           <span>
-            <strong>Ověřený certifikát.</strong> Vydáno {issued}, kód {cert.code}.
+            <strong>Ověřený certifikát.</strong> Vydáno {issued}, kód {cert.code}. Vydavatel: {ISSUER_NAME}.
           </span>
         </div>
         <div className="flex gap-2">
